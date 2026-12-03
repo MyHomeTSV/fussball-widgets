@@ -41,7 +41,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-row{display:flex;flex-wrap:wrap;gap:16px}
 .tm-card{flex:1 1 300px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);border-top:5px solid #e3001b;padding:18px 20px}
 .tm-mach{display:flex;flex-wrap:wrap;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.tm-mach>div{flex:1 1 380px;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 22px;flex-wrap:wrap}
+.tm-mach>div{flex:1 1 380px;min-height:96px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 22px;flex-wrap:wrap}
 .tm-mach-s{background:#e3001b;color:#fff}.tm-mach-p{background:#fff}
 .tm-mach-t{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
 .tm-mach-t i{font-size:22px;width:26px;text-align:center}.tm-mach-p .tm-mach-t i{color:#e3001b}
@@ -63,6 +63,10 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-p img,.tm-ini{width:80px;height:100px;object-fit:cover;flex:none;background:#d9d5d0}
 .tm-ini{display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;background:#b9b3ad}
 .tm-n{font-weight:700;font-size:19px}
+.tm-lizen{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tm-liz{display:inline-flex;align-items:center;gap:5px;background:#1f1f1f;color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px 3px 7px;border-radius:4px}
+.tm-liz i{color:#ffcc33;font-size:14px}
+.tm-liz.offen{background:#fff;color:#1f1f1f;border:2px dashed #999}
 .tm-r{font-size:15px;font-style:italic;color:#555}
 .tm-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .tm-w{display:flex;flex-wrap:wrap;gap:20px}
@@ -70,8 +74,13 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-wt{font-weight:700;font-size:19px;margin-bottom:8px}
 .tm-w iframe{display:block;width:100%;border:0}
 .tm-tlink{display:flex;flex-direction:column}
+.tm-sf img{display:block;width:100%;height:auto}
 .tm-tlink-in{flex:1;background:#f3f1ef;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:30px 20px}
 .tm-tlink-in>i{font-size:40px;color:#e3001b}
+.tm-ks{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);border-left:6px solid #e3001b;padding:14px 22px}
+.tm-ks>img{width:74px;height:auto;flex:none}
+.tm-ks-t{flex:1 1 360px;min-width:0}
+.tm-ks-k{display:flex;gap:8px;flex-wrap:wrap}
 .tm-hint{display:flex;gap:16px;align-items:flex-start;flex:1 1 420px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:20px 22px}
 .tm-hint>i{color:#e3001b;font-size:40px;width:44px;text-align:center;flex:none}
 .tm-hint>img{width:86px;height:auto;flex:none}
@@ -131,8 +140,8 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 </div>
 <div class="tm-mach">
 <div class="tm-mach-s"><div><div class="tm-mach-t"><i class="fa fa-users"></i>Mitspielen?</div>
-<div class="tm-mach-x">Probetraining geht auch ohne Vereinserfahrung. Melde dich einfach.</div></div>
-<a class="tm-btnw" href="#mitspielen">Probetraining anfragen</a></div>
+<div class="tm-mach-x">Du willst bei uns spielen? Melde dich, dann klären wir alles Weitere.</div></div>
+<a class="tm-btnw" href="#mitspielen">Mitspielen</a></div>
 <div class="tm-mach-p"><div><div class="tm-mach-t"><i class="fa fa-handshake-o"></i>Partner werden?</div>
 <div class="tm-mach-x">Du willst uns als Unternehmen unterstützen? Wir freuen uns.</div></div>
 <a class="tm-btn2 tm-pwbtn" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DOjuR4UJI0KknMgnkCfjLCUbKt0xGTNKjPdosYczXlVUOTYwR0lXSEo3WjVUMjRCRTJEWEVWM0owVCQlQCN0PWcu" target="_blank" rel="noopener">Partner werden</a></div>
@@ -142,29 +151,30 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div class="tm-box tm-in"><div class="tm-leute">
 <div class="tm-p"><img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/ansprechpartner/schoon.jpeg" alt="Marvin Schoon"><div style="min-width:0">
 <div class="tm-n">Marvin Schoon</div><div class="tm-r">Trainer</div>
-<div class="tm-acts"><a class="tm-pill" href="tel:+4917670663696"><i class="fa fa-phone"></i> 0176 70663696</a> <a class="tm-btn2" href="mailto:marvin.schoon@tsv-grossenkneten.de"><i class="fa fa-envelope"></i> E-Mail</a></div></div></div>
+<div class="tm-lizen"><span class="tm-liz offen" title="Anmeldung Basis Coach 2023 gefunden, Abschluss nicht belegt"><i class="fa fa-certificate"></i>Basis Coach ?</span></div><div class="tm-acts"><a class="tm-pill" href="tel:+4917670663696"><i class="fa fa-phone"></i> 0176 70663696</a> <a class="tm-btn2" href="mailto:marvin.schoon@tsv-grossenkneten.de"><i class="fa fa-envelope"></i> E-Mail</a></div></div></div>
 <div class="tm-p"><div class="tm-ini" aria-hidden="true">KS</div><div style="min-width:0">
 <div class="tm-n">Kian Staggenborg</div><div class="tm-r">Trainer</div>
-<div class="tm-acts"><a class="tm-pill" href="tel:+4915772481637"><i class="fa fa-phone"></i> 01577 2481637</a> <a class="tm-btn2" href="mailto:kian.staggenborg@tsv-grossenkneten.de"><i class="fa fa-envelope"></i> E-Mail</a></div></div></div>
+<div class="tm-lizen"><span class="tm-liz offen" title="Unterlagen Basis Coach 2024 gefunden, Abschluss nicht belegt"><i class="fa fa-certificate"></i>Basis Coach ?</span></div><div class="tm-acts"><a class="tm-pill" href="tel:+4915772481637"><i class="fa fa-phone"></i> 01577 2481637</a> <a class="tm-btn2" href="mailto:kian.staggenborg@tsv-grossenkneten.de"><i class="fa fa-envelope"></i> E-Mail</a></div></div></div>
 </div></div></div>
+<div class="tm"><div class="tm-ks">
+<img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/kinderschutz/kinderschutz-signet.png" alt="Kinderschutz Fußballabteilung">
+<div class="tm-ks-t"><div class="tm-hint-t">Kinderschutz</div>
+<div style="font-size:15px;margin-top:4px">Für alle unsere Jugendtrainer gilt: erweitertes Führungszeugnis und die TSV-Verhaltensregeln. Wenn dir etwas komisch vorkommt, kannst du dich jederzeit melden, auch anonym.</div></div>
+<div class="tm-ks-k"><a class="tm-pill" href="https://tsv-grossenkneten.de/kinderschutzkonzeptfussball">Zur Kinderschutz-Seite</a> <a class="tm-btn2" href="https://forms.office.com/e/Y8W7WWFFii" target="_blank" rel="noopener">Hilfe · anonym melden</a></div>
+</div></div>
 <div class="tm" id="spiele">
 <h2 class="tm-h2">Spiele und Tabelle</h2>
 <div class="tm-box tm-in"><div class="tm-w"><div><div class="tm-wt">Spiele</div><iframe src="https://myhometsv.github.io/fussball-widgets/?w=a-jugend-spiele" style="height:800px" loading="lazy" title="Spiele A-Jugend (U19) (fussball.de)"></iframe></div><div class="tm-tlink"><div class="tm-wt">Tabelle</div><div class="tm-tlink-in"><i class="fa fa-trophy"></i><div style="font-size:15px;max-width:320px">Die aktuelle Tabelle und alle Ergebnisse der Liga findest du bei fussball.de.</div><a class="tm-btn" href="https://www.fussball.de/mannschaft/jsg-grossenkneten-u19-tsv-grossenkneten-niedersachsen/-/team-id/011MIACTUS000000VTVG0001VTR8C1K7" target="_blank" rel="noopener"><i class="fa fa-table"></i> Tabelle bei fussball.de</a></div></div></div></div>
 </div>
-<div class="tm"><div class="tm-row">
-<div class="tm-hint"><img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/kinderschutz/kinderschutz-signet.png" alt="Kinderschutz Fußballabteilung"><div><div class="tm-hint-t">Kinderschutz</div>
-<div style="font-size:15px;margin-top:4px">Unsere Trainer arbeiten nach dem Kinderschutzkonzept der Fußballabteilung. Wenn dir etwas komisch vorkommt, kannst du dich jederzeit melden, auch anonym.</div>
-<div class="tm-acts" style="margin-top:10px"><a class="tm-pill" href="https://tsv-grossenkneten.de/kinderschutzkonzeptfussball">Zur Kinderschutz-Seite</a> <a class="tm-btn2" href="https://forms.office.com/e/Y8W7WWFFii" target="_blank" rel="noopener">Hilfe · anonym melden</a></div></div></div>
-<div class="tm-hint"><div class="tm-jsg"><img src="https://tsv-grossenkneten.de/files/tsv-design/img/logo-tsv.png" alt="TSV Großenkneten"><img src="bilder/fc-huntlosen-logo.png" alt="FC Huntlosen"></div><div><div class="tm-hint-t">JSG Großenkneten</div>
-<div style="font-size:15px;margin-top:4px">Unsere Jugend spielt als Spielgemeinschaft mit dem FC Huntlosen. Trainiert wird in Großenkneten und Huntlosen.</div></div></div>
-</div></div>
+<div class="tm"><div class="tm-hint"><div class="tm-jsg"><img src="https://tsv-grossenkneten.de/files/tsv-design/img/logo-tsv.png" alt="TSV Großenkneten"><img src="bilder/fc-huntlosen-logo.png" alt="FC Huntlosen"></div><div><div class="tm-hint-t">JSG Großenkneten</div>
+<div style="font-size:15px;margin-top:4px">Unsere Jugend spielt als Spielgemeinschaft mit dem FC Huntlosen. Trainiert wird in Großenkneten und Huntlosen.</div></div></div></div>
 <div class="tm"><div class="tm-fuss">
 <div style="flex:999 1 460px;min-width:0"><div class="tm-fuss-t">Alle Mannschaften</div><div class="tm-teams"><a class="tm-team" href="https://tsv-grossenkneten.de/erste-herren">1. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/zweite-herren">2. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/id-3-herren">3. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/alte-herren">Ü32</a><a class="tm-team" href="https://tsv-grossenkneten.de/ue48">Ü48</a><a class="tm-team akt" href="https://tsv-grossenkneten.de/a1">A-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/b1">B-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/c1">1. C-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/id-2-c-jugend">2. C-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/d1">1. D-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/d2">2. D-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/e1">1. E-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/e2">2. E-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/f1">F-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/f2">G-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/g1">Bambini</a></div></div>
 <div class="tm-kan"><div class="tm-fuss-t">Folg uns</div><div class="tm-kan-r"><a class="tm-kanal k-ig" href="https://www.instagram.com/tsvgrossenknetenfussball/" target="_blank" rel="noopener"><i class="fa fa-instagram"></i> Instagram</a>
 <a class="tm-kanal k-wa" href="https://whatsapp.com/channel/0029VaE4eES9WtC3unM8V80q" target="_blank" rel="noopener"><i class="fa fa-whatsapp"></i> WhatsApp-Kanal</a>
 <a class="tm-kanal k-fb" href="https://www.facebook.com/tsvgrossenknetenfussball" target="_blank" rel="noopener"><i class="fa fa-facebook-official"></i> Facebook</a></div></div>
 </div></div>
-<div class="tm"><div class="tm-pop" id="mitspielen" role="dialog" aria-label="Probetraining anfragen">
+<div class="tm"><div class="tm-pop" id="mitspielen" role="dialog" aria-label="Mitspielen">
 <a class="tm-pop-bg" href="#" aria-label="Schließen"></a>
 <div class="tm-pop-box">
 <a class="tm-x" href="#" aria-label="Schließen">×</a>

@@ -41,7 +41,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-row{display:flex;flex-wrap:wrap;gap:16px}
 .tm-card{flex:1 1 300px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);border-top:5px solid #e3001b;padding:18px 20px}
 .tm-mach{display:flex;flex-wrap:wrap;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.tm-mach>div{flex:1 1 380px;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 22px;flex-wrap:wrap}
+.tm-mach>div{flex:1 1 380px;min-height:96px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 22px;flex-wrap:wrap}
 .tm-mach-s{background:#e3001b;color:#fff}.tm-mach-p{background:#fff}
 .tm-mach-t{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
 .tm-mach-t i{font-size:22px;width:26px;text-align:center}.tm-mach-p .tm-mach-t i{color:#e3001b}
@@ -63,6 +63,10 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-p img,.tm-ini{width:80px;height:100px;object-fit:cover;flex:none;background:#d9d5d0}
 .tm-ini{display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;background:#b9b3ad}
 .tm-n{font-weight:700;font-size:19px}
+.tm-lizen{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tm-liz{display:inline-flex;align-items:center;gap:5px;background:#1f1f1f;color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px 3px 7px;border-radius:4px}
+.tm-liz i{color:#ffcc33;font-size:14px}
+.tm-liz.offen{background:#fff;color:#1f1f1f;border:2px dashed #999}
 .tm-r{font-size:15px;font-style:italic;color:#555}
 .tm-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .tm-w{display:flex;flex-wrap:wrap;gap:20px}
@@ -70,8 +74,13 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-wt{font-weight:700;font-size:19px;margin-bottom:8px}
 .tm-w iframe{display:block;width:100%;border:0}
 .tm-tlink{display:flex;flex-direction:column}
+.tm-sf img{display:block;width:100%;height:auto}
 .tm-tlink-in{flex:1;background:#f3f1ef;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:30px 20px}
 .tm-tlink-in>i{font-size:40px;color:#e3001b}
+.tm-ks{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);border-left:6px solid #e3001b;padding:14px 22px}
+.tm-ks>img{width:74px;height:auto;flex:none}
+.tm-ks-t{flex:1 1 360px;min-width:0}
+.tm-ks-k{display:flex;gap:8px;flex-wrap:wrap}
 .tm-hint{display:flex;gap:16px;align-items:flex-start;flex:1 1 420px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:20px 22px}
 .tm-hint>i{color:#e3001b;font-size:40px;width:44px;text-align:center;flex:none}
 .tm-hint>img{width:86px;height:auto;flex:none}
@@ -142,7 +151,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div class="tm-box tm-in"><div class="tm-leute">
 <div class="tm-p"><img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/ansprechpartner/2022_gruener.jpg" alt="Cally Grüner"><div style="min-width:0">
 <div class="tm-n">Cally Grüner</div><div class="tm-r">Trainer</div>
-<div class="tm-acts"><a class="tm-pill" href="tel:+4917626397313"><i class="fa fa-phone"></i> 0176 26397313</a> <a class="tm-btn2" href="mailto:pascal.gruener@tsv-grossenkneten.de"><i class="fa fa-envelope"></i> E-Mail</a></div></div></div>
+<div class="tm-lizen"><span class="tm-liz" title="Nachweis im SharePoint: 01_Jugend-TSV/01_Lizenzen-Trainer (2022)"><i class="fa fa-certificate"></i>DFB B-Lizenz</span></div><div class="tm-acts"><a class="tm-pill" href="tel:+4917626397313"><i class="fa fa-phone"></i> 0176 26397313</a> <a class="tm-btn2" href="mailto:pascal.gruener@tsv-grossenkneten.de"><i class="fa fa-envelope"></i> E-Mail</a></div></div></div>
 <div class="tm-p"><img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/ansprechpartner/2022_delbanco.jpg" alt="Klaus Delbanco"><div style="min-width:0">
 <div class="tm-n">Klaus Delbanco</div><div class="tm-r">Trainer</div>
 <div class="tm-acts"><a class="tm-pill" href="tel:+4915208963455"><i class="fa fa-phone"></i> 0152 08963455</a> <a class="tm-btn2" href="mailto:klaus.delbanco@tsv-grossenkneten.de"><i class="fa fa-envelope"></i> E-Mail</a></div></div></div>
