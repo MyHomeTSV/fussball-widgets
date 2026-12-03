@@ -80,10 +80,12 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-w iframe{display:block;width:100%;border:0}
 .tm-tlink{display:flex;flex-direction:column}
 .tm-sf img{display:block;width:100%;height:auto}
+.tm-sf .tm-sf-hoch{display:none}
 .tm-tlink-in{flex:1;background:#f3f1ef;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:30px 20px}
 .tm-tlink-in>i{font-size:40px;color:#e3001b}
-.tm-ks{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);border-left:6px solid #e3001b;padding:14px 22px}
-.tm-ks>img{width:74px;height:auto;flex:none}
+.tm-ks{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);border-left:6px solid #e3001b;padding:4px 22px 4px 10px}
+.tm-ks>img{height:100px;width:auto;flex:none}
+.tm-ks-t{padding:10px 0}
 .tm-ks-t{flex:1 1 360px;min-width:0}
 .tm-ks-k{display:flex;gap:8px;flex-wrap:wrap}
 .tm-hint{display:flex;gap:16px;align-items:flex-start;flex:1 1 420px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:20px 22px}
@@ -124,6 +126,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm{font-size:16px}
 .tm-band{padding:14px 16px}.tm-band h1{font-size:32px}.tm-satz{font-size:16px}
 .tm-fotonote{left:8px;bottom:5px;font-size:11px}
+.tm-sf .tm-sf-quer{display:none}.tm-sf .tm-sf-hoch{display:block;max-width:420px;margin:0 auto}
 .tm-in{padding:14px}.tm-h2{font-size:20px}
 .tm-p img,.tm-p .tm-ini{width:64px;height:80px}
 .tm-fuss{padding:18px 16px}
@@ -139,7 +142,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 </div>
 <div class="tm"><div class="tm-row">
 <div class="tm-card"><div class="tm-card-t"><i class="fa fa-info-circle"></i>Auf einen Blick</div>
-<div class="tm-list"><div class="tm-li"><strong>Altersklasse</strong><span>U6</span></div><div class="tm-li"><strong>Spielform</strong><span>Spielfeste, ohne Tabelle</span></div></div></div>
+<div class="tm-list"><div class="tm-li"><strong>Altersklasse</strong><span>U6</span></div><div class="tm-li"><strong>Spielform</strong><span>2 gegen 2 / 3 gegen 3</span></div></div></div>
 <div class="tm-card"><div class="tm-card-t"><i class="fa fa-clock-o"></i>Training</div>
 <div class="tm-list"><div class="tm-li"><strong>Freitag</strong><span>16:00–17:00 Uhr</span></div><div class="tm-li"><strong>Ort</strong><span>Trainingszentrum Hauptstraße</span></div></div></div>
 </div>
@@ -172,7 +175,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 </div></div>
 <div class="tm" id="spiele">
 <h2 class="tm-h2">Spiele und Spielform</h2>
-<div class="tm-box tm-in"><div class="tm-w"><div class="tm-tlink"><div class="tm-wt">Spiele</div><div class="tm-tlink-in"><i class="fa fa-calendar"></i><div style="font-size:15px;max-width:340px">Die Termine für Spielfeste und Turniere bekommt ihr direkt von den Trainern.</div></div></div><div class="tm-tlink"><div class="tm-wt">Spielform</div><div class="tm-sf"><img src="bilder/spielform.png" alt="Kinderfußball: 3 gegen 3 auf vier Minitore, Spielfeste, ohne Tabelle"><div style="font-size:15px;margin-top:10px">Im Kinderfußball gibt es keine Meisterschaft und keine Tabelle. Gespielt wird in kleinen Teams, damit jedes Kind oft am Ball ist und Spaß hat.</div></div></div></div></div>
+<div class="tm-box tm-in"><div class="tm-w"><div class="tm-tlink"><div class="tm-wt">Spiele</div><div class="tm-tlink-in"><i class="fa fa-calendar"></i><div style="font-size:15px;max-width:340px">Die Termine für Spielfeste und Turniere bekommt ihr direkt von den Trainern.</div></div></div><div class="tm-tlink"><div class="tm-wt">Spielform</div><div class="tm-sf"><img class="tm-sf-quer" src="bilder/spielform-g-quer.png" alt="So spielen unsere Kleinen: 2 gegen 2 oder 3 gegen 3 auf vier Minitore, Champions-League-Modus, ohne Tabelle"><img class="tm-sf-hoch" src="bilder/spielform-g-hoch.png" alt="So spielen unsere Kleinen: 2 gegen 2 oder 3 gegen 3 auf vier Minitore, Champions-League-Modus, ohne Tabelle"><div style="font-size:15px;margin-top:10px">Bei Bambini und G-Jugend gibt es keine Meisterschaft und keine Tabelle. Gespielt wird 2 gegen 2 oder 3 gegen 3 auf vier Minitore, an Spieltagen im Champions-League-Modus: Wer gewinnt, rückt ein Feld auf.</div></div></div></div></div>
 </div>
 <div class="tm"><div class="tm-fuss">
 <div style="flex:999 1 460px;min-width:0"><div class="tm-fuss-t">Alle Mannschaften</div><div class="tm-teams"><a class="tm-team" href="https://tsv-grossenkneten.de/erste-herren">1. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/zweite-herren">2. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/id-3-herren">3. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/alte-herren">Ü32</a><a class="tm-team" href="https://tsv-grossenkneten.de/ue48">Ü48</a><a class="tm-team" href="https://tsv-grossenkneten.de/a1">A-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/b1">B-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/c1">1. C-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/id-2-c-jugend">2. C-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/d1">1. D-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/d2">2. D-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/e1">1. E-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/e2">2. E-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/f1">F-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/f2">G-Jugend</a><a class="tm-team akt" href="https://tsv-grossenkneten.de/g1">Bambini</a></div></div>
