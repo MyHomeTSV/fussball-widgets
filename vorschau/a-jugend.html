@@ -47,17 +47,17 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-mach-t i{font-size:22px;width:26px;text-align:center}.tm-mach-p .tm-mach-t i{color:#e3001b}
 .tm-mach-x{font-size:15px;margin-top:2px}
 .tm-mach>div>div:first-child{flex:1 1 220px}
-.tm a.tm-btnw{display:inline-block;background:#fff;color:#e3001b;text-decoration:none;font-weight:700;font-size:16px;padding:11px 20px;border-radius:999px;white-space:nowrap}
-.tm a.tm-pwbtn{font-size:16px;padding:9px 20px;white-space:nowrap}
+.tm .tm-btnw{display:inline-block;background:#fff;color:#e3001b;text-decoration:none;font-weight:700;font-size:16px;padding:11px 20px;border-radius:999px;white-space:nowrap}
+.tm .tm-pwbtn{font-size:16px;padding:9px 20px;white-space:nowrap}
 .tm-card-t{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px}
 .tm-card-t i{color:#e3001b;font-size:24px;width:26px;text-align:center}
 .tm-list{margin-top:10px;display:flex;flex-direction:column;gap:6px}
 .tm-li{display:flex;justify-content:space-between;gap:10px;background:#f3f1ef;padding:8px 12px}
 .tm-li span{text-align:right}
 .tm-klein{font-size:14px;color:#555;margin-top:8px}
-.tm a.tm-btn,.tm-btn{display:inline-block;background:#e3001b;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:12px 20px;border-radius:999px;margin-top:12px}
-.tm a.tm-btn2{display:inline-block;border:2px solid #e3001b;color:#b20a1e;text-decoration:none;font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px}
-.tm a.tm-pill{display:inline-block;background:#e3001b;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px}
+.tm .tm-btn,.tm-btn{display:inline-block;background:#e3001b;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:12px 20px;border-radius:999px;margin-top:12px}
+.tm .tm-btn2{display:inline-block;border:2px solid #e3001b;color:#b20a1e;text-decoration:none;font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px}
+.tm .tm-pill{display:inline-block;background:#e3001b;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px}
 .tm-leute{display:flex;flex-wrap:wrap;gap:14px}
 .tm-p{flex:1 1 300px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:12px 14px;align-items:center;background:#f3f1ef;padding:14px}
 .tm-p img,.tm-ini{width:80px;height:100px;object-fit:cover;flex:none;background:#d9d5d0}
@@ -72,8 +72,8 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .t-b b{background:linear-gradient(135deg,#e9edf1,#8d97a1 55%,#c3cbd3);color:#1f1f1f}
 .t-a b{background:linear-gradient(135deg,#ffe27a,#c79a16 55%,#efc842);color:#1f1f1f}
 .tm-liz.offen{border:2px dashed #999;opacity:.75}
-.tm a.tm-liz{color:#1f1f1f;text-decoration:none;cursor:pointer}
-.tm a.tm-liz:hover{border-color:#e3001b}
+.tm .tm-liz{color:#1f1f1f;text-decoration:none;cursor:pointer}
+.tm .tm-liz:hover{border-color:#e3001b}
 .tm-leg{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .tm-leg-z{display:flex;gap:12px;align-items:center;font-size:14px;background:#f3f1ef;padding:8px 10px}
 .tm-leg-z .tm-liz{flex:none;width:210px}
@@ -110,25 +110,27 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-fuss{background:#1f1f1f;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start}
 .tm-fuss-t{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#bbb;margin-bottom:6px}
 .tm-teams{display:flex;flex-wrap:wrap;gap:6px}
-.tm a.tm-team{color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:4px 9px;background:#3a3a3a}
-.tm a.tm-team.akt{background:#e3001b}
+.tm .tm-team{color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:4px 9px;background:#3a3a3a}
+.tm .tm-team.akt{background:#e3001b}
 .tm-kan{flex:0 1 auto;min-width:0}
 .tm-kan-r{display:flex;gap:6px;flex-wrap:wrap}
-.tm a.tm-kanal{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
-.tm a.tm-kanal i{font-size:17px}
-.tm a.k-pw{background:#e3001b}.tm a.k-ig{background:#a4285e}.tm a.k-wa{background:#1e7a36}.tm a.k-fb{background:#2b549e}
+.tm .tm-kanal{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+.tm .tm-kanal i{font-size:17px}
+.tm .k-pw{background:#e3001b}.tm .k-ig{background:#a4285e}.tm .k-wa{background:#1e7a36}.tm .k-fb{background:#2b549e}
 .tm-pop{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:12px;overflow:auto}
-.tm-pop:target{display:flex}
+.tm-pop:target,.tm-pop-cb:checked+.tm-pop{display:flex}
+.tm-pop-cb{position:fixed;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.tm label[for]{cursor:pointer;margin:0;font-weight:inherit}
 .tm-pop-bg{position:fixed;inset:0;background:rgba(20,20,20,.55)}
 .tm-pop-box{position:relative;background:#fff;width:100%;max-width:520px;box-shadow:0 12px 40px rgba(0,0,0,.35);border-top:6px solid #e3001b}
-.tm a.tm-x{position:absolute;top:6px;right:6px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#1f1f1f;text-decoration:none;font-weight:400}
+.tm .tm-x{position:absolute;top:6px;right:6px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#1f1f1f;text-decoration:none;font-weight:400}
 .tm-pop-k{color:#e3001b;font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
 .tm-pop-t{font-weight:700;font-size:25px;line-height:1.15;margin:2px 40px 6px 0}
 .tm-pop-p{display:flex;gap:12px;align-items:center;background:#f3f1ef;padding:12px}
 .tm-pop-p .tm-ini,.tm-pop-p img{width:56px;height:70px;font-size:20px}
-.tm a.tm-big{display:inline-block;background:#e3001b;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px}
-.tm a.tm-big2{display:inline-block;border:2px solid #e3001b;color:#b20a1e;text-decoration:none;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px}
-.tm a.tm-dark{display:inline-block;background:#1f1f1f;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px}
+.tm .tm-big{display:inline-block;background:#e3001b;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px}
+.tm .tm-big2{display:inline-block;border:2px solid #e3001b;color:#b20a1e;text-decoration:none;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px}
+.tm .tm-dark{display:inline-block;background:#1f1f1f;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px}
 @media (max-width:700px){
 .tm-fotobox{height:auto}.tm-fotobg{display:none}.tm-foto{height:auto}
 .tm-band-r{gap:8px 10px;flex-wrap:wrap;max-width:100%}.tm-band-r .tm-plab{text-align:left}.tm-band-r .tm-plab br{display:none}.tm-plogos{max-width:100%}.tm-plogo{height:64px;max-width:100%}.tm-plogo img{max-height:50px;max-width:100%}.tm-plogo.frei{height:auto}.tm-plogo.frei img{max-height:84px;max-width:100%}
@@ -158,7 +160,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div class="tm-mach">
 <div class="tm-mach-s"><div><div class="tm-mach-t"><i class="fa fa-users"></i>Mitspielen?</div>
 <div class="tm-mach-x">Du willst bei uns spielen? Melde dich einfach.</div></div>
-<a class="tm-btnw" href="#mitspielen">Probetraining</a></div>
+<label class="tm-btnw" for="pop-mitspielen" role="button" tabindex="0">Probetraining</label></div>
 <div class="tm-mach-p"><div><div class="tm-mach-t"><i class="fa fa-handshake-o"></i>Partner werden?</div>
 <div class="tm-mach-x">Du willst uns als Unternehmen unterstützen? Wir freuen uns.</div></div>
 <a class="tm-btn2 tm-pwbtn" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DOjuR4UJI0KknMgnkCfjLCUbKt0xGTNKjPdosYczXlVUOTYwR0lXSEo3WjVUMjRCRTJEWEVWM0owVCQlQCN0PWcu" target="_blank" rel="noopener">Partner werden</a></div>
@@ -168,10 +170,10 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div class="tm-box tm-in"><div class="tm-leute">
 <div class="tm-p"><img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/ansprechpartner/schoon.jpeg" alt="Marvin Schoon"><div style="min-width:0">
 <div class="tm-n">Marvin Schoon</div><div class="tm-r">Trainer</div>
-<div class="tm-acts"><a class="tm-pill" href="tel:+4917670663696"><i class="fa fa-phone"></i> 0176 70663696</a> <a class="tm-btn2" href="mailto:marvin.schoon@tsv-grossenkneten.de"><i class="fa fa-envelope"></i> E-Mail</a></div></div><div class="tm-lizen"><a href="#lizenzen" class="tm-liz t-basis" title="DFB-Basis-Coach – was bedeutet das?"><b><i class="fa fa-graduation-cap"></i></b>DFB-Basis-Coach</a></div></div>
+<div class="tm-acts"><a class="tm-pill" href="tel:+4917670663696"><i class="fa fa-phone"></i> 0176 70663696</a> <a class="tm-btn2" href="mailto:marvin.schoon@tsv-grossenkneten.de"><i class="fa fa-envelope"></i> E-Mail</a></div></div><div class="tm-lizen"><label class="tm-liz t-basis" for="pop-lizenzen" role="button" tabindex="0" title="DFB-Basis-Coach – was bedeutet das?"><b><i class="fa fa-graduation-cap"></i></b>DFB-Basis-Coach</label></div></div>
 <div class="tm-p"><div class="tm-ini" aria-hidden="true">KS</div><div style="min-width:0">
 <div class="tm-n">Kian Staggenborg</div><div class="tm-r">Trainer</div>
-<div class="tm-acts"><a class="tm-pill" href="tel:+4915772481637"><i class="fa fa-phone"></i> 01577 2481637</a> <a class="tm-btn2" href="mailto:kian.staggenborg@tsv-grossenkneten.de"><i class="fa fa-envelope"></i> E-Mail</a></div></div><div class="tm-lizen"><a href="#lizenzen" class="tm-liz t-basis" title="DFB-Basis-Coach – was bedeutet das?"><b><i class="fa fa-graduation-cap"></i></b>DFB-Basis-Coach</a></div></div>
+<div class="tm-acts"><a class="tm-pill" href="tel:+4915772481637"><i class="fa fa-phone"></i> 01577 2481637</a> <a class="tm-btn2" href="mailto:kian.staggenborg@tsv-grossenkneten.de"><i class="fa fa-envelope"></i> E-Mail</a></div></div><div class="tm-lizen"><label class="tm-liz t-basis" for="pop-lizenzen" role="button" tabindex="0" title="DFB-Basis-Coach – was bedeutet das?"><b><i class="fa fa-graduation-cap"></i></b>DFB-Basis-Coach</label></div></div>
 </div></div></div>
 <div class="tm"><div class="tm-ks">
 <img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/kinderschutz/kinderschutz-signet.png" alt="Kinderschutz Fußballabteilung">
@@ -191,10 +193,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <a class="tm-kanal k-wa" href="https://whatsapp.com/channel/0029VaE4eES9WtC3unM8V80q" target="_blank" rel="noopener"><i class="fa fa-whatsapp"></i> WhatsApp-Kanal</a>
 <a class="tm-kanal k-fb" href="https://www.facebook.com/tsvgrossenknetenfussball" target="_blank" rel="noopener"><i class="fa fa-facebook-official"></i> Facebook</a></div></div>
 </div></div>
-<div class="tm"><div class="tm-pop" id="mitspielen" role="dialog" aria-label="Probetraining">
-<a class="tm-pop-bg" href="#" aria-label="Schließen"></a>
-<div class="tm-pop-box">
-<a class="tm-x" href="#" aria-label="Schließen">×</a>
+<div class="tm"><input type="checkbox" class="tm-pop-cb" id="pop-mitspielen" aria-hidden="true" tabindex="-1"><div class="tm-pop" id="mitspielen" role="dialog" aria-label="Probetraining"><label class="tm-pop-bg" for="pop-mitspielen" aria-label="Schließen"></label><div class="tm-pop-box"><label class="tm-x" for="pop-mitspielen" role="button" tabindex="0" aria-label="Schließen">×</label>
 <div style="padding:20px 22px 8px">
 <div class="tm-pop-k">Probetraining · A-Jugend</div>
 <div class="tm-pop-t">Am liebsten persönlich</div>
@@ -209,10 +208,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div style="flex:999 1 220px;font-size:15px"><b>Lieber schreiben?</b> Dann füll kurz das Formular aus, wir melden uns bei dir.</div>
 <a class="tm-dark" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DOjuR4UJI0KknMgnkCfjLCUbKt0xGTNKjPdosYczXlVUQlJVNDY4VjgyNEwyVzdaNTk1UkE1S0pEMiQlQCN0PWcu" target="_blank" rel="noopener">Zum Formular</a></div>
 </div></div></div>
-<div class="tm"><div class="tm-pop" id="lizenzen" role="dialog" aria-label="Unsere Trainer-Abzeichen">
-<a class="tm-pop-bg" href="#" aria-label="Schließen"></a>
-<div class="tm-pop-box fs-weit">
-<a class="tm-x" href="#" aria-label="Schließen">×</a>
+<div class="tm"><input type="checkbox" class="tm-pop-cb" id="pop-lizenzen" aria-hidden="true" tabindex="-1"><div class="tm-pop" id="lizenzen" role="dialog" aria-label="Unsere Trainer-Abzeichen"><label class="tm-pop-bg" for="pop-lizenzen" aria-label="Schließen"></label><div class="tm-pop-box fs-weit"><label class="tm-x" for="pop-lizenzen" role="button" tabindex="0" aria-label="Schließen">×</label>
 <div style="padding:20px 22px 18px">
 <div class="tm-pop-k">Was die Abzeichen bedeuten</div>
 <div class="tm-pop-t">Unsere Trainer-Abzeichen</div>
