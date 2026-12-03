@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>TSV Großenkneten – Neu auf Instagram</title>
+  <!--
+    Kacheln "Neu auf Instagram" für die Fußballseite der TSV-Homepage.
+    Einbindung in Contao als iframe:
+      <iframe src="https://myhometsv.github.io/fussball-widgets/instagram/"
+              style="width:100%;aspect-ratio:4/1;border:0" loading="lazy"
+              title="Neu auf Instagram"></iframe>
+    Andere Anzahl: ?n=3 oder ?n=6 (dann aspect-ratio entsprechend 3/1 bzw. 6/1).
+    Die Bilder liegen hier im Projekt (instagram/bilder), nicht bei Instagram.
+    Aktualisiert werden sie automatisch zweimal am Tag (.github/workflows/instagram.yml).
+  -->
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: transparent; font-family: Arial, Helvetica, sans-serif; }
+    #kacheln { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 8px; height: 100%; }
+    .kachel { position: relative; display: block; overflow: hidden; border-radius: 6px; background: #eeeeee; }
+    .kachel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+    .kachel .art { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; fill: #fff;
+                   filter: drop-shadow(0 0 2px rgba(0,0,0,.6)); }
+    .kachel .text { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 10px;
+                    background: linear-gradient(to top, rgba(227,0,27,.92), rgba(227,0,27,.55) 55%, rgba(227,0,27,0));
+                    color: #fff; font-size: 13px; line-height: 1.35; opacity: 0; transition: opacity .25s; }
+    .kachel:hover img, .kachel:focus img { transform: scale(1.04); }
+    .kachel:hover .text, .kachel:focus .text { opacity: 1; }
+    @media (max-width: 600px) { #kacheln { gap: 4px; } .kachel .text { display: none; } .kachel .art { width: 14px; height: 14px; } }
+    #hinweis { display: none; padding: 16px; font-size: 14px; color: #5b5b5b; }
+    #hinweis a { color: #E3001B; }
+  </style>
+</head>
+<body>
+  <div id="kacheln"></div>
+  <div id="hinweis">Unsere Beiträge findest du auf
+    <a href="https://www.instagram.com/tsvgrossenknetenfussball/" target="_blank" rel="noopener">Instagram</a>.</div>
+  <script>
+    (function () {
+      var n = parseInt(new URLSearchParams(location.search).get('n'), 10);
+      if (!(n >= 1 && n <= 6)) n = 4;
+      var box = document.getElementById('kacheln');
+      box.style.setProperty('--n', n);
+      var symbole = {
+        video: '<svg class="art" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+        album: '<svg class="art" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11v13H4z M8 3h12v13h-2V5H8z"/></svg>'
+      };
+      function fehler() { box.style.display = 'none'; document.getElementById('hinweis').style.display = 'block'; }
+      function sicher(t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; }
+      fetch('beitraege.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) {
+          var liste = (j.beitraege || []).slice(0, n);
+          if (!liste.length) return fehler();
+          liste.forEach(function (b) {
+            if (!/^https:\/\/www\.instagram\.com\//.test(b.link || '')) return;
+            var a = document.createElement('a');
+            a.className = 'kachel'; a.href = b.link; a.target = '_blank'; a.rel = 'noopener';
+            a.title = 'Auf Instagram ansehen';
+            a.innerHTML = '<img src="' + sicher(b.bild) + '" alt="' + sicher(b.text) + '" loading="lazy">' +
+              (symbole[b.art] || '') + '<span class="text">' + sicher(b.text) + '</span>';
+            box.appendChild(a);
+          });
+        })
+        .catch(fehler);
+    })();
+  </script>
+</body>
+</html>

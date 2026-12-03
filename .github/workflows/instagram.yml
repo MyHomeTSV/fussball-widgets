@@ -1,0 +1,42 @@
+name: Instagram-Beitraege holen
+
+on:
+  schedule:
+    - cron: "13 5,17 * * *"   # zweimal am Tag (ca. 6:13 und 18:13 Uhr deutscher Zeit)
+  workflow_dispatch:           # von Hand starten: Actions > Instagram-Beitraege holen > Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Beitraege bei Behold abrufen
+        run: python3 instagram/abruf.py
+
+      - name: Aenderungen speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # GitHub schaltet zeitgesteuerte Ablaeufe nach 60 Tagen ohne Aenderung ab.
+          # Darum alle 25 Tage ein kleines Lebenszeichen, auch wenn es keine neuen Beitraege gibt.
+          letzte=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - letzte )) -gt $((25*24*3600)) ]; then
+            date -u +"%Y-%m-%d" > instagram/stand.txt
+          fi
+          git add instagram
+          if git diff --cached --quiet; then
+            echo "Nichts Neues."
+          else
+            git commit -m "Instagram-Beitraege aktualisiert"
+            git push
+          fi
