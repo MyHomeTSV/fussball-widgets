@@ -29,3 +29,19 @@ In Contao als iframe:
 - Beitrag nicht auf der Homepage zeigen: Instagram-Link in `instagram/ausblenden.txt` eintragen.
 - Fällt Behold aus, bleiben die letzten Beiträge stehen. Instagram-Verbindung abgelaufen: bei Behold anmelden, unter Sources neu verbinden.
 - Von Hand aktualisieren: Actions > „Instagram-Beitraege holen“ > Run workflow.
+
+## Spieltag-Kalender (roter Spieltag-Streifen, Element 03_spieltag)
+
+Seite: `https://myhometsv.github.io/fussball-widgets/spieltag/` (auf weißem Hintergrund: `?hg=hell`)
+
+In Contao als iframe (Höhe 300px, am Handy 340px):
+`<iframe src="https://myhometsv.github.io/fussball-widgets/spieltag/" style="display:block;width:100%;height:300px;border:0" loading="lazy" title="Spiele unserer Mannschaften in dieser Woche"></iframe>`
+
+- Zeigt die Kalenderwoche Montag bis Sonntag, mit Pfeil bis zu 4 Wochen weiter. Filter Alle / Herren / Jugend.
+- Jede Karte: Uhrzeit, Wettbewerb, unsere Mannschaft, Gegner mit Logo, Spielstätte und „Heim am Esch“ bzw. „Auswärts in …“. Turniere (Halle, F/G) stehen als eine Karte.
+- Quelle: Vereinsspielplan bei fussball.de, abgefragt über einen Datumsbereich. Hängt nicht an der Saison, muss im Sommer nicht neu angelegt werden. Ergebnisse werden nicht gelesen.
+- GitHub holt die Spiele alle 2 Stunden (`.github/workflows/spieltag.yml`, Skript `spieltag/abruf.py`), Logos liegen in `spieltag/logos/`.
+- `spieltag/mannschaften.json`: fussball.de-Name → unsere Mannschaft (z. B. „JSG Großenkneten U15 I“ → „1. C-Jugend U15“). Fehlt eine Regel, erscheint die Mannschaft mit allgemeinem Namen und steht in `status.json` unter `unbekannt`.
+- `spieltag/orte.json`: unsere Spielorte (Am Esch, Hauptstraße, Huntlosen). Alles andere gilt als auswärts.
+- Störung: Liefert fussball.de länger als 6 Stunden nichts Lesbares, steht in `spieltag/status.json` `"stoerung": true`, die Seite zeigt dann das normale fussball.de-Widget (`?w=verein-spiele`). Der Commit heißt dann „STOERUNG Spieltag-Kalender: …“. Ein Flow in Office 365 liest diese Commits und schreibt an abteilungsleiter-fussball@ (Vorlage `spieltag-stoerung`, Steckbrief im SharePoint unter 05_Vorlagen/E-Mail/eingang).
+- Von Hand aktualisieren: Actions > „Spieltag-Kalender holen“ > Run workflow.

@@ -34,6 +34,11 @@ Welches fussball.de-Widget dahintersteckt, steht in `widgets.json`. Muss ein Wid
 | G-Jugend U7 I | Letzte/Nächste Spiele | https://myhometsv.github.io/fussball-widgets/?w=g-jugend-u7-1-spiele |
 | G-Jugend U7 II | Letzte/Nächste Spiele | https://myhometsv.github.io/fussball-widgets/?w=g-jugend-u7-2-spiele |
 
+## Spieltag-Kalender
+
+Eigener Kalender aller Mannschaften für den roten Spieltag-Streifen: https://myhometsv.github.io/fussball-widgets/spieltag/
+Braucht kein Widget bei fussball.de und keine Pflege zur neuen Saison. Nur wenn eine Mannschaft neu gemeldet wird, ggf. eine Regel in `spieltag/mannschaften.json` ergänzen (eine Mail an abteilungsleiter-fussball@ weist darauf hin). Details im README.
+
 ## Tabellen der Jugend
 
 A- bis D-Jugend haben seit 03.12.2026 Tabellen-Widgets wie die Herren (Festlegung von Stefan). Jugendtabellen wechseln mit jeder Runde (Herbst, Frühjahr), deshalb müssen diese sechs Widgets zweimal im Jahr neu angelegt werden (siehe Pflege). Die aktuellen gelten für die Herbst-Staffeln 2026/27.

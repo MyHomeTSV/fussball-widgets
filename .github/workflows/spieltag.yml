@@ -44,7 +44,25 @@ jobs:
             echo "Nichts Neues."
             exit 0
           fi
-          git commit -m "Spieltag-Kalender aktualisiert"
+          # Commit-Text als Signal fuer den Flow in Office 365 (liest den Feed
+          # https://github.com/MyHomeTSV/fussball-widgets/commits/main/spieltag/status.json.atom):
+          #   STOERUNG …  = fussball.de liefert seit mehr als 6 Stunden nichts Lesbares
+          #   WIEDER OK … = Abruf klappt wieder
+          #   HINWEIS …   = neue Mannschaft ohne Regel in mannschaften.json
+          neu=$(jq -r '.stoerung' spieltag/status.json)
+          alt=$(git show HEAD:spieltag/status.json 2>/dev/null | jq -r '.stoerung' || echo "false")
+          unb_neu=$(jq -c '.unbekannt' spieltag/status.json)
+          unb_alt=$(git show HEAD:spieltag/status.json 2>/dev/null | jq -c '.unbekannt' || echo "[]")
+          if [ "$neu" = "true" ] && [ "$alt" != "true" ]; then
+            text="STOERUNG Spieltag-Kalender: $(jq -r '.fehler' spieltag/status.json | head -c 200)"
+          elif [ "$neu" != "true" ] && [ "$alt" = "true" ]; then
+            text="WIEDER OK Spieltag-Kalender: Abruf bei fussball.de klappt wieder"
+          elif [ "$unb_neu" != "$unb_alt" ] && [ "$unb_neu" != "[]" ]; then
+            text="HINWEIS Spieltag-Kalender: Mannschaft ohne Zuordnung: $(jq -r '.unbekannt | join(", ")' spieltag/status.json | head -c 200)"
+          else
+            text="Spieltag-Kalender aktualisiert"
+          fi
+          git commit -m "$text"
           for versuch in 1 2 3; do
             git pull --rebase --quiet && git push && exit 0
             sleep 10
