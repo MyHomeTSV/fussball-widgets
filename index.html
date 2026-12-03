@@ -7,11 +7,13 @@
   <title>TSV Großenkneten – fussball.de</title>
   <!--
     Eine Seite für alle fussball.de-Widgets der Fußballabteilung.
-    Aufruf: https://myhometsv.github.io/fussball-widgets/?id=WIDGET-ID&type=TYP
-      TYP: team-matches (Letzte/Nächste Spiele Mannschaft), table (Tabelle),
-           club-matches (Spiele Verein), next-match (Nächstes Spiel)
-    Die Widgets werden bei fussball.de im Vereinskonto angelegt, Website:
-    https://myhometsv.github.io/fussball-widgets/
+    Aufruf mit festem Namen (empfohlen, so steht es in Contao):
+      https://myhometsv.github.io/fussball-widgets/?w=1-herren-tabelle
+      Welche Widget-ID hinter dem Namen steckt, steht in widgets.json.
+      Muss ein Widget getauscht werden, nur dort die id ändern, Contao bleibt gleich.
+    Aufruf direkt mit ID geht auch:
+      https://myhometsv.github.io/fussball-widgets/?id=WIDGET-ID&type=TYP
+      TYP: team-matches, table, club-matches, next-match
     Kein Zuschnitt, kein Zoom: das Widget passt sich der Breite an (Handy und PC).
   -->
   <style>
@@ -25,24 +27,34 @@
   <div id="hinweis">Die Daten von fussball.de konnten nicht geladen werden.</div>
   <script>
     (function () {
-      var p = new URLSearchParams(location.search);
-      var id = p.get('id') || '';
-      var type = p.get('type') || 'team-matches';
       var erlaubt = ['team-matches', 'table', 'club-matches', 'next-match'];
-      if (!/^[0-9a-f-]{36}$/i.test(id) || erlaubt.indexOf(type) < 0) {
-        document.getElementById('hinweis').style.display = 'block';
-        return;
+      function fehler() { document.getElementById('hinweis').style.display = 'block'; }
+      function zeige(id, type) {
+        if (!/^[0-9a-f-]{36}$/i.test(id || '') || erlaubt.indexOf(type) < 0) { fehler(); return; }
+        var d = document.createElement('div');
+        d.className = 'fussballde_widget';
+        d.setAttribute('data-id', id);
+        d.setAttribute('data-type', type);
+        d.style.width = '100%';
+        document.getElementById('widget').appendChild(d);
+        var s = document.createElement('script');
+        s.src = 'https://www.fussball.de/widgets.js';
+        s.onerror = fehler;
+        document.body.appendChild(s);
       }
-      var d = document.createElement('div');
-      d.className = 'fussballde_widget';
-      d.setAttribute('data-id', id);
-      d.setAttribute('data-type', type);
-      d.style.width = '100%';
-      document.getElementById('widget').appendChild(d);
-      var s = document.createElement('script');
-      s.src = 'https://www.fussball.de/widgets.js';
-      s.onerror = function () { document.getElementById('hinweis').style.display = 'block'; };
-      document.body.appendChild(s);
+      var p = new URLSearchParams(location.search);
+      var name = p.get('w');
+      if (name) {
+        fetch('widgets.json', { cache: 'no-cache' })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            var e = j.widgets && j.widgets[name];
+            if (e) { zeige(e.id, e.type); } else { fehler(); }
+          })
+          .catch(fehler);
+      } else {
+        zeige(p.get('id'), p.get('type') || 'team-matches');
+      }
     })();
   </script>
 </body>
