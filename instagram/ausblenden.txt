@@ -1,0 +1,4 @@
+# Beitraege, die NICHT auf der Homepage erscheinen sollen (z. B. erkennbare Kinderfotos).
+# Pro Zeile den Instagram-Link eintragen, z. B.:
+# https://www.instagram.com/p/AbCdEf123/
+# Beim naechsten Abruf (morgens oder abends) ist der Beitrag von der Homepage verschwunden.
