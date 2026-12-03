@@ -27,18 +27,17 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-foto{position:relative;display:block;width:100%;height:100%;object-fit:contain}
 .tm-band{background:#e3001b;color:#fff;padding:18px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 .tm-band-l{flex:999 1 360px}
-.tm-band-r{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.tm-band-r .tm-plab{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.tm-plogos{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-.tm-plogo{background:#fff;height:100px;min-width:120px;padding:10px 14px;display:flex;align-items:center;justify-content:center}
-.tm-plogo img{max-height:80px;max-width:280px;width:auto;height:auto}
-.tm-plogo.frei{background:none;padding:0;height:130px}
-.tm-plogo.frei img{max-height:130px;max-width:none}
-.tm a.tm-plink{color:#fff;font-size:13px;font-weight:700}
+.tm-band-r{flex:0 0 auto;display:flex;align-items:center;gap:14px}
+.tm-band-r .tm-plab{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:right;line-height:1.4}
+.tm-plogos{display:flex;flex-wrap:wrap;gap:10px}
+.tm-plogo{background:#fff;height:84px;padding:8px 12px;display:flex;align-items:center;justify-content:center}
+.tm-plogo img{max-height:68px;max-width:240px;width:auto;height:auto}
+.tm-plogo.frei{background:none;padding:0;height:100px}
+.tm-plogo.frei img{max-height:100px;max-width:none}
 .tm-kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .tm-band h1{margin:0;font-size:44px;line-height:1.05;font-weight:700;color:#fff;text-transform:none}
 .tm-satz{font-size:18px;margin-top:4px}
-.tm-fotonote{padding:8px 28px;font-size:13px;color:#666;background:#f3f1ef}
+.tm-fotonote{position:absolute;left:12px;bottom:8px;z-index:2;color:#fff;font-size:12px;text-shadow:0 1px 3px #000}
 .tm-row{display:flex;flex-wrap:wrap;gap:16px}
 .tm-card{flex:1 1 300px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);border-top:5px solid #e3001b;padding:18px 20px}
 .tm-card-t{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px}
@@ -80,7 +79,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-kan-r{display:flex;gap:6px;flex-wrap:wrap}
 .tm a.tm-kanal{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
 .tm a.tm-kanal i{font-size:17px}
-.tm a.k-ig{background:#a4285e}.tm a.k-wa{background:#1e7a36}.tm a.k-fb{background:#2b549e}
+.tm a.k-pw{background:#e3001b}.tm a.k-ig{background:#a4285e}.tm a.k-wa{background:#1e7a36}.tm a.k-fb{background:#2b549e}
 .tm-pop{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:12px;overflow:auto}
 .tm-pop:target{display:flex}
 .tm-pop-bg{position:fixed;inset:0;background:rgba(20,20,20,.55)}
@@ -95,10 +94,10 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm a.tm-dark{display:inline-block;background:#1f1f1f;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px}
 @media (max-width:700px){
 .tm-fotobox{height:auto}.tm-fotobg{display:none}.tm-foto{height:auto}
-.tm-band-r{align-items:flex-start}.tm-plogos{justify-content:flex-start}.tm-plogo{height:84px}.tm-plogo img{max-height:64px;max-width:240px}.tm-plogo.frei{height:110px}.tm-plogo.frei img{max-height:110px}
+.tm-band-r{gap:10px}.tm-band-r .tm-plab{text-align:left}.tm-plogo{height:64px}.tm-plogo img{max-height:50px;max-width:200px}.tm-plogo.frei{height:84px}.tm-plogo.frei img{max-height:84px}
 .tm{font-size:16px}
 .tm-band{padding:14px 16px}.tm-band h1{font-size:32px}.tm-satz{font-size:16px}
-.tm-fotonote{padding:6px 16px}
+.tm-fotonote{left:8px;bottom:5px;font-size:11px}
 .tm-in{padding:14px}.tm-h2{font-size:20px}
 .tm-p img,.tm-p .tm-ini{width:64px;height:80px}
 .tm-fuss{padding:18px 16px}
@@ -107,9 +106,9 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div class="tm">
 <div class="tm-crumb"><a href="https://tsv-grossenkneten.de/fussball">Fußball</a> › Jugend › <strong>A-Jugend (U19)</strong></div>
 <div class="tm-box">
-<div class="tm-fotobox"><img class="tm-fotobg" src="https://tsv-grossenkneten.de/files/tsv/content/fussball/mannschaftsfotos/2026/2026_U19.png" alt="" aria-hidden="true"><img class="tm-foto" src="https://tsv-grossenkneten.de/files/tsv/content/fussball/mannschaftsfotos/2026/2026_U19.png" alt="Mannschaftsfoto A-Jugend (U19)"></div>
-<div class="tm-band"><div class="tm-band-l"><div class="tm-kicker">Fußball · Jugend · JSG Großenkneten</div><h1>A-Jugend (U19)</h1><div class="tm-satz">Die letzte Station vor dem Herrenbereich.</div></div><div class="tm-band-r"><div class="tm-plab">Unterstützt von</div><div class="tm-plogos"><div class="tm-plogo frei"><img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/sponsoring/nachwuchs-foerderer/2022_Logo_Fo%CC%88rderer.png" alt="Nachwuchsförderer der Fußballabteilung" title="Nachwuchsförderer der Fußballabteilung"></div></div><a class="tm-plink" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DOjuR4UJI0KknMgnkCfjLCUbKt0xGTNKjPdosYczXlVUOTYwR0lXSEo3WjVUMjRCRTJEWEVWM0owVCQlQCN0PWcu" target="_blank" rel="noopener">Auch Partner werden?</a></div></div>
-<div class="tm-fotonote">Foto: 2026</div>
+<div class="tm-fotobox"><img class="tm-fotobg" src="https://tsv-grossenkneten.de/files/tsv/content/fussball/mannschaftsfotos/2026/2026_U19.png" alt="" aria-hidden="true"><img class="tm-foto" src="https://tsv-grossenkneten.de/files/tsv/content/fussball/mannschaftsfotos/2026/2026_U19.png" alt="Mannschaftsfoto A-Jugend (U19)"><div class="tm-fotonote">Foto: 2026</div></div>
+<div class="tm-band"><div class="tm-band-l"><div class="tm-kicker">Fußball · Jugend · JSG Großenkneten</div><h1>A-Jugend (U19)</h1><div class="tm-satz">Die letzte Station vor dem Herrenbereich.</div></div><div class="tm-band-r"><div class="tm-plab">Unterstützt<br>von</div><div class="tm-plogos"><div class="tm-plogo frei"><img src="bilder/nachwuchsfoerderer.png" alt="Nachwuchsförderer der Fußballabteilung" title="Nachwuchsförderer der Fußballabteilung"></div></div></div></div>
+
 </div>
 </div>
 <div class="tm"><div class="tm-row">
@@ -146,7 +145,8 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div style="flex:999 1 460px;min-width:0"><div class="tm-fuss-t">Alle Mannschaften</div><div class="tm-teams"><a class="tm-team" href="https://tsv-grossenkneten.de/erste-herren">1. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/zweite-herren">2. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/id-3-herren">3. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/alte-herren">Ü32</a><a class="tm-team" href="https://tsv-grossenkneten.de/ue48">Ü48</a><a class="tm-team akt" href="https://tsv-grossenkneten.de/a1">A-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/b1">B-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/c1">1. C-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/id-2-c-jugend">2. C-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/d1">1. D-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/d2">2. D-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/e1">1. E-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/e2">2. E-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/f1">F-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/f2">G-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/g1">Bambini</a></div></div>
 <div class="tm-kan"><div class="tm-fuss-t">Folg uns</div><div class="tm-kan-r"><a class="tm-kanal k-ig" href="https://www.instagram.com/tsvgrossenknetenfussball/" target="_blank" rel="noopener"><i class="fa fa-instagram"></i> Instagram</a>
 <a class="tm-kanal k-wa" href="https://whatsapp.com/channel/0029VaE4eES9WtC3unM8V80q" target="_blank" rel="noopener"><i class="fa fa-whatsapp"></i> WhatsApp-Kanal</a>
-<a class="tm-kanal k-fb" href="https://www.facebook.com/tsvgrossenknetenfussball" target="_blank" rel="noopener"><i class="fa fa-facebook-official"></i> Facebook</a></div></div></div>
+<a class="tm-kanal k-fb" href="https://www.facebook.com/tsvgrossenknetenfussball" target="_blank" rel="noopener"><i class="fa fa-facebook-official"></i> Facebook</a></div></div>
+<div class="tm-kan"><div class="tm-fuss-t">Unterstützen</div><div class="tm-kan-r"><a class="tm-kanal k-pw" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DOjuR4UJI0KknMgnkCfjLCUbKt0xGTNKjPdosYczXlVUOTYwR0lXSEo3WjVUMjRCRTJEWEVWM0owVCQlQCN0PWcu" target="_blank" rel="noopener"><i class="fa fa-handshake-o"></i> Partner werden</a></div></div>
 </div></div>
 <div class="tm"><div class="tm-pop" id="mitspielen" role="dialog" aria-label="Probetraining anfragen">
 <a class="tm-pop-bg" href="#" aria-label="Schließen"></a>
