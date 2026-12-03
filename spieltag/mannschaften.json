@@ -26,6 +26,7 @@
 
     { "art": "E-Junioren", "muster": "u11 i$", "name": "1. E-Jugend U11", "reihenfolge": 16 },
     { "art": "E-Junioren", "muster": "u11 ii$", "name": "2. E-Jugend U11", "reihenfolge": 17 },
+    { "art": "E-Junioren", "muster": "u10 ii$", "name": "E-Jugend U10 II", "reihenfolge": 18 },
     { "art": "E-Junioren", "muster": "u10", "name": "E-Jugend U10", "reihenfolge": 18 },
 
     { "art": "F-Junioren", "muster": "u9", "name": "F-Jugend U9", "reihenfolge": 19 },
