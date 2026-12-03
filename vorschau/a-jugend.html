@@ -40,10 +40,14 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-fotonote{position:absolute;left:12px;bottom:8px;z-index:2;color:#fff;font-size:12px;text-shadow:0 1px 3px #000}
 .tm-row{display:flex;flex-wrap:wrap;gap:16px}
 .tm-card{flex:1 1 300px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);border-top:5px solid #e3001b;padding:18px 20px}
-.tm-oder{margin-top:18px;padding-top:14px;border-top:1px solid #e5e5e5}
-.tm-oder-t{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
-.tm-oder-t i{color:#e3001b;font-size:20px;width:26px;text-align:center}
-.tm a.tm-pwbtn{margin-top:10px;font-size:15px;padding:8px 16px}
+.tm-mach{display:flex;flex-wrap:wrap;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.tm-mach>div{flex:1 1 380px;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 22px;flex-wrap:wrap}
+.tm-mach-s{background:#e3001b;color:#fff}.tm-mach-p{background:#fff}
+.tm-mach-t{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.tm-mach-t i{font-size:22px;width:26px;text-align:center}.tm-mach-p .tm-mach-t i{color:#e3001b}
+.tm-mach-x{font-size:15px;margin-top:2px;max-width:340px}
+.tm a.tm-btnw{display:inline-block;background:#fff;color:#e3001b;text-decoration:none;font-weight:700;font-size:16px;padding:11px 20px;border-radius:999px;white-space:nowrap}
+.tm a.tm-pwbtn{font-size:16px;padding:9px 20px;white-space:nowrap}
 .tm-card-t{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px}
 .tm-card-t i{color:#e3001b;font-size:24px;width:26px;text-align:center}
 .tm-list{margin-top:10px;display:flex;flex-direction:column;gap:6px}
@@ -101,7 +105,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm a.tm-dark{display:inline-block;background:#1f1f1f;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px}
 @media (max-width:700px){
 .tm-fotobox{height:auto}.tm-fotobg{display:none}.tm-foto{height:auto}
-.tm-band-r{gap:10px}.tm-band-r .tm-plab{text-align:left}.tm-plogo{height:64px}.tm-plogo img{max-height:50px;max-width:200px}.tm-plogo.frei{height:84px}.tm-plogo.frei img{max-height:84px}
+.tm-band-r{gap:8px 10px;flex-wrap:wrap;max-width:100%}.tm-band-r .tm-plab{text-align:left}.tm-band-r .tm-plab br{display:none}.tm-plogos{max-width:100%}.tm-plogo{height:64px;max-width:100%}.tm-plogo img{max-height:50px;max-width:100%}.tm-plogo.frei{height:auto}.tm-plogo.frei img{max-height:84px;max-width:100%}
 .tm{font-size:16px}
 .tm-band{padding:14px 16px}.tm-band h1{font-size:32px}.tm-satz{font-size:16px}
 .tm-fotonote{left:8px;bottom:5px;font-size:11px}
@@ -123,12 +127,14 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div class="tm-list"><div class="tm-li"><strong>Liga</strong><span>Kreisliga (Herbstrunde)</span></div><div class="tm-li"><strong>Jahrgänge</strong><span>2008 und 2009</span></div><div class="tm-li"><strong>Spielt als</strong><span>JSG Großenkneten mit dem FC Huntlosen</span></div></div></div>
 <div class="tm-card"><div class="tm-card-t"><i class="fa fa-clock-o"></i>Training</div>
 <div class="tm-list"><div class="tm-li"><strong>Dienstag</strong><span>18:00–19:30 Uhr</span></div><div class="tm-li"><strong>Donnerstag</strong><span>18:00–19:30 Uhr</span></div><div class="tm-li"><strong>Ort</strong><span>ExxonMobil Arena, Am Esch</span></div></div></div>
-<div class="tm-card"><div class="tm-card-t"><i class="fa fa-users"></i>Mitspielen?</div>
-<div style="margin-top:10px;font-size:15px">Probetraining geht auch ohne Vereinserfahrung. Melde dich einfach.</div>
-<a class="tm-btn" href="#mitspielen">Probetraining anfragen</a>
-<div class="tm-oder"><div class="tm-oder-t"><i class="fa fa-handshake-o"></i>Partner werden?</div>
-<div style="font-size:15px;margin-top:4px">Du willst uns als Unternehmen unterstützen? Wir freuen uns.</div>
-<a class="tm-btn2 tm-pwbtn" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DOjuR4UJI0KknMgnkCfjLCUbKt0xGTNKjPdosYczXlVUOTYwR0lXSEo3WjVUMjRCRTJEWEVWM0owVCQlQCN0PWcu" target="_blank" rel="noopener"><i class="fa fa-handshake-o"></i> Partner werden</a></div></div>
+</div>
+<div class="tm-mach">
+<div class="tm-mach-s"><div><div class="tm-mach-t"><i class="fa fa-users"></i>Mitspielen?</div>
+<div class="tm-mach-x">Probetraining geht auch ohne Vereinserfahrung. Melde dich einfach.</div></div>
+<a class="tm-btnw" href="#mitspielen">Probetraining anfragen</a></div>
+<div class="tm-mach-p"><div><div class="tm-mach-t"><i class="fa fa-handshake-o"></i>Partner werden?</div>
+<div class="tm-mach-x">Du willst uns als Unternehmen unterstützen? Wir freuen uns.</div></div>
+<a class="tm-btn2 tm-pwbtn" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DOjuR4UJI0KknMgnkCfjLCUbKt0xGTNKjPdosYczXlVUOTYwR0lXSEo3WjVUMjRCRTJEWEVWM0owVCQlQCN0PWcu" target="_blank" rel="noopener">Partner werden</a></div>
 </div></div>
 <div class="tm" id="kontakt">
 <h2 class="tm-h2">Trainer und Betreuer</h2>
