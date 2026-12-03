@@ -11,6 +11,7 @@
       <iframe src="https://myhometsv.github.io/fussball-widgets/spieltag/"
               style="display:block;width:100%;height:300px;border:0" loading="lazy"
               title="Spiele dieser Woche"></iframe>
+    Am Handy (bis 600 px Breite) braucht der iframe 340px Höhe, weil der Kopf zweizeilig wird.
     Auf weißem Hintergrund statt im roten Streifen: ?hg=hell
     Die Spiele holt GitHub regelmäßig bei fussball.de ab (.github/workflows/spieltag.yml)
     und legt sie in spiele.json ab. Diese Seite lädt nichts direkt von fussball.de.
@@ -51,7 +52,7 @@
     .karten { display: flex; gap: 8px; flex: 1; min-height: 0; }
 
     /* Karte */
-    .karte { position: relative; width: 214px; flex: 0 0 auto; display: flex; flex-direction: column; background: #fff; border-radius: 8px;
+    .karte { position: relative; width: 224px; flex: 0 0 auto; display: flex; flex-direction: column; background: #fff; border-radius: 8px;
              box-shadow: 0 2px 8px rgba(0,0,0,.18); color: var(--dunkel); text-decoration: none; padding: 10px 12px 10px; overflow: hidden; }
     body.hell .karte { background: var(--hell); box-shadow: none; }
     a.karte:hover, a.karte:focus { outline: 3px solid rgba(255,255,255,.7); outline-offset: 0; }
@@ -71,9 +72,9 @@
     .turnier-logos { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
     .mehr { font-size: 13px; color: var(--grau); margin-left: 2px; }
     .ort { margin-top: auto; padding-top: 8px; }
-    .marke { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; border-radius: 999px; padding: 3px 10px 3px 8px; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .platz { font-size: 13px; color: var(--grau); line-height: 1.25; margin-bottom: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .marke { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; border-radius: 12px; padding: 3px 10px 3px 8px; font-size: 13px; font-weight: 700; line-height: 1.2; }
     .marke svg { width: 13px; height: 13px; fill: currentColor; flex: 0 0 auto; }
-    .marke span { overflow: hidden; text-overflow: ellipsis; }
     .marke.heim { background: var(--rot); color: #fff; }
     .marke.aus { background: var(--dunkel); color: #fff; }
     .hinweis-k { align-self: flex-start; background: var(--dunkel); color: #fff; font-size: 12px; font-weight: 700; border-radius: 3px; padding: 1px 6px; margin: -2px 0 5px; }
@@ -93,7 +94,10 @@
       .woche { font-size: 15px; } .woche small { font-size: 13px; }
       .filter button { font-size: 13px; padding: 3px 9px; }
       .karte { width: 188px; padding: 9px 10px; }
-      .zeit { font-size: 20px; } .wir { font-size: 16px; } .gegen { font-size: 14px; }
+      .zeit { font-size: 20px; } .wir { font-size: 16px; margin-top: 7px; } .gegen { font-size: 14px; margin-top: 5px; }
+      .turnier-logos { flex-wrap: nowrap; overflow: hidden; }
+      .turnier-logos > span:nth-child(n+5) { display: none; }
+      .platz { -webkit-line-clamp: 1; }
     }
   </style>
 </head>
@@ -169,7 +173,8 @@
           h += '<div class="gegen"><span class="vs">gegen</span>' + logo(t.gegner.logo, t.gegner.name) + '<span class="name">' + esc(t.gegner.name) + '</span></div>';
         }
         var ok = t.ort_kennzeichen || {};
-        h += '<div class="ort"><span class="marke ' + (ok.heim ? 'heim' : 'aus') + '" title="' + esc(t.ort || ok.text) + '">' + (ok.heim ? ICON_HEIM : ICON_AUS) + '<span>' + esc(ok.text) + '</span></span></div>';
+        var teile = (t.ort || '').split(', '), platz = teile.length > 2 ? teile.slice(1, -1).join(', ') : '';
+        h += '<div class="ort">' + (platz ? '<div class="platz">' + esc(platz) + '</div>' : '') + '<span class="marke ' + (ok.heim ? 'heim' : 'aus') + '" title="' + esc(t.ort || ok.text) + '">' + (ok.heim ? ICON_HEIM : ICON_AUS) + '<span>' + esc(ok.text) + '</span></span></div>';
         var titel = esc(t.mannschaft + ' – ' + (t.turnier ? (t.wettbewerb || 'Turnier') : 'gegen ' + t.gegner.name) + (t.ort ? ', ' + t.ort : ''));
         if (/^https:\/\/www\.fussball\.de\//.test(t.link || '')) {
           return '<a class="' + cls + '" href="' + esc(t.link) + '" target="_blank" rel="noopener" title="' + titel + ' (bei fussball.de)">' + h + '</a>';
