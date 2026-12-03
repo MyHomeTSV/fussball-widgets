@@ -22,7 +22,9 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-h2{display:inline-block;background:#e3001b;color:#fff;font-weight:700;font-size:24px;line-height:1.3;text-transform:uppercase;padding:8px 18px;margin:0}
 .tm-in{padding:22px}
 .tm-crumb{font-size:14px;color:#555;background:rgba(255,255,255,.85);display:inline-block;padding:4px 10px;margin-bottom:10px}
-.tm-foto{display:block;width:100%;height:auto}
+.tm-fotobox{position:relative;height:380px;overflow:hidden;background:#2a2a2a}
+.tm-fotobg{position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);max-width:none;object-fit:cover;filter:blur(20px) brightness(.55)}
+.tm-foto{position:relative;display:block;width:100%;height:100%;object-fit:contain}
 .tm-band{background:#e3001b;color:#fff;padding:18px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 .tm-band-l{flex:999 1 360px}
 .tm-band-r{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
@@ -87,6 +89,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm a.tm-big2{display:inline-block;border:2px solid #e3001b;color:#b20a1e;text-decoration:none;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px}
 .tm a.tm-dark{display:inline-block;background:#1f1f1f;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px}
 @media (max-width:700px){
+.tm-fotobox{height:auto}.tm-fotobg{display:none}.tm-foto{height:auto}
 .tm-band-r{align-items:flex-start}.tm-plogos{justify-content:flex-start}.tm-plogo{height:64px}.tm-plogo img{max-height:48px}
 .tm{font-size:16px}
 .tm-band{padding:14px 16px}.tm-band h1{font-size:32px}.tm-satz{font-size:16px}
@@ -99,7 +102,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div class="tm">
 <div class="tm-crumb"><a href="https://tsv-grossenkneten.de/fussball">Fußball</a> › Jugend › <strong>A-Jugend (U19)</strong></div>
 <div class="tm-box">
-<img class="tm-foto" src="https://tsv-grossenkneten.de/files/tsv/content/fussball/mannschaftsfotos/2026/2026_U19.png" alt="Mannschaftsfoto A-Jugend (U19)">
+<div class="tm-fotobox"><img class="tm-fotobg" src="https://tsv-grossenkneten.de/files/tsv/content/fussball/mannschaftsfotos/2026/2026_U19.png" alt="" aria-hidden="true"><img class="tm-foto" src="https://tsv-grossenkneten.de/files/tsv/content/fussball/mannschaftsfotos/2026/2026_U19.png" alt="Mannschaftsfoto A-Jugend (U19)"></div>
 <div class="tm-band"><div class="tm-band-l"><div class="tm-kicker">Fußball · Jugend · JSG Großenkneten</div><h1>A-Jugend (U19)</h1><div class="tm-satz">Die letzte Station vor dem Herrenbereich.</div></div><div class="tm-band-r"><div class="tm-plab">Unterstützt von</div><div class="tm-plogos"><div class="tm-plogo"><img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/sponsoring/nachwuchs-foerderer/2022_Logo_Fo%CC%88rderer.png" alt="Nachwuchsförderer der Fußballabteilung" title="Nachwuchsförderer der Fußballabteilung"></div></div><a class="tm-plink" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DOjuR4UJI0KknMgnkCfjLCUbKt0xGTNKjPdosYczXlVUOTYwR0lXSEo3WjVUMjRCRTJEWEVWM0owVCQlQCN0PWcu" target="_blank" rel="noopener">Auch Partner werden?</a></div></div>
 <div class="tm-fotonote">Foto: 2026</div>
 </div>
