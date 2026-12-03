@@ -12,6 +12,8 @@
               style="width:100%;aspect-ratio:4/1;border:0" loading="lazy"
               title="Neu auf Instagram"></iframe>
     Andere Anzahl: ?n=3 oder ?n=6 (dann aspect-ratio entsprechend 3/1 bzw. 6/1).
+    Fußballseite: ?n=5&mobil=3 mit aspect-ratio 4/1 (am Handy 12/5). So haben die Kacheln das Instagram-Format 4:5
+    und werden nicht abgeschnitten; am Handy erscheinen nur die ersten drei.
     Die Bilder liegen hier im Projekt (instagram/bilder), nicht bei Instagram.
     Aktualisiert werden sie automatisch zweimal am Tag (.github/workflows/instagram.yml).
   -->
@@ -28,6 +30,8 @@
     .kachel:hover img, .kachel:focus img { transform: scale(1.04); }
     .kachel:hover .text, .kachel:focus .text { opacity: 1; }
     @media (max-width: 600px) { #kacheln { gap: 4px; } .kachel .text { display: none; } .kachel .art { width: 14px; height: 14px; } }
+    /* Auf schmalen Bildschirmen höchstens 3 Kacheln (dann im iframe aspect-ratio 12/5, Kacheln bleiben im Format 4:5) */
+    @media (max-width: 600px) { #kacheln.max3 { grid-template-columns: repeat(min(var(--n, 4), 3), 1fr); } #kacheln.max3 .kachel:nth-child(n+4) { display: none; } }
     #hinweis { display: none; padding: 16px; font-size: 14px; color: #5b5b5b; }
     #hinweis a { color: #E3001B; }
   </style>
@@ -42,6 +46,7 @@
       if (!(n >= 1 && n <= 6)) n = 4;
       var box = document.getElementById('kacheln');
       box.style.setProperty('--n', n);
+      if (new URLSearchParams(location.search).get('mobil') === '3') box.className = 'max3';
       var symbole = {
         video: '<svg class="art" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
         album: '<svg class="art" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11v13H4z M8 3h12v13h-2V5H8z"/></svg>'
