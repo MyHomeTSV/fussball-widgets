@@ -1,0 +1,115 @@
+{
+  "_hinweis": "Name -> fussball.de-Widget. Zum Tauschen eines Widgets nur die id hier ändern, die Homepage bleibt gleich. Herren-Tabellen zu jeder neuen Saison (Sommer) neu anlegen und hier eintragen.",
+  "widgets": {
+    "verein-spiele": {
+      "mannschaft": "Verein",
+      "type": "club-matches",
+      "id": "8ad65808-17b7-44b8-a226-a60f94e764cc"
+    },
+    "1-herren-spiele": {
+      "mannschaft": "1. Herren",
+      "type": "team-matches",
+      "id": "a63915d9-6f5f-4ecd-a9d9-401293a9da46"
+    },
+    "1-herren-tabelle": {
+      "mannschaft": "1. Herren",
+      "type": "table",
+      "id": "35cadcca-1b8a-420c-ab73-1cd44c8b7cc6"
+    },
+    "1-herren-naechstes-spiel": {
+      "mannschaft": "1. Herren",
+      "type": "next-match",
+      "id": "b5f44775-e65a-42eb-ba5e-bf0b11920da6"
+    },
+    "2-herren-spiele": {
+      "mannschaft": "2. Herren",
+      "type": "team-matches",
+      "id": "3b6a53b7-e28a-4ed4-8fd6-a3dac511256f"
+    },
+    "2-herren-tabelle": {
+      "mannschaft": "2. Herren",
+      "type": "table",
+      "id": "dee66d0f-2c2b-4b49-bcff-a5689520e7c6"
+    },
+    "3-herren-spiele": {
+      "mannschaft": "3. Herren",
+      "type": "team-matches",
+      "id": "e0901450-1296-4fe9-b5a3-42351b54d49a"
+    },
+    "3-herren-tabelle": {
+      "mannschaft": "3. Herren",
+      "type": "table",
+      "id": "1b3182bf-2dd3-4905-b991-c39328796527"
+    },
+    "ue32-spiele": {
+      "mannschaft": "Ü32",
+      "type": "team-matches",
+      "id": "82775605-d40b-47fc-b421-13fde0544147"
+    },
+    "a-jugend-spiele": {
+      "mannschaft": "A-Jugend U19",
+      "type": "team-matches",
+      "id": "3b58fbbd-b499-46d2-a3a3-fb394111ca50"
+    },
+    "b-jugend-spiele": {
+      "mannschaft": "B-Jugend U17",
+      "type": "team-matches",
+      "id": "db1c98f4-0296-4bca-b944-449bbcbe8ff6"
+    },
+    "c1-jugend-spiele": {
+      "mannschaft": "1. C-Jugend U15",
+      "type": "team-matches",
+      "id": "93a532ba-ec27-4c41-ba4a-66fd2ed667d0"
+    },
+    "c2-jugend-spiele": {
+      "mannschaft": "2. C-Jugend U15",
+      "type": "team-matches",
+      "id": "385b6d91-69f0-43d9-b4bc-976cbe8d5e72"
+    },
+    "d1-jugend-spiele": {
+      "mannschaft": "1. D-Jugend U13",
+      "type": "team-matches",
+      "id": "0209f734-9b76-4fdf-aff2-ff0ba9bc4c8e"
+    },
+    "d2-jugend-spiele": {
+      "mannschaft": "2. D-Jugend U13",
+      "type": "team-matches",
+      "id": "c91934ee-b64f-4a0b-b66d-877658a5acda"
+    },
+    "e1-jugend-spiele": {
+      "mannschaft": "1. E-Jugend U11",
+      "type": "team-matches",
+      "id": "bd370518-6714-433d-b46f-3b9420d05e13"
+    },
+    "e2-jugend-spiele": {
+      "mannschaft": "2. E-Jugend U11",
+      "type": "team-matches",
+      "id": "a9630392-6e07-44b1-a113-418a140fe1aa"
+    },
+    "f-jugend-u9-spiele": {
+      "mannschaft": "F-Jugend U9",
+      "type": "team-matches",
+      "id": "4e210ce3-1987-4540-b45d-7c5e25163c6f"
+    },
+    "f-jugend-u8-1-spiele": {
+      "mannschaft": "F-Jugend U8 I",
+      "type": "team-matches",
+      "id": "1c2d407f-9555-441a-aa30-337ad28818cb"
+    },
+    "f-jugend-u8-2-spiele": {
+      "mannschaft": "F-Jugend U8 II",
+      "type": "team-matches",
+      "id": "a14b28bd-83c1-4ac3-87d8-00e573917256"
+    },
+    "g-jugend-u7-1-spiele": {
+      "mannschaft": "G-Jugend U7 I",
+      "type": "team-matches",
+      "id": "c8486c62-c395-4b07-9a90-9337854632aa"
+    },
+    "g-jugend-u7-2-spiele": {
+      "mannschaft": "G-Jugend U7 II",
+      "type": "team-matches",
+      "id": "1fb36a5c-0f5a-4170-b7c8-acbf1cecda68"
+    }
+  }
+}
