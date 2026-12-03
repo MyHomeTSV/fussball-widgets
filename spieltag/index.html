@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>TSV Großenkneten – Spieltag</title>
+  <!--
+    Spieltag-Kalender für den roten Spieltag-Streifen der Fußballseite (Element 03_spieltag).
+    Einbindung in Contao als iframe mit fester Höhe:
+      <iframe src="https://myhometsv.github.io/fussball-widgets/spieltag/"
+              style="display:block;width:100%;height:300px;border:0" loading="lazy"
+              title="Spiele dieser Woche"></iframe>
+    Auf weißem Hintergrund statt im roten Streifen: ?hg=hell
+    Die Spiele holt GitHub regelmäßig bei fussball.de ab (.github/workflows/spieltag.yml)
+    und legt sie in spiele.json ab. Diese Seite lädt nichts direkt von fussball.de.
+    Klappt der Abruf länger nicht (status.json: stoerung), zeigt die Seite das normale fussball.de-Widget.
+  -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700&amp;display=swap">
+  <style>
+    :root { --rot: #e3001b; --dunkel: #1f1f1f; --hell: #f3f1ef; --grau: #6b6b6b; --kopf: #fff; }
+    html, body { margin: 0; padding: 0; height: 100%; background: transparent; }
+    body { font-family: 'Roboto Condensed', Arial, sans-serif; color: var(--dunkel); display: flex; flex-direction: column; overflow: hidden; }
+    body.hell { --kopf: var(--dunkel); }
+    * { box-sizing: border-box; }
+    button { font: inherit; cursor: pointer; }
+
+    /* Kopf: Woche und Umschalter */
+    .kopf { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; color: var(--kopf); padding: 0 2px 8px; }
+    .woche { font-weight: 700; font-size: 17px; text-transform: uppercase; letter-spacing: .02em; margin-right: auto; white-space: nowrap; }
+    .woche small { font-weight: 400; text-transform: none; font-size: 15px; opacity: .9; margin-left: 6px; letter-spacing: 0; }
+    .filter { display: flex; gap: 4px; }
+    .filter button { background: rgba(255,255,255,.18); color: #fff; border: 0; border-radius: 999px; padding: 4px 11px; font-size: 14px; font-weight: 700; }
+    .filter button[aria-pressed="true"] { background: #fff; color: var(--rot); }
+    .pfeile { display: flex; gap: 6px; }
+    .pfeil { width: 32px; height: 32px; border-radius: 50%; border: 0; background: #fff; color: var(--rot); display: grid; place-items: center; }
+    .pfeil:disabled { opacity: .35; cursor: default; }
+    .pfeil svg { width: 16px; height: 16px; fill: currentColor; }
+    body.hell .filter button { background: var(--hell); color: var(--dunkel); }
+    body.hell .filter button[aria-pressed="true"] { background: var(--rot); color: #fff; }
+    body.hell .pfeil { background: var(--rot); color: #fff; }
+
+    /* Spur mit den Tagen, waagerecht wischen */
+    .spur { flex: 1; min-height: 0; display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity;
+            padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.6) transparent; }
+    body.hell .spur { scrollbar-color: #bbb transparent; }
+    .tag { display: flex; flex-direction: column; flex: 0 0 auto; scroll-snap-align: start; }
+    .tag-k { color: var(--kopf); font-size: 14px; font-weight: 700; text-transform: uppercase; padding: 0 2px 4px; white-space: nowrap; }
+    .tag-k .heute { background: #fff; color: var(--rot); border-radius: 3px; padding: 0 5px; margin-left: 6px; font-size: 12px; }
+    body.hell .tag-k .heute { background: var(--rot); color: #fff; }
+    .karten { display: flex; gap: 8px; flex: 1; min-height: 0; }
+
+    /* Karte */
+    .karte { position: relative; width: 214px; flex: 0 0 auto; display: flex; flex-direction: column; background: #fff; border-radius: 8px;
+             box-shadow: 0 2px 8px rgba(0,0,0,.18); color: var(--dunkel); text-decoration: none; padding: 10px 12px 10px; overflow: hidden; }
+    body.hell .karte { background: var(--hell); box-shadow: none; }
+    a.karte:hover, a.karte:focus { outline: 3px solid rgba(255,255,255,.7); outline-offset: 0; }
+    body.hell a.karte:hover, body.hell a.karte:focus { outline-color: var(--rot); }
+    .zeile1 { display: flex; align-items: baseline; gap: 8px; }
+    .zeit { font-size: 22px; font-weight: 700; line-height: 1; }
+    .zeit small { font-size: 14px; font-weight: 400; color: var(--grau); }
+    .liga { font-size: 13px; color: var(--grau); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wir { display: flex; align-items: center; gap: 7px; margin-top: 9px; font-weight: 700; font-size: 17px; line-height: 1.1; }
+    .gegen { display: flex; align-items: center; gap: 7px; margin-top: 7px; font-size: 15px; line-height: 1.15; min-height: 34px; }
+    .gegen .name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .gegen .vs { font-size: 12px; color: var(--grau); text-transform: uppercase; flex: 0 0 auto; }
+    .logo { width: 30px; height: 30px; flex: 0 0 auto; object-fit: contain; }
+    .logo.klein { width: 24px; height: 24px; }
+    .ersatz { width: 30px; height: 30px; flex: 0 0 auto; border-radius: 50%; background: #e4e1de; color: #555; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+    .ersatz.klein { width: 24px; height: 24px; font-size: 10px; }
+    .turnier-logos { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+    .mehr { font-size: 13px; color: var(--grau); margin-left: 2px; }
+    .ort { margin-top: auto; padding-top: 8px; }
+    .marke { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; border-radius: 999px; padding: 3px 10px 3px 8px; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .marke svg { width: 13px; height: 13px; fill: currentColor; flex: 0 0 auto; }
+    .marke span { overflow: hidden; text-overflow: ellipsis; }
+    .marke.heim { background: var(--rot); color: #fff; }
+    .marke.aus { background: var(--dunkel); color: #fff; }
+    .hinweis-k { align-self: flex-start; background: var(--dunkel); color: #fff; font-size: 12px; font-weight: 700; border-radius: 3px; padding: 1px 6px; margin: -2px 0 5px; }
+    .karte.faellt > :not(.hinweis-k) { opacity: .45; }
+    .karte.vorbei > * { opacity: .55; }
+
+    /* leere Woche, Störung */
+    .leer { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; background: rgba(255,255,255,.12);
+            border: 2px dashed rgba(255,255,255,.5); border-radius: 8px; color: var(--kopf); padding: 16px 20px; font-size: 17px; }
+    body.hell .leer { background: var(--hell); border-color: #ccc; }
+    .leer button { background: #fff; color: var(--rot); border: 0; border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 15px; }
+    body.hell .leer button { background: var(--rot); color: #fff; }
+    #rueckfall { display: none; flex: 1; min-height: 0; background: #fff; border-radius: 8px; overflow: hidden; }
+    #rueckfall iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+    @media (max-width: 600px) {
+      .woche { font-size: 15px; } .woche small { font-size: 13px; }
+      .filter button { font-size: 13px; padding: 3px 9px; }
+      .karte { width: 188px; padding: 9px 10px; }
+      .zeit { font-size: 20px; } .wir { font-size: 16px; } .gegen { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="kopf" id="kopf">
+    <div class="woche" id="woche">Spieltag</div>
+    <div class="filter" id="filter" role="group" aria-label="Mannschaften">
+      <button type="button" data-f="alle" aria-pressed="true">Alle</button>
+      <button type="button" data-f="herren" aria-pressed="false">Herren</button>
+      <button type="button" data-f="jugend" aria-pressed="false">Jugend</button>
+    </div>
+    <div class="pfeile">
+      <button type="button" class="pfeil" id="zurueck" aria-label="Woche vorher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 4.6 8 12l7.4 7.4 1.4-1.4-6-6 6-6z"/></svg></button>
+      <button type="button" class="pfeil" id="weiter" aria-label="Nächste Woche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.6 4.6-1.4 1.4 6 6-6 6 1.4 1.4L16 12z"/></svg></button>
+    </div>
+  </div>
+  <div class="spur" id="spur" aria-live="polite"></div>
+  <div id="rueckfall"></div>
+
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search);
+      if (p.get('hg') === 'hell') document.body.classList.add('hell');
+
+      var WT = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+      var WT_K = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+      var ICON_HEIM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>';
+      var ICON_AUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+
+      var spur = document.getElementById('spur');
+      var daten = null, woche = 0, filter = 'alle', wochen = [];
+
+      function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+      function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+      function ausIso(s) { var t = s.split('-'); return new Date(+t[0], +t[1] - 1, +t[2]); }
+      function tt(d) { return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.'; }
+      function montag(d) { var m = new Date(d.getFullYear(), d.getMonth(), d.getDate()); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m; }
+      function kw(d) {
+        var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+        var tag = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - tag);
+        var j = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+        return Math.ceil(((t - j) / 86400000 + 1) / 7);
+      }
+      function kuerzel(name) {
+        var w = (name || '').replace(/[^A-Za-zÄÖÜäöüß0-9 ]/g, ' ').split(/\s+/).filter(function (x) { return x && !/^(SV|TSV|TuS|TV|FC|SC|JSG|SG|VfL|VfB|JFV|U\d+|I+V?|\d+)$/i.test(x); });
+        return ((w[0] || '?').charAt(0) + (w[1] || '').charAt(0)).toUpperCase();
+      }
+      function logo(id, name, klein) {
+        var k = klein ? ' klein' : '';
+        if (id) return '<img class="logo' + k + '" src="logos/' + esc(id) + '.png" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;ersatz' + k + '&quot;>' + esc(kuerzel(name)) + '</span>\'">';
+        return '<span class="ersatz' + k + '" aria-hidden="true">' + esc(kuerzel(name)) + '</span>';
+      }
+      function istHerren(t) { return /^Herren/.test(t.art || ''); }
+
+      function karte(t, heute) {
+        var faellt = /^(Abgesagt|Verlegt)/.test(t.status || '');
+        var vorbei = t.datum < iso(heute) && !faellt;
+        var cls = 'karte' + (faellt ? ' faellt' : '') + (vorbei ? ' vorbei' : '');
+        var zeit = t.zeit ? esc(t.zeit) + (t.turnier && t.bis ? ' <small>bis ' + esc(t.bis) + '</small>' : ' <small>Uhr</small>') : '<small>Uhrzeit offen</small>';
+        var liga = t.wettbewerb || '';
+        var h = '';
+        if (t.status) h += '<span class="hinweis-k">' + esc(t.status) + '</span>';
+        h += '<div class="zeile1"><span class="zeit">' + zeit + '</span></div>';
+        h += '<div class="liga" title="' + esc(liga) + '">' + esc(liga) + (t.turnier && t.spiele > 1 ? ' · ' + t.spiele + ' Spiele' : '') + '</div>';
+        h += '<div class="wir">' + logo(t.logo, 'TSV Großenkneten') + '<span>' + esc(t.mannschaft) + '</span></div>';
+        if (t.turnier) {
+          var g = t.gegner || [], max = 5;
+          h += '<div class="gegen"><span class="vs">gegen</span><span class="turnier-logos">';
+          g.slice(0, max).forEach(function (x) { h += '<span title="' + esc(x.name) + '">' + logo(x.logo, x.name, true) + '</span>'; });
+          if (g.length > max) h += '<span class="mehr">+' + (g.length - max) + '</span>';
+          h += '</span></div>';
+        } else {
+          h += '<div class="gegen"><span class="vs">gegen</span>' + logo(t.gegner.logo, t.gegner.name) + '<span class="name">' + esc(t.gegner.name) + '</span></div>';
+        }
+        var ok = t.ort_kennzeichen || {};
+        h += '<div class="ort"><span class="marke ' + (ok.heim ? 'heim' : 'aus') + '" title="' + esc(t.ort || ok.text) + '">' + (ok.heim ? ICON_HEIM : ICON_AUS) + '<span>' + esc(ok.text) + '</span></span></div>';
+        var titel = esc(t.mannschaft + ' – ' + (t.turnier ? (t.wettbewerb || 'Turnier') : 'gegen ' + t.gegner.name) + (t.ort ? ', ' + t.ort : ''));
+        if (/^https:\/\/www\.fussball\.de\//.test(t.link || '')) {
+          return '<a class="' + cls + '" href="' + esc(t.link) + '" target="_blank" rel="noopener" title="' + titel + ' (bei fussball.de)">' + h + '</a>';
+        }
+        return '<div class="' + cls + '" title="' + titel + '">' + h + '</div>';
+      }
+
+      function zeigen() {
+        var heute = new Date();
+        var mo = wochen[woche], so = new Date(mo); so.setDate(so.getDate() + 6);
+        var von = iso(mo), bis = iso(so);
+        document.getElementById('woche').innerHTML = (woche === 0 ? 'Diese Woche' : woche === 1 ? 'Nächste Woche' : 'KW ' + kw(mo)) +
+          '<small>' + tt(mo) + ' – ' + tt(so) + so.getFullYear() + '</small>';
+        document.getElementById('zurueck').disabled = woche === 0;
+        document.getElementById('weiter').disabled = woche >= wochen.length - 1;
+
+        var liste = daten.termine.filter(function (t) {
+          if (t.datum < von || t.datum > bis) return false;
+          if (filter === 'herren') return istHerren(t);
+          if (filter === 'jugend') return !istHerren(t);
+          return true;
+        });
+
+        if (!liste.length) {
+          var naechste = -1;
+          for (var i = woche + 1; i < wochen.length && naechste < 0; i++) {
+            var a = iso(wochen[i]), e = new Date(wochen[i]); e.setDate(e.getDate() + 6); var b = iso(e);
+            if (daten.termine.some(function (t) { return t.datum >= a && t.datum <= b && (filter === 'alle' || (filter === 'herren') === istHerren(t)); })) naechste = i;
+          }
+          spur.innerHTML = '<div class="leer"><div>In dieser Woche stehen keine Spiele' + (filter === 'alle' ? '' : ' dieser Mannschaften') + ' an.</div>' +
+            (naechste > 0 ? '<button type="button" data-woche="' + naechste + '">Zu den nächsten Spielen (' + tt(wochen[naechste]) + ')</button>' : '<div style="font-size:15px">Alle Spiele findest du bei <a href="https://bit.ly/3x7iLoI" target="_blank" rel="noopener" style="color:inherit;font-weight:700">fussball.de</a>.</div>') + '</div>';
+          return;
+        }
+
+        var html = '', tag = null, offen = false;
+        liste.forEach(function (t) {
+          if (t.datum !== tag) {
+            if (offen) html += '</div></div>';
+            tag = t.datum;
+            var d = ausIso(tag);
+            html += '<div class="tag" data-tag="' + tag + '"><div class="tag-k">' + WT[d.getDay()] + ' ' + tt(d) +
+              (tag === iso(heute) ? '<span class="heute">Heute</span>' : '') + '</div><div class="karten">';
+            offen = true;
+          }
+          html += karte(t, heute);
+        });
+        if (offen) html += '</div></div>';
+        spur.innerHTML = html;
+
+        // In der laufenden Woche bis heute vorspulen (vergangene Tage bleiben links erreichbar)
+        spur.scrollLeft = 0;
+        if (woche === 0) {
+          var ziel = [].slice.call(spur.querySelectorAll('.tag')).filter(function (el) { return el.getAttribute('data-tag') >= iso(heute); })[0];
+          if (ziel) spur.scrollLeft = ziel.offsetLeft - spur.offsetLeft;
+        }
+      }
+
+      function rueckfall() {
+        document.getElementById('filter').style.display = 'none';
+        document.querySelector('.pfeile').style.display = 'none';
+        document.getElementById('woche').innerHTML = 'Spiele <small>direkt von fussball.de</small>';
+        spur.style.display = 'none';
+        var r = document.getElementById('rueckfall');
+        r.innerHTML = '<iframe src="../?w=verein-spiele" title="Spiele des TSV Großenkneten (fussball.de)"></iframe>';
+        r.style.display = 'block';
+      }
+
+      document.getElementById('zurueck').onclick = function () { if (woche > 0) { woche--; zeigen(); } };
+      document.getElementById('weiter').onclick = function () { if (woche < wochen.length - 1) { woche++; zeigen(); } };
+      spur.addEventListener('click', function (e) { var b = e.target.closest('[data-woche]'); if (b) { woche = +b.getAttribute('data-woche'); zeigen(); } });
+      [].forEach.call(document.querySelectorAll('#filter button'), function (b) {
+        b.onclick = function () {
+          filter = b.getAttribute('data-f');
+          [].forEach.call(document.querySelectorAll('#filter button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          zeigen();
+        };
+      });
+
+      function json(url) { return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+
+      Promise.all([json('status.json'), json('spiele.json')]).then(function (e) {
+        var status = e[0]; daten = e[1];
+        var alter = status.letzter_erfolg ? (new Date() - ausIso(status.letzter_erfolg)) / 86400000 : 99;
+        if (status.stoerung || alter > 3 || !daten || !daten.termine) return rueckfall();
+        var start = montag(new Date()), ende = ausIso(daten.bis);
+        for (var m = new Date(start); m <= ende && wochen.length < 6; m.setDate(m.getDate() + 7)) wochen.push(new Date(m));
+        if (!wochen.length) return rueckfall();
+        zeigen();
+      }).catch(rueckfall);
+    })();
+  </script>
+</body>
+</html>

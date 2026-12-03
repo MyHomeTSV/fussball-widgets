@@ -1,0 +1,52 @@
+name: Spieltag-Kalender holen
+
+on:
+  schedule:
+    - cron: "41 5-21/2 * * *"   # alle 2 Stunden von ca. 6:41 bis 22:41 Uhr deutscher Zeit
+  workflow_dispatch:            # von Hand starten: Actions > Spieltag-Kalender holen > Run workflow
+  push:
+    branches: [main]
+    paths:                      # nach Änderungen an der Zuordnung sofort neu aufbauen
+      - "spieltag/mannschaften.json"
+      - "spieltag/orte.json"
+      - "spieltag/abruf.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spieltag
+  cancel-in-progress: false
+
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Spiele bei fussball.de abrufen
+        run: python3 spieltag/abruf.py
+
+      - name: Aenderungen speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # GitHub schaltet zeitgesteuerte Ablaeufe nach 60 Tagen ohne Aenderung ab.
+          # Darum alle 25 Tage ein kleines Lebenszeichen.
+          letzte=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - letzte )) -gt $((25*24*3600)) ]; then
+            date -u +"%Y-%m-%d" > spieltag/stand.txt
+          fi
+          git add spieltag
+          if git diff --cached --quiet; then
+            echo "Nichts Neues."
+            exit 0
+          fi
+          git commit -m "Spieltag-Kalender aktualisiert"
+          for versuch in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep 10
+          done
+          exit 1

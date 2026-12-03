@@ -1,0 +1,49 @@
+{
+  "_hinweis": [
+    "Ordnet die Namen bei fussball.de unseren Mannschaften zu. Die erste passende Regel gewinnt.",
+    "art = Mannschaftsart bei fussball.de (z. B. Herren, A-Junioren). muster = Teil des Namens bei fussball.de.",
+    "Beim Vergleich wird der Name klein geschrieben und ss statt ß verwendet, z. B. 'jsg grossenkneten u15 ii'.",
+    "^ heißt: Name beginnt so, $ heißt: Name endet so. Ohne muster passt jede Mannschaft dieser Art.",
+    "Findet keine Regel etwas, nimmt die Seite den Namen aus 'art_namen' (z. B. 'D-Jugend U13') und meldet die Mannschaft in status.json unter 'unbekannt'.",
+    "reihenfolge: Sortierung, wenn zwei Spiele zur gleichen Uhrzeit sind (Herren zuerst)."
+  ],
+  "regeln": [
+    { "art": "Herren", "muster": "grossenkneten$", "name": "1. Herren", "reihenfolge": 1 },
+    { "art": "Herren", "muster": "grossenkneten ii$", "name": "2. Herren", "reihenfolge": 2 },
+    { "art": "Herren", "muster": "grossenkneten iii$", "name": "3. Herren", "reihenfolge": 3 },
+    { "art": "Herren Ü32", "name": "Ü32", "reihenfolge": 4 },
+    { "art": "Herren Ü40", "name": "Ü40", "reihenfolge": 5 },
+    { "art": "Herren Ü48", "name": "Ü48", "reihenfolge": 6 },
+
+    { "art": "A-Junioren", "name": "A-Jugend U19", "reihenfolge": 10 },
+    { "art": "B-Junioren", "name": "B-Jugend U17", "reihenfolge": 11 },
+
+    { "art": "C-Junioren", "muster": "(u15 i| i)$", "name": "1. C-Jugend U15", "reihenfolge": 12 },
+    { "art": "C-Junioren", "muster": "(u15 ii| ii)$", "name": "2. C-Jugend U15", "reihenfolge": 13 },
+
+    { "art": "D-Junioren", "muster": "(u13 i|u13)$", "name": "1. D-Jugend U13", "reihenfolge": 14 },
+    { "art": "D-Junioren", "muster": "(u13 ii|u13 2|u12 ii|u12)$", "name": "2. D-Jugend U13", "reihenfolge": 15 },
+
+    { "art": "E-Junioren", "muster": "u11 i$", "name": "1. E-Jugend U11", "reihenfolge": 16 },
+    { "art": "E-Junioren", "muster": "u11 ii$", "name": "2. E-Jugend U11", "reihenfolge": 17 },
+    { "art": "E-Junioren", "muster": "u10", "name": "E-Jugend U10", "reihenfolge": 18 },
+
+    { "art": "F-Junioren", "muster": "u9", "name": "F-Jugend U9", "reihenfolge": 19 },
+    { "art": "F-Junioren", "muster": "u8 i$", "name": "F-Jugend U8 I", "reihenfolge": 20 },
+    { "art": "F-Junioren", "muster": "u8 ii$", "name": "F-Jugend U8 II", "reihenfolge": 21 },
+
+    { "art": "G-Junioren", "muster": "u7 i$", "name": "G-Jugend U7 I", "reihenfolge": 22 },
+    { "art": "G-Junioren", "muster": "u7 ii$", "name": "G-Jugend U7 II", "reihenfolge": 23 }
+  ],
+  "art_namen": {
+    "Herren": "Herren",
+    "A-Junioren": "A-Jugend U19",
+    "B-Junioren": "B-Jugend U17",
+    "C-Junioren": "C-Jugend U15",
+    "D-Junioren": "D-Jugend U13",
+    "E-Junioren": "E-Jugend U11",
+    "F-Junioren": "F-Jugend",
+    "G-Junioren": "G-Jugend",
+    "Bambini": "Bambini"
+  }
+}
