@@ -261,8 +261,8 @@ def ort_kennzeichnen(spiel, wir_heim, orte):
     for o in orte:
         if re.search(o["muster"], v):
             if wir_heim or o.get("immer_heim"):
-                return {"heim": True, "text": o["heim"]}
-            return {"heim": False, "text": "Auswärts in " + o.get("ort", "")}
+                return {"heim": True, "text": o["heim"], "eigen": o["heim"]}
+            return {"heim": False, "text": "Auswärts in " + o.get("ort", ""), "eigen": o["heim"]}
     if not ort:
         return {"heim": wir_heim, "text": "Heimspiel" if wir_heim else "Auswärts"}
     stadt = stadt_aus_ort(ort)
@@ -329,8 +329,13 @@ def termine_bauen(spiele, regeln, art_namen, orte, unbekannt):
                 if x["gegner"]["name"] not in gesehen:
                     gesehen.add(x["gegner"]["name"])
                     gegner.append(x["gegner"])
-            heim = sum(1 for x in g if x["ort_kennzeichen"]["heim"]) * 2 >= len(g)
-            kennz = next((x["ort_kennzeichen"] for x in g if x["ort_kennzeichen"]["heim"] == heim), e["ort_kennzeichen"])
+            # Turnier an einem unserer Orte (z. B. Halle in Huntlosen) zaehlt als Heim, egal wie wir gelistet sind
+            eigen = next((x["ort_kennzeichen"].get("eigen") for x in g if x["ort_kennzeichen"].get("eigen")), "")
+            if eigen:
+                kennz = {"heim": True, "text": eigen}
+            else:
+                heim = sum(1 for x in g if x["ort_kennzeichen"]["heim"]) * 2 >= len(g)
+                kennz = next((x["ort_kennzeichen"] for x in g if x["ort_kennzeichen"]["heim"] == heim), e["ort_kennzeichen"])
             status = g[0]["status"] if all(x["status"] == g[0]["status"] for x in g) else ""
             e.update({
                 "turnier": True, "spiele": len(g), "zeit": zeiten[0] if zeiten else "",
@@ -340,6 +345,7 @@ def termine_bauen(spiele, regeln, art_namen, orte, unbekannt):
         else:
             e["turnier"] = False
         e.pop("wir_heim", None)
+        e["ort_kennzeichen"] = {"heim": e["ort_kennzeichen"]["heim"], "text": e["ort_kennzeichen"]["text"]}
         termine.append(e)
 
     termine.sort(key=lambda t: (t["datum"], t["zeit"] or "99:99", t["reihenfolge"]))
