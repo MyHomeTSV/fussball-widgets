@@ -1,0 +1,15 @@
+{
+  "_hinweis": [
+    "Unsere Spielorte. Die erste passende Regel gewinnt. muster = Teil der Ortsangabe bei fussball.de (klein geschrieben, ss statt ß).",
+    "heim = Text auf der Karte, wenn wir dort spielen. immer_heim = true: auch dann Heim, wenn wir bei fussball.de als Gast stehen (z. B. bei unseren Turnieren).",
+    "ort = Ortsname für 'Auswärts in …', wenn ein anderer Verein dort Gastgeber ist.",
+    "Alle anderen Orte gelten als auswärts. Der Ort wird dann aus der Postleitzahl-Zeile gelesen, z. B. 'Auswärts in Wildeshausen'."
+  ],
+  "orte": [
+    { "muster": "halle.*am esch", "heim": "Heim in der Halle Am Esch", "immer_heim": true, "ort": "Großenkneten" },
+    { "muster": "am esch", "heim": "Heim am Esch", "immer_heim": true, "ort": "Großenkneten" },
+    { "muster": "hauptstr", "heim": "Heim an der Hauptstraße", "immer_heim": true, "ort": "Großenkneten" },
+    { "muster": "marschkamp", "heim": "Heim in Huntlosen", "immer_heim": false, "ort": "Huntlosen" },
+    { "muster": "huntlosen", "heim": "Heim in Huntlosen", "immer_heim": false, "ort": "Huntlosen" }
+  ]
+}
