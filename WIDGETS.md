@@ -15,11 +15,17 @@ Welches fussball.de-Widget dahintersteckt, steht in `widgets.json`. Muss ein Wid
 | 3. Herren | Tabelle | https://myhometsv.github.io/fussball-widgets/?w=3-herren-tabelle |
 | Ü32 | Letzte/Nächste Spiele | https://myhometsv.github.io/fussball-widgets/?w=ue32-spiele |
 | A-Jugend U19 | Letzte/Nächste Spiele | https://myhometsv.github.io/fussball-widgets/?w=a-jugend-spiele |
+| A-Jugend U19 | Tabelle | https://myhometsv.github.io/fussball-widgets/?w=a-jugend-tabelle |
 | B-Jugend U17 | Letzte/Nächste Spiele | https://myhometsv.github.io/fussball-widgets/?w=b-jugend-spiele |
+| B-Jugend U17 | Tabelle | https://myhometsv.github.io/fussball-widgets/?w=b-jugend-tabelle |
 | 1. C-Jugend U15 | Letzte/Nächste Spiele | https://myhometsv.github.io/fussball-widgets/?w=c1-jugend-spiele |
+| 1. C-Jugend U15 | Tabelle | https://myhometsv.github.io/fussball-widgets/?w=c1-jugend-tabelle |
 | 2. C-Jugend U15 | Letzte/Nächste Spiele | https://myhometsv.github.io/fussball-widgets/?w=c2-jugend-spiele |
+| 2. C-Jugend U15 | Tabelle | https://myhometsv.github.io/fussball-widgets/?w=c2-jugend-tabelle |
 | 1. D-Jugend U13 | Letzte/Nächste Spiele | https://myhometsv.github.io/fussball-widgets/?w=d1-jugend-spiele |
+| 1. D-Jugend U13 | Tabelle | https://myhometsv.github.io/fussball-widgets/?w=d1-jugend-tabelle |
 | 2. D-Jugend U13 | Letzte/Nächste Spiele | https://myhometsv.github.io/fussball-widgets/?w=d2-jugend-spiele |
+| 2. D-Jugend U13 | Tabelle | https://myhometsv.github.io/fussball-widgets/?w=d2-jugend-tabelle |
 | 1. E-Jugend U11 | Letzte/Nächste Spiele | https://myhometsv.github.io/fussball-widgets/?w=e1-jugend-spiele |
 | 2. E-Jugend U11 | Letzte/Nächste Spiele | https://myhometsv.github.io/fussball-widgets/?w=e2-jugend-spiele |
 | F-Jugend U9 | Letzte/Nächste Spiele | https://myhometsv.github.io/fussball-widgets/?w=f-jugend-u9-spiele |
@@ -28,9 +34,11 @@ Welches fussball.de-Widget dahintersteckt, steht in `widgets.json`. Muss ein Wid
 | G-Jugend U7 I | Letzte/Nächste Spiele | https://myhometsv.github.io/fussball-widgets/?w=g-jugend-u7-1-spiele |
 | G-Jugend U7 II | Letzte/Nächste Spiele | https://myhometsv.github.io/fussball-widgets/?w=g-jugend-u7-2-spiele |
 
-## Tabelle der Jugend: Link statt Widget
+## Tabellen der Jugend
 
-Jugendtabellen wechseln mit jeder Runde (Herbst/Qualifikation, Frühjahr). Damit nichts gepflegt werden muss, führt auf den Jugendseiten ein Knopf „Tabelle bei fussball.de“ auf die Mannschaftsseite. Die Adresse ohne Saison zeigt immer die aktuelle Runde.
+A- bis D-Jugend haben seit 03.12.2026 Tabellen-Widgets wie die Herren (Festlegung von Stefan). Jugendtabellen wechseln mit jeder Runde (Herbst, Frühjahr), deshalb müssen diese sechs Widgets zweimal im Jahr neu angelegt werden (siehe Pflege). Die aktuellen gelten für die Herbst-Staffeln 2026/27.
+
+E- bis G-Jugend spielen nach den NFV-Regeln ohne öffentliche Tabellen. Die Links unten bleiben als Rückfall, falls ein Widget einmal fehlt.
 
 | Mannschaft | Link „Tabelle bei fussball.de“ |
 |---|---|
@@ -47,3 +55,4 @@ Jugendtabellen wechseln mit jeder Runde (Herbst/Qualifikation, Frühjahr). Damit
 
 - Herren-Tabellen (1., 2., 3. Herren): zu jeder neuen Saison im Sommer bei fussball.de (Vereinskonto, Meine Widgets) neu anlegen, Website `https://myhometsv.github.io/fussball-widgets/`, und die neue id in `widgets.json` eintragen.
 - Spiele-Widgets laufen von selbst weiter. Nur wenn eine Mannschaft bei fussball.de neu gemeldet wird, braucht sie ein neues Widget (id in `widgets.json` tauschen).
+- Jugend-Tabellen (A bis D): zu jeder neuen Runde (Frühjahr und Herbst) bei fussball.de unter Meine Widgets neu anlegen (Typ Tabelle, passende Staffel, Website wie oben), Namen nach dem Muster „Homepage - A-Jugend U19 - Tabelle Frühjahr 26/27“, und die neue id in `widgets.json` eintragen. Die Homepage muss dafür nicht geändert werden.

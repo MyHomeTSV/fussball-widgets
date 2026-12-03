@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Name -> fussball.de-Widget. Zum Tauschen eines Widgets nur die id hier ändern, die Homepage bleibt gleich. Herren-Tabellen zu jeder neuen Saison (Sommer) neu anlegen und hier eintragen.",
+  "_hinweis": "Name -> fussball.de-Widget. Zum Tauschen eines Widgets nur die id hier ändern, die Homepage bleibt gleich. Herren-Tabellen zu jeder neuen Saison (Sommer) neu anlegen, Jugend-Tabellen (A bis D) zu jeder neuen Runde (Herbst und Frühjahr).",
   "widgets": {
     "verein-spiele": {
       "mannschaft": "Verein",
@@ -51,30 +51,66 @@
       "type": "team-matches",
       "id": "3b58fbbd-b499-46d2-a3a3-fb394111ca50"
     },
+    "a-jugend-tabelle": {
+      "mannschaft": "A-Jugend U19",
+      "type": "table",
+      "id": "f6dd6839-8b3e-4861-a81a-2fb40d8855ae",
+      "staffel": "A-Junioren KL OL-Land/DEL Herbst"
+    },
     "b-jugend-spiele": {
       "mannschaft": "B-Jugend U17",
       "type": "team-matches",
       "id": "db1c98f4-0296-4bca-b944-449bbcbe8ff6"
+    },
+    "b-jugend-tabelle": {
+      "mannschaft": "B-Jugend U17",
+      "type": "table",
+      "id": "eb55d4d7-05ba-4784-837e-d4cc32863884",
+      "staffel": "B-Junioren 1. KK OL-Land/DEL Herbst"
     },
     "c1-jugend-spiele": {
       "mannschaft": "1. C-Jugend U15",
       "type": "team-matches",
       "id": "93a532ba-ec27-4c41-ba4a-66fd2ed667d0"
     },
+    "c1-jugend-tabelle": {
+      "mannschaft": "1. C-Jugend U15",
+      "type": "table",
+      "id": "60468374-9fa2-4364-94e3-394132bec5d6",
+      "staffel": "C-Jugend KL OL-Land/Del Herbst 26/27"
+    },
     "c2-jugend-spiele": {
       "mannschaft": "2. C-Jugend U15",
       "type": "team-matches",
       "id": "385b6d91-69f0-43d9-b4bc-976cbe8d5e72"
+    },
+    "c2-jugend-tabelle": {
+      "mannschaft": "2. C-Jugend U15",
+      "type": "table",
+      "id": "917fe8c4-33d4-44b2-9b70-62d272cb20fd",
+      "staffel": "C-Jugend 1.KK OL-Land/Del Staffel 1 Herbst 26/27"
     },
     "d1-jugend-spiele": {
       "mannschaft": "1. D-Jugend U13",
       "type": "team-matches",
       "id": "0209f734-9b76-4fdf-aff2-ff0ba9bc4c8e"
     },
+    "d1-jugend-tabelle": {
+      "mannschaft": "1. D-Jugend U13",
+      "type": "table",
+      "id": "f03c2ac8-c50d-4759-a37f-783ae64a4182",
+      "staffel": "D-Junioren,Kreisliga_QR"
+    },
     "d2-jugend-spiele": {
       "mannschaft": "2. D-Jugend U13",
       "type": "team-matches",
       "id": "c91934ee-b64f-4a0b-b66d-877658a5acda"
+    },
+    "d2-jugend-tabelle": {
+      "mannschaft": "2. D-Jugend U13",
+      "type": "table",
+      "id": "7e450fd1-4254-4a2d-814a-d396030e201b",
+      "staffel": "D-Junioren,1.KK,Staffel 1_TG_U12_QR"
     },
     "e1-jugend-spiele": {
       "mannschaft": "1. E-Jugend U11",
