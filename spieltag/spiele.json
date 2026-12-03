@@ -76,8 +76,8 @@
     }
    ],
    "ort_kennzeichen": {
-    "heim": false,
-    "text": "Auswärts in Huntlosen"
+    "heim": true,
+    "text": "Heim in Huntlosen"
    },
    "ort": "Halle, Huntlosen, Sporthalle Marschkamp, Marschkamp 1, 26197 Großenkneten",
    "status": "",
@@ -118,8 +118,8 @@
     }
    ],
    "ort_kennzeichen": {
-    "heim": false,
-    "text": "Auswärts in Huntlosen"
+    "heim": true,
+    "text": "Heim in Huntlosen"
    },
    "ort": "Halle, Huntlosen, Sporthalle Marschkamp, Marschkamp 1, 26197 Großenkneten",
    "status": "",
