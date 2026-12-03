@@ -40,6 +40,8 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-fotonote{position:absolute;left:12px;bottom:8px;z-index:2;color:#fff;font-size:12px;text-shadow:0 1px 3px #000}
 .tm-row{display:flex;flex-wrap:wrap;gap:16px}
 .tm-card{flex:1 1 300px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);border-top:5px solid #e3001b;padding:18px 20px}
+.tm-oder{margin-top:16px;padding-top:12px;border-top:1px solid #e5e5e5;font-size:14px;color:#555}
+.tm a.tm-oder-a,.tm-oder a{color:#e3001b;font-weight:700}
 .tm-card-t{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px}
 .tm-card-t i{color:#e3001b;font-size:24px;width:26px;text-align:center}
 .tm-list{margin-top:10px;display:flex;flex-direction:column;gap:6px}
@@ -60,6 +62,9 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-w>div{flex:1 1 440px;min-width:0}
 .tm-wt{font-weight:700;font-size:19px;margin-bottom:8px}
 .tm-w iframe{display:block;width:100%;border:0}
+.tm-tlink{display:flex;flex-direction:column}
+.tm-tlink-in{flex:1;background:#f3f1ef;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:30px 20px}
+.tm-tlink-in>i{font-size:40px;color:#e3001b}
 .tm-hint{display:flex;gap:16px;align-items:flex-start;flex:1 1 420px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:20px 22px}
 .tm-hint>i{color:#e3001b;font-size:40px;width:44px;text-align:center;flex:none}
 .tm-hint>img{width:86px;height:auto;flex:none}
@@ -118,7 +123,8 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div class="tm-list"><div class="tm-li"><strong>Dienstag</strong><span>18:00–19:30 Uhr</span></div><div class="tm-li"><strong>Donnerstag</strong><span>18:00–19:30 Uhr</span></div><div class="tm-li"><strong>Ort</strong><span>ExxonMobil Arena, Am Esch</span></div></div></div>
 <div class="tm-card"><div class="tm-card-t"><i class="fa fa-users"></i>Mitspielen?</div>
 <div style="margin-top:10px;font-size:15px">Probetraining geht auch ohne Vereinserfahrung. Melde dich einfach.</div>
-<a class="tm-btn" href="#mitspielen">Probetraining anfragen</a></div>
+<a class="tm-btn" href="#mitspielen">Probetraining anfragen</a>
+<div class="tm-oder">Lieber als Unternehmen unterstützen? <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DOjuR4UJI0KknMgnkCfjLCUbKt0xGTNKjPdosYczXlVUOTYwR0lXSEo3WjVUMjRCRTJEWEVWM0owVCQlQCN0PWcu" target="_blank" rel="noopener">Partner werden ›</a></div></div>
 </div></div>
 <div class="tm" id="kontakt">
 <h2 class="tm-h2">Trainer und Betreuer</h2>
@@ -131,8 +137,8 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div class="tm-acts"><a class="tm-pill" href="tel:+4915772481637"><i class="fa fa-phone"></i> 01577 2481637</a> <a class="tm-btn2" href="mailto:kian.staggenborg@tsv-grossenkneten.de"><i class="fa fa-envelope"></i> E-Mail</a></div></div></div>
 </div></div></div>
 <div class="tm" id="spiele">
-<h2 class="tm-h2">Spiele</h2>
-<div class="tm-box tm-in"><div class="tm-w"><div><iframe src="https://myhometsv.github.io/fussball-widgets/?w=a-jugend-spiele" style="height:480px" loading="lazy" title="Spiele A-Jugend (U19) (fussball.de)"></iframe></div></div><div style="margin-top:14px"><a class="tm-btn" href="https://www.fussball.de/mannschaft/jsg-grossenkneten-u19-tsv-grossenkneten-niedersachsen/-/team-id/011MIACTUS000000VTVG0001VTR8C1K7" target="_blank" rel="noopener"><i class="fa fa-table"></i> Tabelle bei fussball.de</a></div></div>
+<h2 class="tm-h2">Spiele und Tabelle</h2>
+<div class="tm-box tm-in"><div class="tm-w"><div><div class="tm-wt">Spiele</div><iframe src="https://myhometsv.github.io/fussball-widgets/?w=a-jugend-spiele" style="height:480px" loading="lazy" title="Spiele A-Jugend (U19) (fussball.de)"></iframe></div><div class="tm-tlink"><div class="tm-wt">Tabelle</div><div class="tm-tlink-in"><i class="fa fa-trophy"></i><div style="font-size:15px;max-width:320px">Die aktuelle Tabelle und alle Ergebnisse der Liga findest du bei fussball.de.</div><a class="tm-btn" href="https://www.fussball.de/mannschaft/jsg-grossenkneten-u19-tsv-grossenkneten-niedersachsen/-/team-id/011MIACTUS000000VTVG0001VTR8C1K7" target="_blank" rel="noopener"><i class="fa fa-table"></i> Tabelle bei fussball.de</a></div></div></div></div>
 </div>
 <div class="tm"><div class="tm-row">
 <div class="tm-hint"><img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/kinderschutz/kinderschutz-signet.png" alt="Kinderschutz Fußballabteilung"><div><div class="tm-hint-t">Kinderschutz</div>
