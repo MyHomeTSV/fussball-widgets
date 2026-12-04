@@ -2,7 +2,7 @@ name: Instagram-Beitraege holen
 
 on:
   schedule:
-    - cron: "13 5,17 * * *"   # zweimal am Tag (ca. 6:13 und 18:13 Uhr deutscher Zeit)
+    - cron: "13 5-21/2 * * *"   # 9x am Tag alle 2 Stunden, ca. 6:13 bis 22:13 Uhr (Sommerzeit eine Stunde später); ca. 280 Behold-Abrufe im Monat, Grenze 1.200
   workflow_dispatch:           # von Hand starten: Actions > Instagram-Beitraege holen > Run workflow
 
 permissions:
