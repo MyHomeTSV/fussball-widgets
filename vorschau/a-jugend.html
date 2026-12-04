@@ -37,6 +37,11 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .tm-band h1{margin:0;font-size:44px;line-height:1.05;font-weight:700;color:#fff;text-transform:none}
 .tm-satz{font-size:18px;margin-top:4px}
+/* JSG-Kennzeichen im roten Band (Stefan, 04.12.: Variante 1) */
+.tm-jsgchip{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#262626;border-radius:999px;padding:4px 16px 4px 4px;margin-top:12px;font-size:15px;line-height:1.25;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tm-jsgchip-l{display:inline-flex;flex:none}
+.tm-jsgchip-l img{height:36px;width:36px;object-fit:contain;background:#fff;border-radius:50%;padding:2px;box-sizing:border-box}
+.tm-jsgchip-l img+img{margin-left:-6px}
 .tm-fotonote{position:absolute;left:12px;bottom:8px;z-index:2;color:#fff;font-size:12px;text-shadow:0 1px 3px #000}
 .tm .tm-fotohw{position:absolute;right:12px;bottom:8px;z-index:2;color:#fff;font-size:12px;text-shadow:0 1px 3px #000;cursor:pointer;opacity:.85;text-decoration:underline;text-underline-offset:2px}
 .tm .tm-fotohw:hover{opacity:1}
@@ -154,7 +159,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-fotobox{height:auto}.tm-fotobg{display:none}.tm-foto{height:auto}
 .tm-band-r{gap:8px 10px;flex-wrap:wrap;max-width:100%}.tm-band-r .tm-plab{text-align:left}.tm-band-r .tm-plab br{display:none}.tm-plogos{max-width:100%}.tm-plogo{height:64px;max-width:100%}.tm-plogo img{max-height:50px;max-width:100%}.tm-plogo.frei{height:auto}.tm-plogo.frei img{max-height:84px;max-width:100%}
 .tm{font-size:16px}
-.tm-band{padding:14px 16px}.tm-band h1{font-size:32px}.tm-satz{font-size:16px}
+.tm-band{padding:14px 16px}.tm-band h1{font-size:32px}.tm-satz{font-size:16px}.tm-jsgchip{font-size:14px;padding-right:12px}.tm-jsgchip-l img{height:30px;width:30px}
 .tm-fotonote{left:8px;bottom:5px;font-size:11px}.tm .tm-fotohw{right:8px;bottom:5px;font-size:11px}
 .tm-sf .tm-sf-quer{display:none}.tm-sf .tm-sf-hoch{display:block;max-width:420px;margin:0 auto}
 .tm-in{padding:14px}.tm-h2{font-size:20px}
@@ -167,7 +172,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div class="tm-crumb"><a href="https://tsv-grossenkneten.de/fussball">Fußball</a> › Jugend › <strong>A-Jugend (U19)</strong></div>
 <div class="tm-box">
 <div class="tm-fotobox"><img class="tm-fotobg" src="https://tsv-grossenkneten.de/files/tsv/content/fussball/mannschaftsfotos/2026/2026_U19.png" alt="" aria-hidden="true"><img class="tm-foto" src="https://tsv-grossenkneten.de/files/tsv/content/fussball/mannschaftsfotos/2026/2026_U19.png" alt="Mannschaftsfoto A-Jugend (U19)"><div class="tm-fotonote">Foto: 2026</div><label class="tm-fotohw" for="pop-hinweis" role="button" tabindex="0">Nicht auf dem Foto sein? Sag Bescheid.</label></div>
-<div class="tm-band"><div class="tm-band-l"><div class="tm-kicker">Fußball · Jugend · JSG Großenkneten</div><h1>A-Jugend (U19)</h1><div class="tm-satz">Die letzte Station vor dem Herrenbereich.</div></div><div class="tm-band-r"><div class="tm-plogos"><div class="tm-plogo frei"><img src="bilder/nachwuchsfoerderer.png" alt="Unterstützt von: Nachwuchsförderer der Fußballabteilung" title="Unterstützt von: Nachwuchsförderer der Fußballabteilung"></div></div></div></div>
+<div class="tm-band"><div class="tm-band-l"><div class="tm-kicker">Fußball · Jugend · JSG Großenkneten</div><h1>A-Jugend (U19)</h1><div class="tm-satz">Die letzte Station vor dem Herrenbereich.</div><div class="tm-jsgchip" title="Unsere Jugend spielt als Spielgemeinschaft mit dem FC Huntlosen. Trainiert wird in Großenkneten und Huntlosen."><span class="tm-jsgchip-l"><img src="https://tsv-grossenkneten.de/files/tsv-design/img/logo-tsv.png" alt="TSV Großenkneten"><img src="bilder/fc-huntlosen-logo.png" alt="FC Huntlosen"></span><span><b>JSG Großenkneten</b> · Spielgemeinschaft mit dem FC Huntlosen</span></div></div><div class="tm-band-r"><div class="tm-plogos"><div class="tm-plogo frei"><img src="bilder/nachwuchsfoerderer.png" alt="Unterstützt von: Nachwuchsförderer der Fußballabteilung" title="Unterstützt von: Nachwuchsförderer der Fußballabteilung"></div></div></div></div>
 
 </div>
 </div>
@@ -205,8 +210,6 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <h2 class="tm-h2">Spiele und Tabelle</h2>
 <div class="tm-box tm-in"><div class="tm-w"><div><div class="tm-wt">Spiele</div><iframe src="https://myhometsv.github.io/fussball-widgets/?w=a-jugend-spiele" style="height:900px" loading="lazy" title="Spiele A-Jugend (U19) (fussball.de)"></iframe></div><div><div class="tm-wt">Tabelle</div><iframe src="https://myhometsv.github.io/fussball-widgets/?w=a-jugend-tabelle" style="height:900px" loading="lazy" title="Tabelle A-Jugend (U19) (fussball.de)"></iframe></div></div></div>
 </div>
-<div class="tm"><div class="tm-hint"><div class="tm-jsg"><img src="https://tsv-grossenkneten.de/files/tsv-design/img/logo-tsv.png" alt="TSV Großenkneten"><img src="bilder/fc-huntlosen-logo.png" alt="FC Huntlosen"></div><div><div class="tm-hint-t">JSG Großenkneten</div>
-<div style="font-size:15px;margin-top:4px">Unsere Jugend spielt als Spielgemeinschaft mit dem FC Huntlosen. Trainiert wird in Großenkneten und Huntlosen.</div></div></div></div>
 <div class="tm"><div class="tm-fuss">
 <div style="flex:999 1 460px;min-width:0"><div class="tm-fuss-t">Alle Mannschaften</div><div class="tm-teams"><a class="tm-team" href="https://tsv-grossenkneten.de/erste-herren">1. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/zweite-herren">2. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/id-3-herren">3. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/alte-herren">Ü32</a><a class="tm-team" href="https://tsv-grossenkneten.de/ue48">Ü48</a><a class="tm-team akt" href="https://tsv-grossenkneten.de/a1">A-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/b1">B-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/c1">1. C-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/id-2-c-jugend">2. C-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/d1">1. D-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/d2">2. D-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/e1">1. E-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/e2">2. E-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/f1">F-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/f2">G-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/g1">Bambini</a></div></div>
 <div class="tm-kan"><div class="tm-fuss-t">Folg uns</div><div class="tm-kan-r"><a class="tm-kanal k-ig" href="https://www.instagram.com/tsvgrossenknetenfussball/" target="_blank" rel="noopener"><i class="fa fa-instagram"></i> Instagram</a>
