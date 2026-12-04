@@ -113,7 +113,7 @@ def main(excel, logo_ordner):
                                                   jahr(wert(z, "Datum"))) if x)
         key = slug(name)
         if key not in firmen:
-            firmen[key] = {"name": name, "zeilen": [], "logo": "", "web": str(wert(z, "Webseite") or "").strip()}
+            firmen[key] = {"name": name, "zeilen": [], "logo": ""}   # ohne Webseiten-Links (Stefan, 04.12.)
             reihenfolge.append(key)
         f = firmen[key]
         if zeile not in f["zeilen"] and len(f["zeilen"]) < 2:

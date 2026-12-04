@@ -62,7 +62,7 @@ Band mit den Firmen, die Mannschaften ausgestattet haben (Trikots, Jacken, Bäll
 In Contao als iframe, Höhe 176 px: `<iframe src="https://myhometsv.github.io/fussball-widgets/partner/" style="display:block;width:100%;height:176px;border:0" loading="lazy" title="Firmen, die unsere Mannschaften ausgestattet haben"></iframe>`
 
 - Läuft langsam durch und hält an, wenn man mit der Maus darüberfährt; am Handy langsamer. Wer „weniger Bewegung“ eingestellt hat, sieht eine ruhige Reihe zum Wischen.
-- Ein Klick auf einen Kasten öffnet die Webseite der Firma, wenn in der Excel eine steht.
+- Die Kästen sind bewusst nicht verlinkt, auch wenn in der Excel eine Webseite steht.
 - Fehlt ein Logo, steht der Firmenname als Schriftzug im Kasten.
 
 **Pflege:** Einzige Quelle ist die Excel `Sponsoren_Kleidung_Logos.xlsx` im SharePoint (16_VeranstaltungenUndProjekte/2026-12 Homepage Relaunch Fußball, Blatt „Kleidungssponsoren“, Logos in `02_Logos`). Neue Zeile eintragen, Logo in `02_Logos/Mannschaftssponsoren` legen. Danach im Chat Bescheid sagen: Claude lädt Excel und Logos, führt `partner/aus_excel.py <Excel> <Ordner 02_Logos>` aus und lädt `partner.json` und `partner/logos` hoch. Am Code muss niemand etwas ändern.
