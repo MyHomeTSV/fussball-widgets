@@ -9,9 +9,9 @@
     Spieltag-Kalender für den roten Spieltag-Streifen der Fußballseite (Element 03_spieltag).
     Einbindung in Contao als iframe mit fester Höhe:
       <iframe src="https://myhometsv.github.io/fussball-widgets/spieltag/"
-              style="display:block;width:100%;height:300px;border:0" loading="lazy"
+              style="display:block;width:100%;height:268px;border:0" loading="lazy"
               title="Spiele dieser Woche"></iframe>
-    Am Handy (bis 600 px Breite) braucht der iframe 340px Höhe, weil der Kopf zweizeilig wird.
+    Am Handy (bis 600 px Breite) braucht der iframe 292px Höhe, weil der Kopf zweizeilig wird.
     Auf weißem Hintergrund statt im roten Streifen: ?hg=hell
     Die Spiele holt GitHub regelmäßig bei fussball.de ab (.github/workflows/spieltag.yml)
     und legt sie in spiele.json ab. Diese Seite lädt nichts direkt von fussball.de.
@@ -61,8 +61,8 @@
     .zeit { font-size: 22px; font-weight: 700; line-height: 1; }
     .zeit small { font-size: 14px; font-weight: 400; color: var(--grau); }
     .liga { font-size: 13px; color: var(--grau); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .wir { display: flex; align-items: center; gap: 7px; margin-top: 9px; font-weight: 700; font-size: 17px; line-height: 1.1; }
-    .gegen { display: flex; align-items: center; gap: 7px; margin-top: 7px; font-size: 15px; line-height: 1.15; min-height: 34px; }
+    .wir { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-weight: 700; font-size: 17px; line-height: 1.1; }
+    .gegen { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 15px; line-height: 1.15; min-height: 34px; }
     .gegen .name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .gegen .vs { font-size: 12px; color: var(--grau); text-transform: uppercase; flex: 0 0 auto; }
     .logo { width: 30px; height: 30px; flex: 0 0 auto; object-fit: contain; }
@@ -71,8 +71,8 @@
     .ersatz.klein { width: 24px; height: 24px; font-size: 10px; }
     .turnier-logos { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
     .mehr { font-size: 13px; color: var(--grau); margin-left: 2px; }
-    .ort { margin-top: auto; padding-top: 8px; }
-    .platz { font-size: 13px; color: var(--grau); line-height: 1.25; margin-bottom: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .ort { margin-top: auto; padding-top: 6px; }
+    .platz { font-size: 13px; color: var(--grau); line-height: 1.25; margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .marke { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; border-radius: 12px; padding: 3px 10px 3px 8px; font-size: 13px; font-weight: 700; line-height: 1.2; }
     .marke svg { width: 13px; height: 13px; fill: currentColor; flex: 0 0 auto; }
     .marke.heim { background: var(--rot); color: #fff; }
