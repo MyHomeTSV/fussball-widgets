@@ -39,14 +39,17 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-pfrei b{font-size:18px}.tm-pfrei span{font-size:13px;text-decoration:underline;text-underline-offset:2px;margin-top:3px}
 .tm-plogo.frei img{max-height:100px;max-width:none}
 /* Nachwuchsfoerderer: weisse Kachel im Band, Fenster und Logoleiste (Test A-Jugend, 04.12.) */
-.tm .tm-nwf-k{position:relative;height:100px;padding:6px 10px;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.tm .tm-nwf-k img{height:88px;width:auto;max-height:none}
+.tm .tm-nwf-k{position:relative;height:100px;width:106px;padding:3px;justify-content:center;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.tm .tm-nwf-k img{height:94px;width:auto;max-height:none;max-width:none}
 .tm .tm-nwf-k:hover,.tm .tm-nwf-k:focus{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .tm-nwf-plus{position:absolute;right:-9px;bottom:-9px;width:26px;height:26px;border-radius:50%;background:#1f1f1f;color:#fff;border:2px solid #fff;font-size:19px;line-height:21px;text-align:center;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .tm-nwf-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tm-nwf-l{border:1px solid #ece9e5;background:#fff;display:flex;align-items:center;justify-content:center;aspect-ratio:2/1}
 .tm-nwf-l img{display:block;width:100%;height:auto}
 .tm-pop-box.tm-pop-breit{max-width:760px}
+.tm-nwf-ap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;background:#f5f3f1;padding:8px 12px;margin-top:6px}
+.tm-nwf-ap b{display:block;font-size:16px}.tm-nwf-ap span{font-size:13px;color:#555}
+.tm-nwf-act{display:flex;align-items:center;gap:6px}
 .tm-nwf-band{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);border-top:4px solid #e3001b;padding:12px 18px;display:flex;align-items:center;gap:12px 18px}
 .tm-nwf-band .tm-nwf-kopf{flex:none;display:flex;align-items:center;gap:10px;cursor:pointer}
 .tm-nwf-band .tm-nwf-kopf img{height:56px;width:auto}
@@ -186,8 +189,8 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-pop-cb{position:fixed;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .tm label[for]{cursor:pointer;margin:0;font-weight:inherit}
 .tm-pop-bg{position:fixed;inset:0;background:rgba(20,20,20,.55)}
-.tm-pop-box{position:relative;background:#fff;width:100%;max-width:520px;box-shadow:0 12px 40px rgba(0,0,0,.35);border-top:6px solid #e3001b}
-.tm .tm-x{position:absolute;top:6px;right:6px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#262626;text-decoration:none;font-weight:400}
+.tm-pop-box{position:relative;background:#fff;width:100%;max-width:520px;box-shadow:0 12px 40px rgba(0,0,0,.35);border-top:6px solid #e3001b;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+.tm .tm-x{position:sticky;top:6px;float:right;margin:6px 6px -50px 0;z-index:3;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#262626;text-decoration:none;font-weight:400;background:rgba(255,255,255,.92);border-radius:50%;cursor:pointer}
 .tm-pop-k{color:#e3001b;font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
 .tm-pop-t{font-weight:700;font-size:25px;line-height:1.15;margin:2px 40px 6px 0}
 .tm-pop-p{display:flex;gap:12px;align-items:center;background:#f5f3f1;padding:12px}
@@ -205,7 +208,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm .tm-navbar .tm-nb-m{flex:0 0 auto;justify-content:center;border-left:1px solid #444;border-right:1px solid #444;color:#ddd;font-weight:400}
 .tm .tm-navbar .tm-nb-r{justify-content:flex-end;text-align:right}
 .tm-ph-ov{gap:8px}.tm-ph-ov img{width:76px;height:76px}.tm-ph-ov span{font-size:13px;padding:4px 12px}
-.tm-band-r{gap:8px 10px;flex-wrap:wrap;max-width:100%}.tm-band-r .tm-plab{text-align:left}.tm-band-r .tm-plab br{display:none}.tm-plogos{max-width:100%}.tm-plogo{height:64px;max-width:100%}.tm-plogo img{max-height:50px;max-width:100%}.tm-plogo.frei{height:auto}.tm-plogo.frei img{max-height:84px;max-width:100%}.tm .tm-nwf-k{height:84px}.tm .tm-nwf-k img{height:72px}.tm-nwf-g{grid-template-columns:repeat(2,1fr)}.tm-nwf-band{flex-wrap:wrap}.tm-nwf-band .tm-nwf-r{flex-basis:100%;grid-template-columns:repeat(4,1fr)}.tm-plogo.tm-pcrop{height:84px}.tm-plogo.tm-pcrop img{max-height:none;max-width:none}.tm .tm-pfrei{height:84px}
+.tm-band-r{gap:8px 10px;flex-wrap:wrap;max-width:100%}.tm-band-r .tm-plab{text-align:left}.tm-band-r .tm-plab br{display:none}.tm-plogos{max-width:100%}.tm-plogo{height:64px;max-width:100%}.tm-plogo img{max-height:50px;max-width:100%}.tm-plogo.frei{height:auto}.tm-plogo.frei img{max-height:84px;max-width:100%}.tm .tm-nwf-k{height:84px;width:90px}.tm .tm-nwf-k img{height:79px}.tm-nwf-g{grid-template-columns:repeat(3,1fr);gap:6px}.tm-nwf-band{flex-wrap:wrap}.tm-nwf-band .tm-nwf-r{flex-basis:100%;grid-template-columns:repeat(2,1fr);gap:4px 10px}.tm-plogo.tm-pcrop{height:84px}.tm-plogo.tm-pcrop img{max-height:none;max-width:none}.tm .tm-pfrei{height:84px}
 .tm{font-size:16px}
 .tm-band{padding:14px 16px}.tm-band h1{font-size:32px}.tm-satz{font-size:16px}
 .tm-fotonote{left:8px;bottom:5px;font-size:11px}.tm .tm-fotohw{right:8px;bottom:5px;font-size:11px}
@@ -319,17 +322,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div style="padding:8px 22px"><div class="tm-nwf-g"><div class="tm-nwf-l"><img src="bilder/2026_nwf-butt-kachel.png" alt="BUTT Verladerampen und Industrietore" title="BUTT Verladerampen und Industrietore" loading="lazy" decoding="async"></div><div class="tm-nwf-l"><img src="bilder/2026_nwf-wintermann-kachel.png" alt="Massivholztreppen Wintermann" title="Massivholztreppen Wintermann" loading="lazy" decoding="async"></div><div class="tm-nwf-l"><img src="bilder/2026_nwf-kempermann-kachel.png" alt="Gasthaus Kempermann" title="Gasthaus Kempermann" loading="lazy" decoding="async"></div><div class="tm-nwf-l"><img src="bilder/2026_nwf-mug-investment-kachel.png" alt="MUG Investment GmbH" title="MUG Investment GmbH" loading="lazy" decoding="async"></div><div class="tm-nwf-l"><img src="bilder/2026_nwf-bu-gebaeudetechnik-kachel.png" alt="B &amp; U Gebäudetechnik" title="B &amp; U Gebäudetechnik" loading="lazy" decoding="async"></div><div class="tm-nwf-l"><img src="bilder/2026_nwf-vagts-haustechnik-kachel.png" alt="Vagts Haustechnik" title="Vagts Haustechnik" loading="lazy" decoding="async"></div><div class="tm-nwf-l"><img src="bilder/2026_nwf-srp-elektrotechnik-kachel.png" alt="SRP Elektrotechnik" title="SRP Elektrotechnik" loading="lazy" decoding="async"></div><div class="tm-nwf-l"><img src="bilder/2026_nwf-lindemann-pannemann-kachel.png" alt="Lindemann Pannemann &amp; Partner" title="Lindemann Pannemann &amp; Partner" loading="lazy" decoding="async"></div></div></div>
 <div style="margin:6px 22px 0;border-top:1px solid #ece9e5;padding:14px 0 6px"><div class="tm-pop-k">Nachwuchsförderer werden?</div>
 <div style="font-size:15px">Ruf uns an oder schreib bei WhatsApp. Dann erzählen wir dir, was wir mit der Förderung machen.</div></div>
-<div style="padding:8px 22px 20px" class="tm-pop-l"><div class="tm-pop-p"><img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/ansprechpartner/StMeyer25.jpeg" alt="Stefan Meyer" loading="lazy" decoding="async"><div style="min-width:0;flex:1">
-<div style="font-size:13px;font-weight:700;color:#b20a1e">Ansprechpartner</div>
-<div style="font-weight:700;font-size:18px">Stefan Meyer</div>
-<div style="font-size:14px;color:#555">Abteilungsleiter &amp; Infrastruktur · 0151 74625166</div>
-<div class="tm-acts" style="margin-top:8px"><a class="tm-big" href="tel:+4915174625166"><i class="fa fa-phone"></i> Anrufen</a> <a class="tm-big2" href="https://wa.me/4915174625166" target="_blank" rel="noopener"><i class="fa fa-whatsapp"></i> WhatsApp</a></div>
-</div></div><div class="tm-pop-p"><img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/ansprechpartner/HOltmann25.jpeg" alt="Hendrik Oltmann" loading="lazy" decoding="async"><div style="min-width:0;flex:1">
-<div style="font-size:13px;font-weight:700;color:#b20a1e">Ansprechpartner</div>
-<div style="font-weight:700;font-size:18px">Hendrik Oltmann</div>
-<div style="font-size:14px;color:#555">Stellv. Abteilungsleiter · 0176 55136373</div>
-<div class="tm-acts" style="margin-top:8px"><a class="tm-big" href="tel:+4917655136373"><i class="fa fa-phone"></i> Anrufen</a> <a class="tm-big2" href="https://wa.me/4917655136373" target="_blank" rel="noopener"><i class="fa fa-whatsapp"></i> WhatsApp</a></div>
-</div></div></div>
+<div style="padding:6px 22px 18px"><div class="tm-nwf-ap"><div><b>Stefan Meyer</b><span>Abteilungsleiter &amp; Infrastruktur</span></div><div class="tm-nwf-act"><a class="tm-pill" href="tel:+4915174625166"><i class="fa fa-phone"></i> 0151 74625166</a> <a class="tm-ico" href="https://wa.me/4915174625166" target="_blank" rel="noopener" title="WhatsApp an Stefan Meyer" aria-label="WhatsApp an Stefan Meyer"><i class="fa fa-whatsapp"></i></a></div></div><div class="tm-nwf-ap"><div><b>Hendrik Oltmann</b><span>Stellv. Abteilungsleiter</span></div><div class="tm-nwf-act"><a class="tm-pill" href="tel:+4917655136373"><i class="fa fa-phone"></i> 0176 55136373</a> <a class="tm-ico" href="https://wa.me/4917655136373" target="_blank" rel="noopener" title="WhatsApp an Hendrik Oltmann" aria-label="WhatsApp an Hendrik Oltmann"><i class="fa fa-whatsapp"></i></a></div></div></div>
 </div></div></div>
 <div class="tm"><input type="checkbox" class="tm-pop-cb" id="pop-lizenzen" aria-hidden="true" tabindex="-1"><div class="tm-pop" id="lizenzen" role="dialog" aria-label="Unsere Trainer-Abzeichen"><label class="tm-pop-bg" for="pop-lizenzen" aria-label="Schließen"></label><div class="tm-pop-box fs-weit"><label class="tm-x" for="pop-lizenzen" role="button" tabindex="0" aria-label="Schließen">×</label>
 <div style="padding:20px 22px 18px">
