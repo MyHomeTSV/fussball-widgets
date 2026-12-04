@@ -130,7 +130,7 @@
   },
   {
    "datum": "2026-12-06",
-   "zeit": "15:34",
+   "zeit": "15:13",
    "art": "E-Junioren",
    "wettbewerb": "Hallen-Kreisturnier",
    "mannschaft": "E-Jugend U10 II",
@@ -139,20 +139,16 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": [
     {
-     "name": "SF Wüsting-Altmoorhausen U 10 II",
-     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I"
+     "name": "VfL Stenum U10 III",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
     },
     {
      "name": "TV Dötlingen U10 2",
      "logo": "00ES8GN80K000062VV0AG08LVUPGND5I"
     },
     {
-     "name": "TV Jahn Delmenhorst U10",
-     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I"
-    },
-    {
-     "name": "VfL Stenum U10 III",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "name": "SF Wüsting-Altmoorhausen U 10 II",
+     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I"
     }
    ],
    "ort_kennzeichen": {
@@ -161,10 +157,10 @@
    },
    "ort": "Halle, Sportarena Wüsting, An der Schule 25, 27798 Hude",
    "status": "",
-   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-u10-ii-sf-wuesting-altmoorhausen-u-10-ii/-/spiel/032Q6RUSLG000000VS5489BUVT7T9F23",
+   "link": "https://www.fussball.de/spiel/vfl-stenum-u10-iii-tsv-grossenkneten-u10-ii/-/spiel/032T5ENI78000000VS5489BTVV1E3JJR",
    "turnier": true,
-   "spiele": 4,
-   "bis": "17:16"
+   "spiele": 6,
+   "bis": "17:23"
   },
   {
    "datum": "2026-12-12",
