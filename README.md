@@ -25,7 +25,7 @@ In Contao als iframe:
 `<iframe src="https://myhometsv.github.io/fussball-widgets/instagram/" style="width:100%;aspect-ratio:4/1;border:0" loading="lazy" title="Neu auf Instagram"></iframe>`
 
 - Quelle: kostenloses Behold-Konto des Vereins (abteilungsleiter-fussball@tsv-grossenkneten.de), Feed „Homepage Fussball“, verbunden mit @tsvgrossenknetenfussball.
-- GitHub holt die Beiträge zweimal am Tag (`.github/workflows/instagram.yml`) und speichert Bilder und Liste in `instagram/`. Die Homepage lädt also nichts direkt von Instagram oder Behold.
+- GitHub holt die Beiträge 9-mal am Tag, alle 2 Stunden von etwa 6 bis 22 Uhr (`.github/workflows/instagram.yml`) und speichert Bilder und Liste in `instagram/`. Die Homepage lädt also nichts direkt von Instagram oder Behold.
 - Beitrag nicht auf der Homepage zeigen: Instagram-Link in `instagram/ausblenden.txt` eintragen.
 - Fällt Behold aus, bleiben die letzten Beiträge stehen. Instagram-Verbindung abgelaufen: bei Behold anmelden, unter Sources neu verbinden.
 - Von Hand aktualisieren: Actions > „Instagram-Beitraege holen“ > Run workflow.
