@@ -44,6 +44,18 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-li-jsg .tm-jsg-w img+img{margin-left:-5px}
 /* Handy: ohne Beschriftung, Wappen und Text ueber die ganze Breite (max. zwei Zeilen) */
 @media (max-width:700px){.tm-li-jsg strong{display:none}.tm-li-jsg>span{width:100%;justify-content:flex-start;text-align:left}}
+/* Blaettern zwischen den Mannschaften: Pfeile im Foto (PC), Leiste unter dem Kopf (Handy), im Kreis (Stefan, 04.12.) */
+.tm .tm-nav{position:absolute;top:50%;z-index:3;transform:translateY(-50%);display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
+.tm .tm-nav-l{left:14px}.tm .tm-nav-r{right:14px;flex-direction:row-reverse}
+.tm-nav-p{flex:none;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.38);border:2px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:18px;transition:background .15s,border-color .15s}
+.tm-nav-n{background:rgba(0,0,0,.65);color:#fff;font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
+.tm .tm-nav:hover .tm-nav-p,.tm .tm-nav:focus .tm-nav-p{background:#e3001b;border-color:#e3001b}
+.tm .tm-nav:hover .tm-nav-n,.tm .tm-nav:focus .tm-nav-n{opacity:1}
+.tm-navbar{display:none}
+/* Platzhalter, solange es kein Mannschaftsfoto gibt: Stadion-Luftbild mit Wappen */
+.tm-ph-ov{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,.35),rgba(0,0,0,0) 70%)}
+.tm-ph-ov img{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+.tm-ph-ov span{font-size:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.5);padding:6px 16px;border-radius:999px}
 .tm-fotonote{position:absolute;left:12px;bottom:8px;z-index:2;color:#fff;font-size:12px;text-shadow:0 1px 3px #000}
 .tm .tm-fotohw{position:absolute;right:12px;bottom:8px;z-index:2;color:#fff;font-size:12px;text-shadow:0 1px 3px #000;cursor:pointer;opacity:.85;text-decoration:underline;text-underline-offset:2px}
 .tm .tm-fotohw:hover{opacity:1}
@@ -160,6 +172,13 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm .tm-dark{display:inline-block;background:#1f1f1f;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px}
 @media (max-width:700px){
 .tm-fotobox{height:auto}.tm-fotobg{display:none}.tm-foto{height:auto}
+.tm .tm-nav{display:none}
+.tm-navbar{display:flex;background:#1f1f1f}
+.tm .tm-navbar a{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:11px 10px}
+.tm .tm-navbar svg{flex:none}.tm .tm-navbar a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm .tm-navbar .tm-nb-m{flex:0 0 auto;justify-content:center;border-left:1px solid #444;border-right:1px solid #444;color:#ddd;font-weight:400}
+.tm .tm-navbar .tm-nb-r{justify-content:flex-end;text-align:right}
+.tm-ph-ov{gap:8px}.tm-ph-ov img{width:76px;height:76px}.tm-ph-ov span{font-size:13px;padding:4px 12px}
 .tm-band-r{gap:8px 10px;flex-wrap:wrap;max-width:100%}.tm-band-r .tm-plab{text-align:left}.tm-band-r .tm-plab br{display:none}.tm-plogos{max-width:100%}.tm-plogo{height:64px;max-width:100%}.tm-plogo img{max-height:50px;max-width:100%}.tm-plogo.frei{height:auto}.tm-plogo.frei img{max-height:84px;max-width:100%}
 .tm{font-size:16px}
 .tm-band{padding:14px 16px}.tm-band h1{font-size:32px}.tm-satz{font-size:16px}
@@ -174,11 +193,17 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div class="tm">
 <div class="tm-crumb"><a href="fussballseite.html">Fußball</a> › Jugend › <strong>2. D-Jugend (U12)</strong></div>
 <div class="tm-box">
-
+<div class="tm-fotobox"><img class="tm-fotobg" src="https://myhometsv.github.io/fussball-widgets/vorschau/bilder/2026_platzhalter-stadion.jpg" alt="" aria-hidden="true"><img class="tm-foto" src="https://myhometsv.github.io/fussball-widgets/vorschau/bilder/2026_platzhalter-stadion.jpg" fetchpriority="high" alt="Luftbild unseres Stadions"><div class="tm-ph-ov"><img src="https://tsv-grossenkneten.de/files/tsv-design/img/logo-tsv.png" alt="TSV Großenkneten" loading="lazy" decoding="async"><span>Mannschaftsfoto folgt</span></div><a class="tm-nav tm-nav-l" href="d-jugend.html" aria-label="Vorherige Mannschaft: 1. D-Jugend"><span class="tm-nav-p"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tm-nav-n">1. D-Jugend</span></a><a class="tm-nav tm-nav-r" href="e-jugend.html" aria-label="Nächste Mannschaft: 1. E-Jugend"><span class="tm-nav-p"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tm-nav-n">1. E-Jugend</span></a></div>
 <div class="tm-band"><div class="tm-band-l"><div class="tm-kicker">Fußball · Jugend · JSG Großenkneten</div><h1>2. D-Jugend (U12)</h1><div class="tm-satz">Der jüngere D-Jahrgang sammelt Spielpraxis.</div></div><div class="tm-band-r"><div class="tm-plogos"><div class="tm-plogo frei"><img src="bilder/nachwuchsfoerderer.png" alt="Unterstützt von: Nachwuchsförderer der Fußballabteilung" title="Unterstützt von: Nachwuchsförderer der Fußballabteilung" loading="lazy" decoding="async"></div></div></div></div>
-
+<div class="tm-navbar"><a class="tm-nb-l" href="d-jugend.html"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1. D-Jugend</span></a><a class="tm-nb-m" href="fussballseite.html#teams">Alle Teams</a><a class="tm-nb-r" href="e-jugend.html"><span>1. E-Jugend</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div>
 </div>
+<script>(function(){var l=document.querySelector('.tm-nav-l'),r=document.querySelector('.tm-nav-r');if(!l||!r)return;
+document.addEventListener('keydown',function(ev){if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey)return;var t=ev.target||{};if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||'')||t.isContentEditable)return;if(document.querySelector('.tm-pop-cb:checked'))return;
+if(ev.key==='ArrowLeft')location.href=l.href;else if(ev.key==='ArrowRight')location.href=r.href;});
+var f=document.querySelector('.tm-fotobox'),x=null,y=0;if(!f)return;
+f.addEventListener('touchstart',function(ev){if(ev.touches.length!==1){x=null;return}x=ev.touches[0].clientX;y=ev.touches[0].clientY},{passive:true});
+f.addEventListener('touchend',function(ev){if(x===null)return;var dx=ev.changedTouches[0].clientX-x,dy=ev.changedTouches[0].clientY-y;x=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))location.href=(dx<0?r:l).href},{passive:true});})();</script>
 <div class="tm"><div class="tm-row">
 <div class="tm-card"><div class="tm-card-t"><i class="fa fa-info-circle"></i>Auf einen Blick</div>
 <div class="tm-list"><div class="tm-li"><strong>Altersklasse</strong><span>U12 · Jahrgang 2015</span></div><div class="tm-li"><strong>Liga</strong><span>1. Kreisklasse (Qualifikationsrunde)</span></div><div class="tm-li tm-li-jsg"><strong>Spielgemeinschaft</strong><span><span class="tm-jsg-w"><img src="https://tsv-grossenkneten.de/files/tsv-design/img/logo-tsv.png" alt="TSV Großenkneten" loading="lazy" decoding="async"><img src="bilder/fc-huntlosen-logo.png" alt="FC Huntlosen" loading="lazy" decoding="async"></span><span>JSG Großenkneten mit dem FC Huntlosen</span></span></div></div></div>
