@@ -38,6 +38,8 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-band h1{margin:0;font-size:44px;line-height:1.05;font-weight:700;color:#fff;text-transform:none}
 .tm-satz{font-size:18px;margin-top:4px}
 .tm-fotonote{position:absolute;left:12px;bottom:8px;z-index:2;color:#fff;font-size:12px;text-shadow:0 1px 3px #000}
+.tm .tm-fotohw{position:absolute;right:12px;bottom:8px;z-index:2;color:#fff;font-size:12px;text-shadow:0 1px 3px #000;cursor:pointer;opacity:.85;text-decoration:underline;text-underline-offset:2px}
+.tm .tm-fotohw:hover{opacity:1}
 .tm-row{display:flex;flex-wrap:wrap;gap:16px}
 .tm-card{flex:1 1 300px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);border-top:4px solid #e3001b;padding:18px 20px}
 .tm-mach{display:flex;flex-wrap:wrap;margin-top:16px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
@@ -116,6 +118,12 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm .tm-team.akt{background:#e3001b}
 .tm-kan{flex:0 1 auto;min-width:0}
 .tm-kan-r{display:flex;gap:6px;flex-wrap:wrap}
+.tm-hw{margin-top:14px}
+.tm-hw-r{display:flex;gap:6px;flex-wrap:wrap}
+.tm .tm-hwbtn{display:inline-flex;align-items:center;gap:6px;color:#ddd;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid #555;cursor:pointer}
+.tm .tm-hwbtn:hover{border-color:#bbb;color:#fff}
+.tm-hw-fall{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:10px}
+.tm-hw-fall i{color:#e3001b;font-size:18px;width:22px;text-align:center;margin-top:2px}
 .tm .tm-kanal{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
 .tm .tm-kanal i{font-size:17px}
 .tm .k-pw{background:#e3001b}.tm .k-ig{background:#a4285e}.tm .k-wa{background:#1e7a36}.tm .k-fb{background:#2b549e}
@@ -139,7 +147,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-band-r{gap:8px 10px;flex-wrap:wrap;max-width:100%}.tm-band-r .tm-plab{text-align:left}.tm-band-r .tm-plab br{display:none}.tm-plogos{max-width:100%}.tm-plogo{height:64px;max-width:100%}.tm-plogo img{max-height:50px;max-width:100%}.tm-plogo.frei{height:auto}.tm-plogo.frei img{max-height:84px;max-width:100%}
 .tm{font-size:16px}
 .tm-band{padding:14px 16px}.tm-band h1{font-size:32px}.tm-satz{font-size:16px}
-.tm-fotonote{left:8px;bottom:5px;font-size:11px}
+.tm-fotonote{left:8px;bottom:5px;font-size:11px}.tm .tm-fotohw{right:8px;bottom:5px;font-size:11px}
 .tm-sf .tm-sf-quer{display:none}.tm-sf .tm-sf-hoch{display:block;max-width:420px;margin:0 auto}
 .tm-in{padding:14px}.tm-h2{font-size:20px}
 .tm-p img,.tm-p .tm-ini{width:64px;height:80px}
@@ -414,8 +422,21 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div style="flex:999 1 460px;min-width:0"><div class="tm-fuss-t">Alle Mannschaften</div><div class="tm-teams"><a class="tm-team" href="https://tsv-grossenkneten.de/erste-herren">1. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/zweite-herren">2. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/id-3-herren">3. Herren</a><a class="tm-team" href="https://tsv-grossenkneten.de/alte-herren">Ü32</a><a class="tm-team" href="https://tsv-grossenkneten.de/ue48">Ü48</a><a class="tm-team" href="https://tsv-grossenkneten.de/a1">A-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/b1">B-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/c1">1. C-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/id-2-c-jugend">2. C-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/d1">1. D-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/d2">2. D-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/e1">1. E-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/e2">2. E-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/f1">F-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/f2">G-Jugend</a><a class="tm-team" href="https://tsv-grossenkneten.de/g1">Bambini</a></div></div>
 <div class="tm-kan"><div class="tm-fuss-t">Folg uns</div><div class="tm-kan-r"><a class="tm-kanal k-ig" href="https://www.instagram.com/tsvgrossenknetenfussball/" target="_blank" rel="noopener"><i class="fa fa-instagram"></i> Instagram</a>
 <a class="tm-kanal k-wa" href="https://whatsapp.com/channel/0029VaE4eES9WtC3unM8V80q" target="_blank" rel="noopener"><i class="fa fa-whatsapp"></i> WhatsApp-Kanal</a>
-<a class="tm-kanal k-fb" href="https://www.facebook.com/tsvgrossenknetenfussball" target="_blank" rel="noopener"><i class="fa fa-facebook-official"></i> Facebook</a></div></div>
-</div></div>
+<a class="tm-kanal k-fb" href="https://www.facebook.com/tsvgrossenknetenfussball" target="_blank" rel="noopener"><i class="fa fa-facebook-official"></i> Facebook</a></div><div class="tm-hw"><div class="tm-fuss-t">Stimmt was nicht?</div><div class="tm-hw-r"><label class="tm-hwbtn" for="pop-hinweis" role="button" tabindex="0"><i class="fa fa-camera"></i> Foto entfernen lassen</label><label class="tm-hwbtn" for="pop-hinweis" role="button" tabindex="0"><i class="fa fa-pencil"></i> Fehler melden</label></div></div></div>
+</div><input type="checkbox" class="tm-pop-cb" id="pop-hinweis" aria-hidden="true" tabindex="-1"><div class="tm-pop" id="hinweis" role="dialog" aria-label="Stimmt was nicht?"><label class="tm-pop-bg" for="pop-hinweis" aria-label="Schließen"></label><div class="tm-pop-box"><label class="tm-x" for="pop-hinweis" role="button" tabindex="0" aria-label="Schließen">×</label>
+<div style="padding:20px 22px 8px"><div class="tm-pop-k">Stimmt was nicht?</div><div class="tm-pop-t">Sag uns Bescheid</div>
+<div class="tm-hw-fall"><i class="fa fa-camera"></i><div><b>Foto entfernen:</b> Du bist auf einem Foto zu sehen und möchtest das nicht? Sag kurz Bescheid, dann nehmen wir das Foto raus. Ohne Nachfragen.</div></div>
+<div class="tm-hw-fall"><i class="fa fa-pencil"></i><div><b>Fehler melden:</b> Name falsch geschrieben, Telefonnummer veraltet oder jemand bei der falschen Mannschaft? Sag es uns, wir korrigieren es.</div></div></div>
+<div style="padding:12px 22px"><div class="tm-pop-p"><img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/ansprechpartner/StMeyer25.jpeg" alt="Stefan Meyer"><div style="min-width:0;flex:1">
+<div style="font-size:13px;font-weight:700;color:#b20a1e">Ansprechpartner</div>
+<div style="font-weight:700;font-size:18px">Stefan Meyer</div>
+<div style="font-size:14px;color:#555">Abteilungsleiter &amp; Infrastruktur · 0151 74625166</div>
+<div class="tm-acts" style="margin-top:8px"><a class="tm-big" href="tel:+4915174625166"><i class="fa fa-phone"></i> Anrufen</a> <a class="tm-big2" href="https://wa.me/4915174625166" target="_blank" rel="noopener"><i class="fa fa-whatsapp"></i> WhatsApp</a></div>
+</div></div></div>
+<div style="margin:6px 22px 0;border-top:1px solid #ece9e5;padding:14px 0 20px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
+<div style="flex:999 1 220px;font-size:15px"><b>Lieber per E-Mail?</b> Schreib an abteilungsleiter-fussball@tsv-grossenkneten.de</div>
+<a class="tm-dark" href="mailto:abteilungsleiter-fussball@tsv-grossenkneten.de?subject=Hinweis%20zur%20Seite%20Fu%C3%9Fball">E-Mail schreiben</a></div>
+</div></div></div>
 <div class="tm"><input type="checkbox" class="tm-pop-cb" id="pop-probetraining" aria-hidden="true" tabindex="-1"><div class="tm-pop" id="probetraining" role="dialog" aria-label="Probetraining"><label class="tm-pop-bg" for="pop-probetraining" aria-label="Schließen"></label><div class="tm-pop-box fs-weit"><label class="tm-x" for="pop-probetraining" role="button" tabindex="0" aria-label="Schließen">×</label>
 <div style="padding:20px 22px 8px"><div class="tm-pop-k">Probetraining</div><div class="tm-pop-t">Am liebsten persönlich</div><div style="font-size:15px">Ruf kurz an oder schreib bei WhatsApp. Wir sagen dir, welche Mannschaft passt und wann du vorbeikommen kannst.</div></div>
 <div style="padding:12px 22px" class="tm-pop-l"><div class="tm-pop-p"><img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/ansprechpartner/HOltmann25.jpeg" alt="Hendrik Oltmann"><div style="min-width:0;flex:1">
