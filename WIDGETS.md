@@ -56,6 +56,19 @@ E- bis G-Jugend spielen nach den NFV-Regeln ohne öffentliche Tabellen. Die Link
 | 1. E-Jugend U11 | https://www.fussball.de/mannschaft/tsv-grossenkneten-u11-i-tsv-grossenkneten-niedersachsen/-/team-id/02ELE0DF2O000000VS5489B1VUG7DPRH |
 | 2. E-Jugend U11 | https://www.fussball.de/mannschaft/tsv-grossenkneten-u11-ii-tsv-grossenkneten-niedersachsen/-/team-id/02ELE0RSHS000000VS5489B1VUG7DPRH |
 
+## Logo-Laufband „Danke an alle, die uns unterstützen“
+
+Band mit den Firmen, die Mannschaften ausgestattet haben (Trikots, Jacken, Bälle): https://myhometsv.github.io/fussball-widgets/partner/
+In Contao als iframe, Höhe 176 px: `<iframe src="https://myhometsv.github.io/fussball-widgets/partner/" style="display:block;width:100%;height:176px;border:0" loading="lazy" title="Firmen, die unsere Mannschaften ausgestattet haben"></iframe>`
+
+- Läuft langsam durch und hält an, wenn man mit der Maus darüberfährt; am Handy langsamer. Wer „weniger Bewegung“ eingestellt hat, sieht eine ruhige Reihe zum Wischen.
+- Ein Klick auf einen Kasten öffnet die Webseite der Firma, wenn in der Excel eine steht.
+- Fehlt ein Logo, steht der Firmenname als Schriftzug im Kasten.
+
+**Pflege:** Einzige Quelle ist die Excel `Sponsoren_Kleidung_Logos.xlsx` im SharePoint (16_VeranstaltungenUndProjekte/2026-12 Homepage Relaunch Fußball, Blatt „Kleidungssponsoren“, Logos in `02_Logos`). Neue Zeile eintragen, Logo in `02_Logos/Mannschaftssponsoren` legen. Danach im Chat Bescheid sagen: Claude lädt Excel und Logos, führt `partner/aus_excel.py <Excel> <Ordner 02_Logos>` aus und lädt `partner.json` und `partner/logos` hoch. Am Code muss niemand etwas ändern.
+
+Regeln von `aus_excel.py`: je Firma ein Kasten (mehrere Zeilen derselben Firma werden zusammengefasst), Zeile darunter „Was · Mannschaft · Jahr“. Nicht ins Band kommen „Nachwuchsförderer (Kollektiv)“ (die stehen auf der Tafel) und alte Einträge ohne Logo „vor dem Zwei-Jahres-Zeitraum“. Optionale Spalten in der Excel: „Im Band“ (ja/nein) und „Zeile im Band“ (eigener Text).
+
 ## Pflege
 
 - Herren-Tabellen (1., 2., 3. Herren): zu jeder neuen Saison im Sommer bei fussball.de (Vereinskonto, Meine Widgets) neu anlegen, Website `https://myhometsv.github.io/fussball-widgets/`, und die neue id in `widgets.json` eintragen.

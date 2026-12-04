@@ -1,0 +1,142 @@
+{
+ "stand": "04.12.2026",
+ "partner": [
+  {
+   "name": "Hof Wilkens",
+   "zeilen": [
+    "Trikotsatz · U7 · 2026"
+   ],
+   "logo": "logos/hof-wilkens.png",
+   "web": ""
+  },
+  {
+   "name": "Vibopool",
+   "zeilen": [
+    "Trikotsatz · U12 · 2026"
+   ],
+   "logo": "logos/vibopool.png",
+   "web": "https://vibopool.de"
+  },
+  {
+   "name": "EDEKA Hesse",
+   "zeilen": [
+    "Meistershirts · 2. C-Jugend · 2026"
+   ],
+   "logo": "",
+   "web": "https://www.edeka.de/maerkte/405774/"
+  },
+  {
+   "name": "RS Truckservice",
+   "zeilen": [
+    "Trikotsatz · U11 II · 2025",
+    "Mannschaftssponsor · 3. Herren"
+   ],
+   "logo": "logos/rs-truckservice.png",
+   "web": "https://www.rs-truckservice.de"
+  },
+  {
+   "name": "Johann Schröder GmbH",
+   "zeilen": [
+    "Trainingsjacken · U9 · 2025"
+   ],
+   "logo": "logos/johann-schroeder-gmbh.png",
+   "web": "https://www.johann-schroeder.de"
+  },
+  {
+   "name": "Peter's Sand Abbruch GmbH",
+   "zeilen": [
+    "Trainingsjacken · U9 · 2025"
+   ],
+   "logo": "logos/peters-sand-abbruch-gmbh.png",
+   "web": "https://peters-sand.de"
+  },
+  {
+   "name": "Chicken Feed",
+   "zeilen": [
+    "Trainingsjacken · U9 · 2025"
+   ],
+   "logo": "logos/chicken-feed.png",
+   "web": ""
+  },
+  {
+   "name": "Khan Immobilien & Verwaltung",
+   "zeilen": [
+    "Trikots · U13 I und II · 2025"
+   ],
+   "logo": "logos/khan-immobilien-und-verwaltung.png",
+   "web": "https://khan-immobilien-verwaltung.de"
+  },
+  {
+   "name": "Autohaus Runge",
+   "zeilen": [
+    "Regenjacken · U13 · 2025"
+   ],
+   "logo": "",
+   "web": "https://autohaus-runge.de"
+  },
+  {
+   "name": "Kornkraft Naturkost",
+   "zeilen": [
+    "Trikotsatz · 2. C-Jugend · 2025"
+   ],
+   "logo": "logos/kornkraft-naturkost.png",
+   "web": "https://kornkraft.com"
+  },
+  {
+   "name": "PRIMUS Personal",
+   "zeilen": [
+    "Trikots · 3. Herren · 2025"
+   ],
+   "logo": "logos/primus-personal.png",
+   "web": "https://www.primus-personal.de"
+  },
+  {
+   "name": "Enno Bührmann GmbH",
+   "zeilen": [
+    "Aufwärmshirts · C-Jugend · 2024"
+   ],
+   "logo": "logos/enno-buehrmann-gmbh.png",
+   "web": "https://www.instagram.com/enno.buehrmann_heizung/"
+  },
+  {
+   "name": "BTC AG",
+   "zeilen": [
+    "Kapuzenpullis · 3. Herren · 2024"
+   ],
+   "logo": "logos/btc-ag.png",
+   "web": "https://www.btc-ag.com"
+  },
+  {
+   "name": "Heide Apotheke",
+   "zeilen": [
+    "Trainingsanzüge · 3. Herren · 2022"
+   ],
+   "logo": "logos/heide-apotheke.png",
+   "web": "https://www.instagram.com/heideapotheke_grossenkneten/"
+  },
+  {
+   "name": "Köhn & Plambeck",
+   "zeilen": [
+    "Weiße Trikots und Taschen · 3. Herren · 2022"
+   ],
+   "logo": "logos/koehn-und-plambeck.png",
+   "web": ""
+  },
+  {
+   "name": "EDEKA Boekhoff",
+   "zeilen": [
+    "Mannschaftssponsor · 1. Herren · 2022/23"
+   ],
+   "logo": "logos/edeka-boekhoff.png",
+   "web": ""
+  },
+  {
+   "name": "SRP Elektrotechnik",
+   "zeilen": [
+    "Trikotsatz · 2. Herren · 2023"
+   ],
+   "logo": "logos/srp-elektrotechnik.png",
+   "web": ""
+  }
+ ]
+}

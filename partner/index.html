@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>TSV Großenkneten – Danke an alle, die uns unterstützen</title>
+  <!--
+    Logo-Laufband für die Fußballseite der TSV-Homepage (Abschnitt "Danke an alle, die uns unterstützen").
+    Einbindung in Contao als iframe (Contao filtert JavaScript, deshalb läuft das Band hier):
+      <iframe src="https://myhometsv.github.io/fussball-widgets/partner/"
+              style="display:block;width:100%;height:176px;border:0" loading="lazy"
+              title="Firmen, die unsere Mannschaften ausgestattet haben"></iframe>
+    Daten: partner.json, erzeugt mit aus_excel.py aus der Excel im SharePoint (siehe WIDGETS.md).
+  -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700">
+  <style>
+    html, body { margin: 0; padding: 0; background: transparent; font-family: 'Roboto Condensed', Arial, sans-serif; color: #262626; }
+    #band { overflow: hidden; padding: 4px 0 6px; }
+    #spur { display: flex; gap: 14px; width: max-content; animation: lauf var(--dauer, 60s) linear infinite; }
+    #band:hover #spur, #band:focus-within #spur { animation-play-state: paused; }
+    @keyframes lauf { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 7px)); } }
+    .k { flex: none; width: 220px; height: 160px; box-sizing: border-box; background: #fff; border: 1px solid #e2ddd8;
+         display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s; }
+    a.k:hover, a.k:focus { border-color: #e3001b; box-shadow: 0 2px 8px rgba(0,0,0,.12); outline: none; }
+    .k-logo { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px 14px 8px; min-height: 0; }
+    .k-logo img { max-width: 100%; max-height: 84px; width: auto; height: auto; display: block; }
+    .k-name { font-size: 21px; font-weight: 700; text-align: center; line-height: 1.15; color: #333; }
+    .k-txt { border-top: 1px solid #ece8e4; margin: 0 12px; padding: 7px 0 9px; font-size: 13px; line-height: 1.3; color: #666;
+             text-align: center; min-height: 34px; display: flex; flex-direction: column; justify-content: center; }
+    /* Am Handy etwas kleinere Kästen */
+    @media (max-width: 600px) {
+      .k { width: 180px; }
+      .k-logo img { max-height: 72px; }
+    }
+    /* Wer "weniger Bewegung" eingestellt hat: kein Lauf, ruhige Reihe zum Wischen */
+    @media (prefers-reduced-motion: reduce) {
+      #band { overflow-x: auto; }
+      #spur { animation: none; }
+      #spur .doppelt { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="band" aria-label="Firmen, die unsere Mannschaften ausgestattet haben"><div id="spur"></div></div>
+  <script>
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    function kasten(p, doppelt) {
+      var k = el(p.web ? 'a' : 'div', 'k' + (doppelt ? ' doppelt' : ''));
+      if (p.web) { k.href = p.web; k.target = '_blank'; k.rel = 'noopener'; }
+      if (doppelt) { k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; }
+      var l = el('div', 'k-logo');
+      if (p.logo) { var i = el('img'); i.src = p.logo; i.alt = doppelt ? '' : p.name; i.loading = 'lazy'; l.appendChild(i); }
+      else { l.appendChild(el('div', 'k-name', p.name)); }
+      k.appendChild(l);
+      var t = el('div', 'k-txt');
+      (p.zeilen || []).forEach(function (z) { t.appendChild(el('div', '', z)); });
+      k.appendChild(t);
+      return k;
+    }
+    fetch('partner.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+      var spur = document.getElementById('spur');
+      d.partner.forEach(function (p) { spur.appendChild(kasten(p, false)); });
+      d.partner.forEach(function (p) { spur.appendChild(kasten(p, true)); });   // zweiter Durchlauf für den nahtlosen Kreis
+      function tempo() {
+        var px = window.innerWidth <= 600 ? 22 : 38;                          // Pixel pro Sekunde, am Handy langsamer
+        spur.style.setProperty('--dauer', Math.round(spur.scrollWidth / 2 / px) + 's');
+      }
+      tempo(); window.addEventListener('resize', tempo);
+    });
+  </script>
+</body>
+</html>
