@@ -34,10 +34,11 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-plogo img{max-height:68px;max-width:240px;width:auto;height:auto}
 .tm-plogo.frei{background:none;padding:0;height:100px}
 /* Freie Stelle fuer einen Partner, oeffnet "Partner werden" (Stefan, 04.12.) */
-.tm .tm-pfrei{display:flex;flex-direction:column;align-items:center;justify-content:center;height:84px;padding:6px 18px;border:2px dashed rgba(255,255,255,.85);color:#fff;text-align:center;cursor:pointer;line-height:1.2;transition:background .15s}
+.tm .tm-pfrei{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100px;padding:6px 18px;border:2px dashed rgba(255,255,255,.85);color:#fff;text-align:center;cursor:pointer;line-height:1.2;transition:background .15s}
 .tm .tm-pfrei:hover,.tm .tm-pfrei:focus{background:rgba(255,255,255,.15)}
 .tm-pfrei b{font-size:18px}.tm-pfrei span{font-size:13px;text-decoration:underline;text-underline-offset:2px;margin-top:3px}
 .tm-plogo.frei img{max-height:100px;max-width:none}
+.tm-plogo.tm-pcrop{display:block;overflow:hidden;background:#fff}.tm-plogo.tm-pcrop img{display:block;max-width:none;max-height:none;height:auto}
 .tm-kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .tm-band h1{margin:0;font-size:44px;line-height:1.05;font-weight:700;color:#fff;text-transform:none}
 .tm-satz{font-size:18px;margin-top:4px}
@@ -183,7 +184,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm .tm-navbar .tm-nb-m{flex:0 0 auto;justify-content:center;border-left:1px solid #444;border-right:1px solid #444;color:#ddd;font-weight:400}
 .tm .tm-navbar .tm-nb-r{justify-content:flex-end;text-align:right}
 .tm-ph-ov{gap:8px}.tm-ph-ov img{width:76px;height:76px}.tm-ph-ov span{font-size:13px;padding:4px 12px}
-.tm-band-r{gap:8px 10px;flex-wrap:wrap;max-width:100%}.tm-band-r .tm-plab{text-align:left}.tm-band-r .tm-plab br{display:none}.tm-plogos{max-width:100%}.tm-plogo{height:64px;max-width:100%}.tm-plogo img{max-height:50px;max-width:100%}.tm-plogo.frei{height:auto}.tm-plogo.frei img{max-height:84px;max-width:100%}
+.tm-band-r{gap:8px 10px;flex-wrap:wrap;max-width:100%}.tm-band-r .tm-plab{text-align:left}.tm-band-r .tm-plab br{display:none}.tm-plogos{max-width:100%}.tm-plogo{height:64px;max-width:100%}.tm-plogo img{max-height:50px;max-width:100%}.tm-plogo.frei{height:auto}.tm-plogo.frei img{max-height:84px;max-width:100%}.tm-plogo.tm-pcrop{height:84px}.tm-plogo.tm-pcrop img{max-height:none;max-width:none}.tm .tm-pfrei{height:84px}
 .tm{font-size:16px}
 .tm-band{padding:14px 16px}.tm-band h1{font-size:32px}.tm-satz{font-size:16px}
 .tm-fotonote{left:8px;bottom:5px;font-size:11px}.tm .tm-fotohw{right:8px;bottom:5px;font-size:11px}
