@@ -34,8 +34,8 @@ In Contao als iframe:
 
 Seite: `https://myhometsv.github.io/fussball-widgets/spieltag/` (auf weißem Hintergrund: `?hg=hell`)
 
-In Contao als iframe (Höhe 300px, am Handy 340px):
-`<iframe src="https://myhometsv.github.io/fussball-widgets/spieltag/" style="display:block;width:100%;height:300px;border:0" loading="lazy" title="Spiele unserer Mannschaften in dieser Woche"></iframe>`
+In Contao als iframe (Höhe 268px, am Handy 292px):
+`<iframe src="https://myhometsv.github.io/fussball-widgets/spieltag/" style="display:block;width:100%;height:268px;border:0" loading="lazy" title="Spiele unserer Mannschaften in dieser Woche"></iframe>`
 
 - Zeigt die Kalenderwoche Montag bis Sonntag, mit Pfeil bis zu 4 Wochen weiter. Filter Alle / Herren / Jugend.
 - Jede Karte: Uhrzeit, Wettbewerb, unsere Mannschaft, Gegner mit Logo, Spielstätte und „Heim am Esch“ bzw. „Auswärts in …“. Turniere (Halle, F/G) stehen als eine Karte.

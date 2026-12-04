@@ -57,6 +57,8 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-klein{font-size:14px;color:#555;margin-top:8px}
 .tm .tm-btn,.tm-btn{display:inline-block;background:#e3001b;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:12px 20px;border-radius:999px;margin-top:12px}
 .tm .tm-btn2{display:inline-block;border:2px solid #e3001b;color:#b20a1e;text-decoration:none;font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px}
+.tm .tm-hilfe{display:inline-flex;align-items:center;gap:10px;background:#e3001b;color:#fff;text-decoration:none;font-size:17px;font-weight:700;padding:10px 22px;border-radius:50px;box-shadow:0 0 0 5px rgba(227,0,27,.18),0 4px 10px rgba(0,0,0,.25);white-space:nowrap;margin:5px}
+.tm-hilfe i{font-size:20px;line-height:1}
 .tm .tm-pill{display:inline-block;background:#e3001b;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px}
 .tm-leute{display:flex;flex-wrap:wrap;gap:14px}
 .tm-p{flex:1 1 300px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:12px 14px;align-items:center;background:#f5f3f1;padding:14px}
@@ -270,11 +272,11 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-pop-box.fs-breit{max-width:860px}
 .fs-pop-w{display:block;width:100%;border:0;margin-top:8px}
 .fs-spt{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:#e3001b;color:#fff;padding:16px 22px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.fs-spt-i{font-size:34px;width:40px;text-align:center}
 .fs-spt-t{flex:1 1 280px;font-size:16px}
 .fs-spt-h{font-weight:700;font-size:24px;text-transform:uppercase;line-height:1.1}
+.fs-spt-h i{margin-right:6px}
+@media (max-width:600px){.fs-spt{padding:12px 14px;gap:8px 12px}.fs-spt-d{display:none}.fs-spt-t{flex:1 1 auto}.fs-spt-h{font-size:21px}}
 .fs-spt-k{display:flex;flex-wrap:wrap;gap:8px}
-.tm .fs-btn-rand{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .fs-lz{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:16px 22px;border-left:6px solid #1f1f1f}
 .fs-lz-t{flex:1 1 300px}
 .fs-lz-r{flex:2 1 520px;display:flex;flex-direction:column;gap:8px}
@@ -317,11 +319,10 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 </div>
 <div class="tm fs-sec"><h2 class="tm-h2">Was suchst du?</h2>
 <div class="tm-box tm-in"><div class="fs-wege"><a class="fs-weg" href="#teams"><div><div class="fs-weg-t">Mitspielen</div><div class="fs-weg-d">Mannschaft finden, Probetraining</div></div><i class="fa fa-angle-right"></i></a><a class="fs-weg" href="#eltern"><div><div class="fs-weg-t">Für Eltern</div><div class="fs-weg-d">Kinderschutz, Trainingszeiten, Ansprechpartner</div></div><i class="fa fa-angle-right"></i></a><a class="fs-weg" href="#spieltag"><div><div class="fs-weg-t">Spieltag</div><div class="fs-weg-d">Nächste Spiele und letzte Ergebnisse</div></div><i class="fa fa-angle-right"></i></a><a class="fs-weg" href="#partner"><div><div class="fs-weg-t">Partner werden</div><div class="fs-weg-d">Nachwuchsförderer, Fördertafel, Bande</div></div><i class="fa fa-angle-right"></i></a></div></div></div>
-<style>.fs-spt-w{flex:1 1 100%;margin-top:2px}.fs-spt-w iframe{display:block;width:100%;height:300px;border:0}@media(max-width:600px){.fs-spt-w iframe{height:340px}}</style>
+<style>.fs-spt-w{flex:1 1 100%;margin-top:2px}.fs-spt-w iframe{display:block;width:100%;height:268px;border:0}@media(max-width:600px){.fs-spt-w iframe{height:292px}}</style>
 <div class="tm" id="spieltag"><div class="fs-spt">
-<div class="fs-spt-i"><i class="fa fa-calendar"></i></div>
-<div class="fs-spt-t"><div class="fs-spt-h">Spieltag</div><div>Wer spielt wann und wo? Alle Spiele unserer Mannschaften, Woche für Woche. Ergebnisse gibt es unter „Spiele und Ergebnisse“.</div></div>
-<div class="fs-spt-k"><label class="tm-btnw" for="pop-spiele" role="button" tabindex="0"><i class="fa fa-futbol-o"></i> Spiele und Ergebnisse</label> <label class="tm-btnw fs-btn-rand" for="pop-erste" role="button" tabindex="0"><i class="fa fa-star"></i> Nächstes Spiel der Ersten</label></div>
+<div class="fs-spt-t"><div class="fs-spt-h"><i class="fa fa-calendar"></i> Spieltag</div><div class="fs-spt-d">Wer spielt wann und wo? Alle Spiele unserer Mannschaften, Woche für Woche.</div></div>
+<div class="fs-spt-k"><label class="tm-btnw" for="pop-spiele" role="button" tabindex="0"><i class="fa fa-futbol-o"></i> Spiele und Ergebnisse</label></div>
 
 <div class="fs-spt-w"><iframe src="https://myhometsv.github.io/fussball-widgets/spieltag/" loading="lazy" title="Spiele unserer Mannschaften in dieser Woche"></iframe></div>
 </div></div>
@@ -334,7 +335,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/kinderschutz/kinderschutz-signet.png" alt="Kinderschutz Fußballabteilung">
 <div class="tm-ks-t"><div class="tm-hint-t">Bei uns sollen sich alle Kinder sicher fühlen</div>
 <div style="font-size:15px;margin-top:4px">Als erste Abteilung im TSV haben wir ein eigenes Kinderschutzkonzept, klare Regeln für Trainer und Fotos und feste Ansprechpartner. Wir entwickeln es laufend weiter, denn Kinderschutz ist bei uns Herzenssache.</div></div>
-<div class="tm-ks-k"><a class="tm-pill" href="https://tsv-grossenkneten.de/kinderschutzkonzeptfussball">Mehr zum Kinderschutz</a> <a class="tm-btn2" href="https://forms.office.com/e/Y8W7WWFFii" target="_blank" rel="noopener">Hilfe · anonym melden</a></div>
+<div class="tm-ks-k"><a class="tm-hilfe" href="https://forms.office.com/e/Y8W7WWFFii" target="_blank" rel="noopener"><i class="fa fa-comment"></i> HILFE · ANONYM MELDEN</a> <a class="tm-btn2" href="https://tsv-grossenkneten.de/kinderschutzkonzeptfussball">Mehr zum Kinderschutz</a></div>
 </div></div>
 <div class="tm"><div class="tm-box fs-lz">
 <div class="fs-lz-t"><div class="tm-hint-t">Was unsere Trainer mitbringen</div>
@@ -535,8 +536,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div style="flex:999 1 220px;font-size:15px"><b>Lieber schreiben?</b> Dann füll kurz das Formular aus, wir melden uns bei dir.</div>
 <a class="tm-dark" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DOjuR4UJI0KknMgnkCfjLCUbKt0xGTNKjPdosYczXlVUOTYwR0lXSEo3WjVUMjRCRTJEWEVWM0owVCQlQCN0PWcu" target="_blank" rel="noopener">Zum Formular</a></div>
 </div></div>
-<input type="checkbox" class="tm-pop-cb" id="pop-spiele" aria-hidden="true" tabindex="-1"><div class="tm-pop" id="spiele" role="dialog" aria-label="Spiele und Ergebnisse"><label class="tm-pop-bg" for="pop-spiele" aria-label="Schließen"></label><div class="tm-pop-box fs-breit"><label class="tm-x" for="pop-spiele" role="button" tabindex="0" aria-label="Schließen">×</label><div style="padding:20px 22px 18px"><div class="tm-pop-k">Spieltag</div><div class="tm-pop-t">Spiele und Ergebnisse</div><iframe class="fs-pop-w" src="https://myhometsv.github.io/fussball-widgets/?w=verein-spiele" style="height:min(620px,70vh)" loading="lazy" title="Spiele des TSV Großenkneten (fussball.de)"></iframe><div class="fs-hinweis">Oben im Widget auf „Vergangene Spiele“ umschalten, dann siehst du die Ergebnisse. <a href="https://bit.ly/3x7iLoI" target="_blank" rel="noopener">Vereinsspielplan auf fussball.de</a></div></div></div></div>
-<input type="checkbox" class="tm-pop-cb" id="pop-erste" aria-hidden="true" tabindex="-1"><div class="tm-pop" id="erste" role="dialog" aria-label="Nächstes Spiel unserer Ersten"><label class="tm-pop-bg" for="pop-erste" aria-label="Schließen"></label><div class="tm-pop-box fs-breit"><label class="tm-x" for="pop-erste" role="button" tabindex="0" aria-label="Schließen">×</label><div style="padding:20px 22px 18px"><div class="tm-pop-k">1. Herren</div><div class="tm-pop-t">Nächstes Spiel unserer Ersten</div><iframe class="fs-pop-w" src="https://myhometsv.github.io/fussball-widgets/?w=1-herren-naechstes-spiel" style="height:380px" loading="lazy" title="Nächstes Spiel der 1. Herren (fussball.de)"></iframe><div class="fs-knoepfe" style="margin-top:12px"><a class="tm-big" href="https://tsv-grossenkneten.de/erste-herren">Zur Seite der 1. Herren</a></div></div></div></div></div><div class="tm"><input type="checkbox" class="tm-pop-cb" id="pop-lizenzen" aria-hidden="true" tabindex="-1"><div class="tm-pop" id="lizenzen" role="dialog" aria-label="Unsere Trainer-Abzeichen"><label class="tm-pop-bg" for="pop-lizenzen" aria-label="Schließen"></label><div class="tm-pop-box fs-weit"><label class="tm-x" for="pop-lizenzen" role="button" tabindex="0" aria-label="Schließen">×</label>
+<input type="checkbox" class="tm-pop-cb" id="pop-spiele" aria-hidden="true" tabindex="-1"><div class="tm-pop" id="spiele" role="dialog" aria-label="Spiele und Ergebnisse"><label class="tm-pop-bg" for="pop-spiele" aria-label="Schließen"></label><div class="tm-pop-box fs-breit"><label class="tm-x" for="pop-spiele" role="button" tabindex="0" aria-label="Schließen">×</label><div style="padding:20px 22px 18px"><div class="tm-pop-k">Spieltag</div><div class="tm-pop-t">Spiele und Ergebnisse</div><iframe class="fs-pop-w" src="https://myhometsv.github.io/fussball-widgets/?w=verein-spiele" style="height:min(620px,70vh)" loading="lazy" title="Spiele des TSV Großenkneten (fussball.de)"></iframe><div class="fs-hinweis">Oben im Widget auf „Vergangene Spiele“ umschalten, dann siehst du die Ergebnisse. <a href="https://bit.ly/3x7iLoI" target="_blank" rel="noopener">Vereinsspielplan auf fussball.de</a></div></div></div></div></div><div class="tm"><input type="checkbox" class="tm-pop-cb" id="pop-lizenzen" aria-hidden="true" tabindex="-1"><div class="tm-pop" id="lizenzen" role="dialog" aria-label="Unsere Trainer-Abzeichen"><label class="tm-pop-bg" for="pop-lizenzen" aria-label="Schließen"></label><div class="tm-pop-box fs-weit"><label class="tm-x" for="pop-lizenzen" role="button" tabindex="0" aria-label="Schließen">×</label>
 <div style="padding:20px 22px 18px">
 <div class="tm-pop-k">Was die Abzeichen bedeuten</div>
 <div class="tm-pop-t">Unsere Trainer-Abzeichen</div>
