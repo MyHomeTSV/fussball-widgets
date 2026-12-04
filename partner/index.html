@@ -21,8 +21,7 @@
     #band:hover #spur, #band:focus-within #spur { animation-play-state: paused; }
     @keyframes lauf { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 7px)); } }
     .k { flex: none; width: 220px; height: 160px; box-sizing: border-box; background: #fff; border: 1px solid #e2ddd8;
-         display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s; }
-    a.k:hover, a.k:focus { border-color: #e3001b; box-shadow: 0 2px 8px rgba(0,0,0,.12); outline: none; }
+         display: flex; flex-direction: column; color: inherit; }
     .k-logo { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px 14px 8px; min-height: 0; }
     .k-logo img { max-width: 100%; max-height: 84px; width: auto; height: auto; display: block; }
     .k-name { font-size: 21px; font-weight: 700; text-align: center; line-height: 1.15; color: #333; }
@@ -46,9 +45,8 @@
   <script>
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
     function kasten(p, doppelt) {
-      var k = el(p.web ? 'a' : 'div', 'k' + (doppelt ? ' doppelt' : ''));
-      if (p.web) { k.href = p.web; k.target = '_blank'; k.rel = 'noopener'; }
-      if (doppelt) { k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; }
+      var k = el('div', 'k' + (doppelt ? ' doppelt' : ''));        // bewusst ohne Links zu den Firmenseiten (Stefan, 04.12.)
+      if (doppelt) { k.setAttribute('aria-hidden', 'true'); }
       var l = el('div', 'k-logo');
       if (p.logo) { var i = el('img'); i.src = p.logo; i.alt = doppelt ? '' : p.name; i.loading = 'lazy'; l.appendChild(i); }
       else { l.appendChild(el('div', 'k-name', p.name)); }
