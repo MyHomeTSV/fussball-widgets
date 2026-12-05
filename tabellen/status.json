@@ -1,62 +1,66 @@
 {
   "mannschaften": {
     "1-herren": {
-      "letzter_versuch": "2026-12-05T13:08:16+01:00",
-      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
+      "letzter_versuch": "2026-12-05T13:09:43+01:00",
+      "letzter_erfolg": "2026-12-05T13:09:43+01:00",
       "fehler": "",
-      "hinweis": ""
+      "hinweise": []
     },
     "2-herren": {
-      "letzter_versuch": "2026-12-05T13:08:16+01:00",
-      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
+      "letzter_versuch": "2026-12-05T13:09:43+01:00",
+      "letzter_erfolg": "2026-12-05T13:09:43+01:00",
       "fehler": "",
-      "hinweis": ""
+      "hinweise": []
     },
     "3-herren": {
-      "letzter_versuch": "2026-12-05T13:08:16+01:00",
-      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
+      "letzter_versuch": "2026-12-05T13:09:43+01:00",
+      "letzter_erfolg": "2026-12-05T13:09:43+01:00",
       "fehler": "",
-      "hinweis": ""
+      "hinweise": []
     },
     "a-jugend": {
-      "letzter_versuch": "2026-12-05T13:08:16+01:00",
-      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
+      "letzter_versuch": "2026-12-05T13:09:43+01:00",
+      "letzter_erfolg": "2026-12-05T13:09:43+01:00",
       "fehler": "",
-      "hinweis": ""
+      "hinweise": []
     },
     "b-jugend": {
-      "letzter_versuch": "2026-12-05T13:08:16+01:00",
-      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
+      "letzter_versuch": "2026-12-05T13:09:43+01:00",
+      "letzter_erfolg": "2026-12-05T13:09:43+01:00",
       "fehler": "",
-      "hinweis": ""
+      "hinweise": [
+        "TV Dötlingen (9er): Kuerzel zg."
+      ]
     },
     "c1-jugend": {
-      "letzter_versuch": "2026-12-05T13:08:16+01:00",
-      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
+      "letzter_versuch": "2026-12-05T13:09:43+01:00",
+      "letzter_erfolg": "2026-12-05T13:09:43+01:00",
       "fehler": "",
-      "hinweis": ""
+      "hinweise": []
     },
     "c2-jugend": {
-      "letzter_versuch": "2026-12-05T13:08:16+01:00",
-      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
+      "letzter_versuch": "2026-12-05T13:09:43+01:00",
+      "letzter_erfolg": "2026-12-05T13:09:43+01:00",
       "fehler": "",
-      "hinweis": ""
+      "hinweise": []
     },
     "d1-jugend": {
-      "letzter_versuch": "2026-12-05T13:08:16+01:00",
-      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
+      "letzter_versuch": "2026-12-05T13:09:43+01:00",
+      "letzter_erfolg": "2026-12-05T13:09:43+01:00",
       "fehler": "",
-      "hinweis": ""
+      "hinweise": []
     },
     "d2-jugend": {
-      "letzter_versuch": "2026-12-05T13:08:16+01:00",
-      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
+      "letzter_versuch": "2026-12-05T13:09:43+01:00",
+      "letzter_erfolg": "2026-12-05T13:09:43+01:00",
       "fehler": "",
-      "hinweis": ""
+      "hinweise": [
+        "Summe der Tore ungleich Summe der Gegentore (z. B. Wertung ohne Tore)"
+      ]
     }
   },
   "letzter_lauf": {
-    "zeit": "2026-12-05T13:08:16+01:00",
+    "zeit": "2026-12-05T13:09:43+01:00",
     "modus": "alle",
     "fehler": "",
     "ok": 9,
