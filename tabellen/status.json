@@ -1,79 +1,84 @@
 {
   "mannschaften": {
     "1-herren": {
-      "letzter_versuch": "2026-12-05T20:56:14+01:00",
-      "letzter_erfolg": "2026-12-05T20:56:14+01:00",
+      "letzter_versuch": "2026-12-05T21:02:03+01:00",
+      "letzter_erfolg": "2026-12-05T21:02:03+01:00",
       "fehler": "",
       "hinweise": [],
-      "bestaetigt": "2026-12-05T20:56:14+01:00"
+      "bestaetigt": "2026-12-05T21:02:03+01:00"
     },
     "2-herren": {
-      "letzter_versuch": "2026-12-05T20:56:14+01:00",
-      "letzter_erfolg": "2026-12-05T20:56:14+01:00",
+      "letzter_versuch": "2026-12-05T21:02:03+01:00",
+      "letzter_erfolg": "2026-12-05T21:02:03+01:00",
       "fehler": "",
       "hinweise": [],
-      "bestaetigt": "2026-12-05T20:56:14+01:00"
+      "bestaetigt": "2026-12-05T21:02:03+01:00"
     },
     "3-herren": {
-      "letzter_versuch": "2026-12-05T20:56:14+01:00",
-      "letzter_erfolg": "2026-12-05T20:56:14+01:00",
+      "letzter_versuch": "2026-12-05T21:02:03+01:00",
+      "letzter_erfolg": "2026-12-05T21:02:03+01:00",
       "fehler": "",
       "hinweise": [],
-      "bestaetigt": "2026-12-05T20:56:14+01:00"
+      "bestaetigt": "2026-12-05T21:02:03+01:00"
     },
     "a-jugend": {
-      "letzter_versuch": "2026-12-05T20:56:14+01:00",
-      "letzter_erfolg": "2026-12-05T20:56:14+01:00",
+      "letzter_versuch": "2026-12-05T21:02:03+01:00",
+      "letzter_erfolg": "2026-12-05T21:02:03+01:00",
       "fehler": "",
       "hinweise": [],
-      "bestaetigt": "2026-12-05T20:56:14+01:00"
+      "bestaetigt": "2026-12-05T21:02:03+01:00"
     },
     "b-jugend": {
-      "letzter_versuch": "2026-12-05T20:56:14+01:00",
-      "letzter_erfolg": "2026-12-05T20:56:14+01:00",
+      "letzter_versuch": "2026-12-05T21:02:03+01:00",
+      "letzter_erfolg": "2026-12-05T21:02:03+01:00",
       "fehler": "",
       "hinweise": [
         "TV Dötlingen (9er): Kuerzel zg."
       ],
-      "bestaetigt": "2026-12-05T20:56:14+01:00"
+      "bestaetigt": "2026-12-05T21:02:03+01:00"
     },
     "c1-jugend": {
-      "letzter_versuch": "2026-12-05T20:56:14+01:00",
-      "letzter_erfolg": "2026-12-05T20:56:14+01:00",
+      "letzter_versuch": "2026-12-05T21:02:03+01:00",
+      "letzter_erfolg": "2026-12-05T21:02:03+01:00",
       "fehler": "",
       "hinweise": [],
-      "bestaetigt": "2026-12-05T20:56:14+01:00"
+      "bestaetigt": "2026-12-05T21:02:03+01:00"
     },
     "c2-jugend": {
-      "letzter_versuch": "2026-12-05T20:56:14+01:00",
-      "letzter_erfolg": "2026-12-05T20:56:14+01:00",
+      "letzter_versuch": "2026-12-05T21:02:03+01:00",
+      "letzter_erfolg": "2026-12-05T21:02:03+01:00",
       "fehler": "",
       "hinweise": [],
-      "bestaetigt": "2026-12-05T20:56:14+01:00"
+      "bestaetigt": "2026-12-05T21:02:03+01:00"
     },
     "d1-jugend": {
-      "letzter_versuch": "2026-12-05T20:56:14+01:00",
-      "letzter_erfolg": "2026-12-05T20:56:14+01:00",
+      "letzter_versuch": "2026-12-05T21:02:03+01:00",
+      "letzter_erfolg": "2026-12-05T21:02:03+01:00",
       "fehler": "",
       "hinweise": [],
-      "bestaetigt": "2026-12-05T20:56:14+01:00"
+      "bestaetigt": "2026-12-05T21:02:03+01:00"
     },
     "d2-jugend": {
-      "letzter_versuch": "2026-12-05T20:56:14+01:00",
-      "letzter_erfolg": "2026-12-05T20:56:14+01:00",
+      "letzter_versuch": "2026-12-05T21:02:03+01:00",
+      "letzter_erfolg": "2026-12-05T21:02:03+01:00",
       "fehler": "",
       "hinweise": [
         "Summe der Tore ungleich Summe der Gegentore (z. B. Wertung ohne Tore)"
       ],
-      "bestaetigt": "2026-12-05T20:56:14+01:00"
+      "bestaetigt": "2026-12-05T21:02:03+01:00"
     }
   },
   "letzter_lauf": {
-    "zeit": "2026-12-05T20:56:14+01:00",
+    "zeit": "2026-12-05T21:02:03+01:00",
     "modus": "alle",
     "fehler": "",
     "ok": 9,
     "pause": 0,
     "fehlgeschlagen": 0
-  }
+  },
+  "hinweise_verein": [],
+  "stoerung": false,
+  "stoerung_text": "",
+  "hinweise": [],
+  "_hinweis": "stoerung = true: mindestens eine Tabelle laesst sich seit mehr als 24 Stunden nicht holen. hinweise: neue oder verschwundene Mannschaften, ungewoehnlich lange Pause. Der Flow in Office 365 meldet beides an abteilungsleiter-fussball@. letzter_lauf.zeit aendert sich bei jedem Lauf und dient als Lebenszeichen fuer den Waechter."
 }
