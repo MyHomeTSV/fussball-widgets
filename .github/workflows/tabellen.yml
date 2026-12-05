@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tabellen/daten tabellen/status.json tabellen/test/roh 2>/dev/null || true
+          git add -A tabellen   # Daten, Status, Logos (Python-Zwischendateien sind in .gitignore ausgeschlossen)
           if git diff --cached --quiet; then
             echo "Nichts Neues."
             exit 0
