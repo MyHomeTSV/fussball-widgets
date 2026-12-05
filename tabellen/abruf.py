@@ -88,6 +88,13 @@ def mannschaften_mit_punktspiel(verein_id, heute):
     return ids
 
 
+class Pause(Exception):
+    """Keine laufende Runde (Sommer-/Winterpause, neue Staffel noch leer). Kein Fehler: die letzte Tabelle bleibt stehen."""
+
+
+PAUSE_HOECHSTENS_TAGE = 100   # laenger 'Pause' ist verdaechtig (Sommerpause dauert gut 2 Monate) -> Meldung (T6)
+
+
 def tabelle_holen(team_id, staffel_id=None, saison=None):
     """Ohne Staffel: die Tabelle, die fussball.de zur Mannschaft zeigt. Mit Staffel (und Saison): genau diese."""
     if staffel_id and saison:
@@ -157,7 +164,8 @@ def richtige_tabelle(team_id, roh_speichern=None):
     meister = [w for w in wettbewerbe if w["art"] == "Meisterschaft"]
 
     if not meister:
-        return staffel_id, zeilen, None, "keine Meisterschaft auf der Mannschaftsseite, Tabelle von fussball.de uebernommen"
+        # Zwischen zwei Saisons bzw. Runden fuehrt fussball.de oft keine laufende Meisterschaft (Schritt T5)
+        raise Pause("keine laufende Meisterschaft bei fussball.de")
 
     tabellen = {staffel_id: zeilen}   # schon geholte Tabellen je Staffel
     for w in meister:
@@ -177,6 +185,9 @@ def richtige_tabelle(team_id, roh_speichern=None):
     mit_spielen = [w for w in meister if gespielt(w)]
     gewaehlt = (mit_spielen or meister)[-1]
     if not tabellen.get(gewaehlt["staffel_id"]):
+        if not any(tabellen.get(w["staffel_id"]) for w in meister):
+            # Neu angelegte Staffel, fussball.de zeigt noch keine Tabelle (Schritt T5)
+            raise Pause(f"Staffel '{gewaehlt['name']}' hat noch keine Tabelle")
         raise RuntimeError(f"Tabelle der Staffel '{gewaehlt['name']}' nicht lesbar")
 
     hinweis = ""
@@ -471,7 +482,7 @@ def main():
 
     print(f"{jetzt:%d.%m.%Y %H:%M} Modus {modus}: {len(auswahl)} Mannschaft(en) {', '.join(auswahl) or '-'}")
 
-    ok = fehler_anzahl = 0
+    ok = fehler_anzahl = pausen = 0
     for i, schluessel in enumerate(auswahl):
         m = mannschaften[schluessel]
         st = status["mannschaften"].setdefault(schluessel, {})
@@ -507,21 +518,37 @@ def main():
             st.pop("hinweis", None)
             logos_holen(zeilen, wettbewerb["saison"] if wettbewerb else "")
             st["letzter_erfolg"] = jetzt.isoformat(timespec="seconds")
+            st["bestaetigt"] = st["letzter_erfolg"]   # Stand ist aktuell (fuer den Rueckfall auf der Seite, T7)
             st["fehler"] = ""
+            st.pop("pause", None)
+            st.pop("pause_seit", None)
             ok += 1
             print(f"  ok      {m['name']}: {len(zeilen)} Mannschaften, Platz {eigene[0]['platz']}"
                   f" ({wettbewerb['name']}){' - ' + '; '.join(hinweise) if hinweise else ''}")
+        except Pause as grund:
+            # Pause ist kein Fehler: letzte Tabelle bleibt, kein Alarm. Dauert sie ungewoehnlich lange, meldet T6.
+            st["pause"] = str(grund)
+            st.pop("fehler_seit", None)
+            st.setdefault("pause_seit", jetzt.isoformat(timespec="seconds"))
+            st["bestaetigt"] = jetzt.isoformat(timespec="seconds")
+            st["fehler"] = ""
+            pausen += 1
+            tage = (jetzt - dt.datetime.fromisoformat(st["pause_seit"])).days
+            print(f"  PAUSE   {m['name']}: {grund} (seit {tage} Tagen), letzte Tabelle bleibt stehen")
         except Exception as fehler:
             st["fehler"] = str(fehler)[:300]
+            st.setdefault("fehler_seit", jetzt.isoformat(timespec="seconds"))
             fehler_anzahl += 1
             print(f"  FEHLER  {m['name']}: {fehler}")
+        else:
+            st.pop("fehler_seit", None)
 
-    lauf["ok"], lauf["fehlgeschlagen"] = ok, fehler_anzahl
+    lauf["ok"], lauf["pause"], lauf["fehlgeschlagen"] = ok, pausen, fehler_anzahl
     status["letzter_lauf"] = lauf
     json_schreiben(STATUS, status)
-    print(f"fertig: {ok} ok, {fehler_anzahl} Fehler")
-    # Nur wenn gar nichts geklappt hat, gilt der Lauf als gescheitert (dann meldet auch GitHub)
-    return 1 if auswahl and ok == 0 else 0
+    print(f"fertig: {ok} ok, {pausen} Pause, {fehler_anzahl} Fehler")
+    # Nur wenn gar nichts geklappt hat (auch keine Pause), gilt der Lauf als gescheitert (dann meldet auch GitHub)
+    return 1 if auswahl and ok == 0 and pausen == 0 else 0
 
 
 if __name__ == "__main__":
