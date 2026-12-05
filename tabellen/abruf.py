@@ -293,6 +293,7 @@ def tabelle_lesen(html):
             "trend": c[0]["symbol"],
             "aufstieg": "row-promotion" in z["klassen"],
             "abstieg": "row-relegation" in z["klassen"],
+            "relegation": "row-promotion-playoff" in z["klassen"] or "row-relegation-playoff" in z["klassen"],
             "eigene": "own" in z["klassen"],
         })
     for z in zeilen:
