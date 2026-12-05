@@ -1,62 +1,62 @@
 {
   "mannschaften": {
     "1-herren": {
-      "letzter_versuch": "2026-12-05T13:06:51+01:00",
-      "letzter_erfolg": "2026-12-05T13:06:51+01:00",
+      "letzter_versuch": "2026-12-05T13:08:16+01:00",
+      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
       "fehler": "",
       "hinweis": ""
     },
     "2-herren": {
-      "letzter_versuch": "2026-12-05T13:06:51+01:00",
-      "letzter_erfolg": "2026-12-05T13:06:51+01:00",
+      "letzter_versuch": "2026-12-05T13:08:16+01:00",
+      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
       "fehler": "",
       "hinweis": ""
     },
     "3-herren": {
-      "letzter_versuch": "2026-12-05T13:06:51+01:00",
-      "letzter_erfolg": "2026-12-05T13:06:51+01:00",
+      "letzter_versuch": "2026-12-05T13:08:16+01:00",
+      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
       "fehler": "",
       "hinweis": ""
     },
     "a-jugend": {
-      "letzter_versuch": "2026-12-05T13:06:51+01:00",
-      "letzter_erfolg": "2026-12-05T13:06:51+01:00",
+      "letzter_versuch": "2026-12-05T13:08:16+01:00",
+      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
       "fehler": "",
       "hinweis": ""
     },
     "b-jugend": {
-      "letzter_versuch": "2026-12-05T13:06:51+01:00",
-      "letzter_erfolg": "2026-12-05T13:06:51+01:00",
+      "letzter_versuch": "2026-12-05T13:08:16+01:00",
+      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
       "fehler": "",
       "hinweis": ""
     },
     "c1-jugend": {
-      "letzter_versuch": "2026-12-05T13:06:51+01:00",
-      "letzter_erfolg": "2026-12-05T13:06:51+01:00",
+      "letzter_versuch": "2026-12-05T13:08:16+01:00",
+      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
       "fehler": "",
       "hinweis": ""
     },
     "c2-jugend": {
-      "letzter_versuch": "2026-12-05T13:06:51+01:00",
-      "letzter_erfolg": "2026-12-05T13:06:51+01:00",
+      "letzter_versuch": "2026-12-05T13:08:16+01:00",
+      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
       "fehler": "",
       "hinweis": ""
     },
     "d1-jugend": {
-      "letzter_versuch": "2026-12-05T13:06:51+01:00",
-      "letzter_erfolg": "2026-12-05T13:06:51+01:00",
+      "letzter_versuch": "2026-12-05T13:08:16+01:00",
+      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
       "fehler": "",
       "hinweis": ""
     },
     "d2-jugend": {
-      "letzter_versuch": "2026-12-05T13:06:51+01:00",
-      "letzter_erfolg": "2026-12-05T13:06:51+01:00",
+      "letzter_versuch": "2026-12-05T13:08:16+01:00",
+      "letzter_erfolg": "2026-12-05T13:08:16+01:00",
       "fehler": "",
       "hinweis": ""
     }
   },
   "letzter_lauf": {
-    "zeit": "2026-12-05T13:06:51+01:00",
+    "zeit": "2026-12-05T13:08:16+01:00",
     "modus": "alle",
     "fehler": "",
     "ok": 9,
