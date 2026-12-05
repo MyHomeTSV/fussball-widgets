@@ -218,6 +218,21 @@ function fussD(d){
   const link = d.staffel_adresse ? `<a href="${esc(d.staffel_adresse)}" target="_blank" rel="noopener">Spielplan und Tabelle bei fussball.de ›</a>` : "";
   return `<div class="tt-fuss tt-fuss-d"><div><div class="tt-info">${esc(d.staffel||"")}${d.staffel?" · ":""}${esc(stand(d.abgerufen))}</div>${leg}</div>${link}</div>`;
 }
+// Drei Ideen fuer den Kopf mit unserem Platz
+function wir(d){ return d.zeilen.find(z => z.team_id === d.team_id); }
+const KOEPFE = {
+  k1: ["Idee 1 – Klartext", "„Platz 10 von 16“ in einem roten Feld, daneben Punkte und Bilanz. Ganz einfach zu lesen.",
+    d => { const w = wir(d); return `<div class="k1"><div class="pl"><small>Platz</small><b>${w.platz}</b><span>von ${d.zeilen.length}</span></div>
+      <div class="wt"><b>${w.punkte} Punkte</b> aus ${w.spiele} Spielen<br><span style="color:#666">${w.g} Siege · ${w.u} Unentschieden · ${w.v} Niederlagen · Tore ${w.tore}:${w.gegentore}</span></div></div>`; }],
+  k2: ["Idee 2 – Tabellenplatz-Kachel", "Wie auf vielen Vereins- und Bundesliga-Seiten: kleine Überschrift „Tabellenplatz“, darunter groß 10 und klein /16.",
+    d => { const w = wir(d); return `<div class="k2"><div class="pl"><small>Tabellenplatz</small><b>${w.platz}</b><span> / ${d.zeilen.length}</span></div>
+      <div class="wt"><b>${w.punkte} Punkte</b><span><i>${w.spiele} Spiele</i> · <i>${w.g} S · ${w.u} U · ${w.v} N</i> · <i>Tore ${w.tore}:${w.gegentore}</i></span></div></div>`; }],
+  k3: ["Idee 3 – Platz mit Positionsleiste", "„Platz 10 von 16“ als Text, darunter eine Leiste mit einem Feld je Mannschaft: unser Feld rot. Man sieht sofort, wo wir stehen.",
+    d => { const w = wir(d); const felder = d.zeilen.map(z => `<i class="${z.team_id===d.team_id?"wir":z.aufstieg?"auf":z.abstieg?"ab":""}" title="${z.platz}. ${esc(z.name)}"></i>`).join("");
+      return `<div class="k3"><div class="zeile"><span class="pl">Platz <b>${w.platz}</b> von ${d.zeilen.length}</span><span class="wt"><b>${w.punkte} Punkte</b> aus ${w.spiele} Spielen</span></div>
+      <div class="leiste">${felder}</div><div class="enden"><span>Platz 1</span><span>Platz ${d.zeilen.length}</span></div>
+      <div class="sub">${w.g} Siege · ${w.u} Unentschieden · ${w.v} Niederlagen · Tore ${w.tore}:${w.gegentore}</div></div>`; }],
+};
 function varianteDmit(d, k){ return varianteD(d, KOEPFE[k][2](d)); }
 
 const VARIANTEN = {
