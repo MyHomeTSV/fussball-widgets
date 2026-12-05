@@ -94,6 +94,7 @@ class Pause(Exception):
 
 STOERUNG_AB_STUNDEN = 24     # so lange darf eine Mannschaft haken, bevor es als Stoerung gemeldet wird (T6)
 PAUSE_HOECHSTENS_TAGE = 100   # laenger 'Pause' ist verdaechtig (Sommerpause dauert gut 2 Monate) -> Meldung (T6)
+NACHHOLEN_AB_TAGEN = 6      # abends zusaetzlich holen, wenn seit so vielen Tagen nicht bestaetigt (T7)
 
 
 def tabelle_holen(team_id, staffel_id=None, saison=None):
@@ -498,6 +499,20 @@ def main():
             lauf["fehler"] = f"Spielplan nicht lesbar ({fehler}), deshalb alle Mannschaften geholt"
             auswahl = list(mannschaften)
         time.sleep(PAUSE)
+        # Nachholen (T7): Mannschaften mit Fehler oder seit 6 Tagen ohne Bestaetigung jeden Abend erneut
+        # versuchen, damit die Seite nicht erst am naechsten Montag wieder eine frische Tabelle hat.
+        nachholen = []
+        for k in mannschaften:
+            st = status.get("mannschaften", {}).get(k, {})
+            try:
+                alt_tage = (jetzt - dt.datetime.fromisoformat(st["bestaetigt"])).days
+            except Exception:
+                alt_tage = 99
+            if k not in auswahl and (st.get("fehler") or alt_tage >= NACHHOLEN_AB_TAGEN):
+                nachholen.append(k)
+        if nachholen:
+            auswahl += nachholen
+            lauf["nachgeholt"] = nachholen
 
     print(f"{jetzt:%d.%m.%Y %H:%M} Modus {modus}: {len(auswahl)} Mannschaft(en) {', '.join(auswahl) or '-'}")
 
