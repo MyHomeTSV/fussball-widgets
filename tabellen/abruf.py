@@ -92,6 +92,7 @@ class Pause(Exception):
     """Keine laufende Runde (Sommer-/Winterpause, neue Staffel noch leer). Kein Fehler: die letzte Tabelle bleibt stehen."""
 
 
+STOERUNG_AB_STUNDEN = 24     # so lange darf eine Mannschaft haken, bevor es als Stoerung gemeldet wird (T6)
 PAUSE_HOECHSTENS_TAGE = 100   # laenger 'Pause' ist verdaechtig (Sommerpause dauert gut 2 Monate) -> Meldung (T6)
 
 
@@ -401,6 +402,24 @@ def json_schreiben(pfad, daten):
     os.replace(tmp, pfad)   # erst komplett schreiben, dann austauschen: nie eine halbe Datei
 
 
+# ---------------------------------------------------------------- Mannschaften des Vereins (Schritt T6)
+
+RELEVANT = re.compile(r"^(Herren(?! Ü)|[ABCD]-Junioren)\b")   # Altersklassen mit Tabelle
+
+
+def vereinsmannschaften(verein_id):
+    """Alle Mannschaften des Vereins bei fussball.de: {team_id: 'Art - Name'}."""
+    html = laden(f"{BASIS}/ajax.club.teams/-/action/search/id/{verein_id}")
+    liste = {}
+    for tid, text in re.findall(r'<a[^>]*href="[^"]*/team-id/([0-9A-Z]+)[^"]*"[^>]*>(.*?)</a>', html, re.S):
+        text = sauber(re.sub(r"<[^>]+>", " ", text))
+        if text and tid not in liste:
+            liste[tid] = text
+    if not liste:
+        raise RuntimeError("Mannschaftsliste des Vereins leer")
+    return liste
+
+
 # ---------------------------------------------------------------- Logos
 
 def logos_holen(zeilen, saison):
@@ -544,6 +563,44 @@ def main():
             st.pop("fehler_seit", None)
 
     lauf["ok"], lauf["pause"], lauf["fehlgeschlagen"] = ok, pausen, fehler_anzahl
+
+    # ---- Meldungen fuer das Sammelpostfach (Schritt T6). Der Ablauf bei GitHub setzt daraus den
+    #      Text der Aenderung (STOERUNG / WIEDER OK / HINWEIS), den der Flow in Office 365 liest.
+    stoerung = []
+    for k, st in status["mannschaften"].items():
+        if k not in mannschaften or not st.get("fehler_seit"):
+            continue
+        dauer = jetzt - dt.datetime.fromisoformat(st["fehler_seit"])
+        if dauer >= dt.timedelta(hours=STOERUNG_AB_STUNDEN):
+            stoerung.append(f"{mannschaften[k]['name']} seit {int(dauer.total_seconds() // 3600)} Std.: {st['fehler']}")
+    hinweise = list(status.get("hinweise_verein", []))
+    if modus == "alle" and not args.nur:
+        time.sleep(PAUSE)
+        try:
+            verein = vereinsmannschaften(liste["verein_id"])
+            bekannt = {m["team_id"] for m in mannschaften.values()} | set(liste.get("ignorieren", {}))
+            neu = [f"neue Mannschaft bei fussball.de: {t}" for tid, t in verein.items()
+                   if RELEVANT.match(t) and tid not in bekannt]
+            weg = [f"{m['name']} steht nicht mehr in der Mannschaftsliste des Vereins (abgemeldet oder neue Nummer?)"
+                   for m in mannschaften.values() if m["team_id"] not in verein]
+            hinweise = sorted(neu + weg)
+            status["hinweise_verein"] = hinweise
+        except Exception as fehler:
+            print("  Mannschaftsliste des Vereins nicht lesbar:", fehler)
+    for k, st in status["mannschaften"].items():
+        if k in mannschaften and st.get("pause_seit"):
+            tage = (jetzt - dt.datetime.fromisoformat(st["pause_seit"])).days
+            if tage > PAUSE_HOECHSTENS_TAGE:
+                hinweise.append(f"{mannschaften[k]['name']}: seit {tage} Tagen keine laufende Meisterschaft bei fussball.de")
+    status["stoerung"] = bool(stoerung)
+    status["stoerung_text"] = "; ".join(stoerung)[:400]
+    status["hinweise"] = sorted(hinweise)
+    status["_hinweis"] = ("stoerung = true: mindestens eine Tabelle laesst sich seit mehr als 24 Stunden nicht holen. "
+                          "hinweise: neue oder verschwundene Mannschaften, ungewoehnlich lange Pause. "
+                          "Der Flow in Office 365 meldet beides an abteilungsleiter-fussball@. "
+                          "letzter_lauf.zeit aendert sich bei jedem Lauf und dient als Lebenszeichen fuer den Waechter.")
+    for z in stoerung + hinweise:
+        print("  MELDUNG", z)
     status["letzter_lauf"] = lauf
     json_schreiben(STATUS, status)
     print(f"fertig: {ok} ok, {pausen} Pause, {fehler_anzahl} Fehler")

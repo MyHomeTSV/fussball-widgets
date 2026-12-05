@@ -42,7 +42,28 @@ jobs:
             echo "Nichts Neues."
             exit 0
           fi
-          git commit -m "Tabellen aktualisiert"
+          # Text der Aenderung = Signal fuer den Flow in Office 365 (liest den Feed
+          # https://github.com/MyHomeTSV/fussball-widgets/commits/main/tabellen/status.json.atom):
+          #   STOERUNG Tabellen: …  = eine Tabelle laesst sich seit mehr als 24 Stunden nicht holen
+          #   WIEDER OK Tabellen: … = alles klappt wieder
+          #   HINWEIS Tabellen: …   = neue/verschwundene Mannschaft oder ungewoehnlich lange Pause
+          #   Tabellen aktualisiert = normaler Lauf. status.json aendert sich bei jedem Lauf,
+          #                           darum ist jeder Lauf auch ein Lebenszeichen fuer den Waechter.
+          neu=$(jq -r '.stoerung // false' tabellen/status.json)
+          alt=$(git show HEAD:tabellen/status.json 2>/dev/null | jq -r '.stoerung // false' || echo "false")
+          h_neu=$(jq -c '.hinweise // []' tabellen/status.json)
+          h_alt=$(git show HEAD:tabellen/status.json 2>/dev/null | jq -c '.hinweise // []' || echo "[]")
+          if [ "$neu" = "true" ] && [ "$alt" != "true" ]; then
+            text="STOERUNG Tabellen: $(jq -r '.stoerung_text' tabellen/status.json | head -c 300)"
+          elif [ "$neu" != "true" ] && [ "$alt" = "true" ]; then
+            text="WIEDER OK Tabellen: alle Tabellen lassen sich wieder holen"
+          elif [ "$h_neu" != "$h_alt" ] && [ "$h_neu" != "[]" ]; then
+            text="HINWEIS Tabellen: $(jq -r '.hinweise | join("; ")' tabellen/status.json | head -c 300)"
+          else
+            text="Tabellen aktualisiert"
+          fi
+          echo "$text"
+          git commit -m "$text"
           # Die anderen Ablaeufe schreiben ins selbe Projekt: bei Ueberschneidung neu aufsetzen und noch einmal
           for i in 1 2 3; do
             git pull --rebase -q origin main && git push -q && exit 0
