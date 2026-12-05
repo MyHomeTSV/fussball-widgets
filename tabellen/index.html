@@ -67,6 +67,31 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;background:#ece9e5
 .tt-kurz .wt b{font-size:17px}
 .tt-kurz .wt span{color:#666;white-space:nowrap}
 
+
+/* Kopf-Ideen fuer den Platz (05.12.) */
+.k1{display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid #ece9e5;flex-wrap:wrap}
+.k1 .pl{background:#e3001b;color:#fff;font-weight:700;padding:6px 12px;line-height:1;white-space:nowrap}
+.k1 .pl small{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+.k1 .pl b{font-size:28px}
+.k1 .pl span{font-size:15px;font-weight:400;margin-left:6px}
+.k2{display:flex;align-items:stretch;border-bottom:1px solid #ece9e5}
+.k2 .pl{background:#e3001b;color:#fff;padding:8px 16px;text-align:center;min-width:110px}
+.k2 .pl small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.k2 .pl b{font-size:34px;line-height:1}
+.k2 .pl span{font-size:16px;opacity:.85}
+.k2 .wt{padding:8px 14px;display:flex;flex-direction:column;justify-content:center;font-size:15px;line-height:1.4}
+.k2 .wt b{font-size:17px}.k2 .wt span{color:#666}
+.k3{padding:10px 14px 12px;border-bottom:1px solid #ece9e5}
+.k3 .zeile{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.k3 .pl{font-size:20px;font-weight:700}.k3 .pl b{color:#e3001b;font-size:26px}
+.k3 .wt{font-size:15px;color:#444}.k3 .wt b{color:#262626}
+.k3 .leiste{display:flex;gap:3px;margin-top:8px}
+.k3 .leiste i{flex:1;height:10px;background:#ece9e5}
+.k3 .leiste i.auf{background:#bdbdbd}.k3 .leiste i.ab{background:#dcdcdc}
+.k3 .leiste i.wir{background:#e3001b;height:16px;margin-top:-3px}
+.k3 .enden{display:flex;justify-content:space-between;font-size:11px;color:#888;text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+.k3 .sub{font-size:13px;color:#666;margin-top:6px}
+
 /* Variante C: Ausschnitt mit Platz-Kachel */
 .tt-platz{display:flex;align-items:center;gap:16px;padding:14px}
 .tt-platz .gross{background:#e3001b;color:#fff;font-weight:700;text-align:center;padding:8px 14px;min-width:92px}
@@ -171,6 +196,26 @@ function varianteD(d){
     .replace(/class="trend sm"/g, 'class="trend"').replace('<th class="sm"></th>', '<th></th>');   // Trend auch am Handy (Stefan, 05.12.)
 }
 
+
+// Drei Ideen fuer den Kopf mit unserem Platz
+function wir(d){ return d.zeilen.find(z => z.team_id === d.team_id); }
+const KOEPFE = {
+  k1: ["Idee 1 – Klartext", "„Platz 10 von 16“ in einem roten Feld, daneben Punkte und Bilanz. Ganz einfach zu lesen.",
+    d => { const w = wir(d); return `<div class="k1"><div class="pl"><small>Platz</small><b>${w.platz}</b><span>von ${d.zeilen.length}</span></div>
+      <div class="wt"><b>${w.punkte} Punkte</b> aus ${w.spiele} Spielen<br><span style="color:#666">${w.g} Siege · ${w.u} Unentschieden · ${w.v} Niederlagen · Tore ${w.tore}:${w.gegentore}</span></div></div>`; }],
+  k2: ["Idee 2 – Tabellenplatz-Kachel", "Wie auf vielen Vereins- und Bundesliga-Seiten: kleine Überschrift „Tabellenplatz“, darunter groß 10 und klein /16.",
+    d => { const w = wir(d); return `<div class="k2"><div class="pl"><small>Tabellenplatz</small><b>${w.platz}</b><span> / ${d.zeilen.length}</span></div>
+      <div class="wt"><b>${w.punkte} Punkte</b><span>${w.spiele} Spiele · ${w.g} S · ${w.u} U · ${w.v} N · Tore ${w.tore}:${w.gegentore}</span></div></div>`; }],
+  k3: ["Idee 3 – Platz mit Positionsleiste", "„Platz 10 von 16“ als Text, darunter eine Leiste mit einem Feld je Mannschaft: unser Feld rot. Man sieht sofort, wo wir stehen.",
+    d => { const w = wir(d); const felder = d.zeilen.map(z => `<i class="${z.team_id===d.team_id?"wir":z.aufstieg?"auf":z.abstieg?"ab":""}" title="${z.platz}. ${esc(z.name)}"></i>`).join("");
+      return `<div class="k3"><div class="zeile"><span class="pl">Platz <b>${w.platz}</b> von ${d.zeilen.length}</span><span class="wt"><b>${w.punkte} Punkte</b> aus ${w.spiele} Spielen</span></div>
+      <div class="leiste">${felder}</div><div class="enden"><span>Platz 1</span><span>Platz ${d.zeilen.length}</span></div>
+      <div class="sub">${w.g} Siege · ${w.u} Unentschieden · ${w.v} Niederlagen · Tore ${w.tore}:${w.gegentore}</div></div>`; }],
+};
+function varianteDmit(d, k){
+  return varianteD(d).replace(platzKurz(d), KOEPFE[k][2](d));
+}
+
 const VARIANTEN = {
   d: ["Variante D – Mix", "Alle Spalten wie A mit Trend-Pfeilen, unsere Zeile hellrot mit rotem Balken wie B, oben kompakt unser Platz wie bei C.", varianteD],
   a: ["Variante A – Klassisch", "Alle Spalten wie bei fussball.de, unsere Zeile rot hinterlegt. Am Handy werden S/U/N, Differenz und Trend ausgeblendet.", varianteA],
@@ -205,6 +250,8 @@ async function testseite(m){
     <div class="test-hinweis">Testseite nur für uns: Design und Details der eigenen Tabellen festlegen. Nicht auf der Homepage verlinkt.</div>
     <div class="test-kopf"><h1>Eigene Tabellen – Testseite</h1><p>Daten automatisch von fussball.de, abgerufen bei GitHub. Mannschaft wählen, drei Varianten vergleichen.</p></div>
     <div class="test-wahl">${MANNSCHAFTEN.map(([k,n]) => `<button data-m="${k}" class="${k===m?"an":""}">${n}</button>`).join("")}</div>
+    <h2 style="margin:20px 24px 0;font-size:22px">Kopf mit unserem Platz – drei Ideen (nur der obere Teil der Tabelle)</h2>
+    <div class="test-raster" id="koepfe">lädt …</div>
     <div class="test-raster" style="grid-template-columns:minmax(0,1fr) 410px" id="favorit">lädt …</div>
     <h2 style="margin:10px 24px 0;font-size:22px">Zum Vergleich: die ersten drei Varianten</h2>
     <div class="test-raster" id="raster"></div>
@@ -219,6 +266,9 @@ async function testseite(m){
   ziel.querySelectorAll(".test-wahl button").forEach(b => b.onclick = () => { history.replaceState(null,"","?m="+b.dataset.m+"&test=1"); testseite(b.dataset.m); });
   try {
     const d = await laden(m);
+    document.getElementById("koepfe").innerHTML = Object.entries(KOEPFE).map(([k,[titel,txt,f]]) =>
+      `<div class="test-var"><h2>${titel}</h2><p class="test-txt">${txt}</p><div class="tt vd">${kopf(d)}${f(d)}</div>
+       <p class="test-txt" style="margin-top:8px;min-height:0"><a href="?m=${m}&v=${k}" target="_blank">Ganze Tabelle mit diesem Kopf ›</a></p></div>`).join("");
     document.getElementById("favorit").innerHTML = `<div class="test-var"><h2>${VARIANTEN.d[0]} (Favorit)</h2><p class="test-txt" style="min-height:0">${VARIANTEN.d[1]}</p>${varianteD(d)}</div>
       <div class="test-var"><h2>Am Handy</h2><p class="test-txt" style="min-height:0">Variante D auf einem schmalen Bildschirm.</p><div class="test-handy"><iframe src="?m=${m}&v=d" title="Handy-Ansicht Variante D"></iframe></div></div>`;
     document.getElementById("raster").innerHTML = Object.entries(VARIANTEN).filter(([k]) => k !== "d").map(([k,[t,txt,f]]) =>
@@ -229,6 +279,7 @@ async function testseite(m){
 }
 
 const m = MANNSCHAFTEN.some(([k]) => k === Q.get("m")) ? Q.get("m") : "1-herren";
+for (const k of Object.keys(KOEPFE)) VARIANTEN[k] = [KOEPFE[k][0], KOEPFE[k][1], d => varianteDmit(d, k)];
 if (Q.get("v") && VARIANTEN[Q.get("v")]) einbettung(m, Q.get("v")); else testseite(m);
 </script>
 </body></html>
