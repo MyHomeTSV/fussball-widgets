@@ -16,6 +16,8 @@ Klappt etwas nicht, bleibt die letzte gute Tabelle stehen.
 
 Aufruf:  python3 tabellen/abruf.py [--modus auto|abend|alle] [--nur NAME] [--roh]
   --roh  speichert zusaetzlich die Original-Antworten unter tabellen/test/roh/ (fuer Testfaelle)
+
+Je Mannschaft: Tabelle + Mannschaftsseite (2 Abrufe), nur beim Wechsel der Staffel einer mehr.
 """
 import argparse
 import datetime as dt
@@ -84,8 +86,103 @@ def mannschaften_mit_punktspiel(verein_id, heute):
     return ids
 
 
-def tabelle_holen(team_id):
+def tabelle_holen(team_id, staffel_id=None, saison=None):
+    """Ohne Staffel: die Tabelle, die fussball.de zur Mannschaft zeigt. Mit Staffel (und Saison): genau diese."""
+    if staffel_id and saison:
+        return laden(f"{BASIS}/ajax.team.table/-/saison/{saison}/staffel/{staffel_id}/team-id/{team_id}")
     return laden(f"{BASIS}/ajax.team.table/-/team-id/{team_id}")
+
+
+WETTBEWERB = re.compile(
+    r'<a[^>]*href="([^"]*/staffel/([0-9A-Z]+-G)[^"]*)"[^>]*>(.*?)</a>\s*</div>\s*<div class="label">(.*?)</div>',
+    re.S)
+
+
+def wettbewerbe_holen(team_id):
+    """Die Liste 'Aktuelle Wettbewerbe' von der Mannschaftsseite.
+
+    Liefert [{name, staffel_id, art, saison, adresse}], art z. B. 'Meisterschaft', 'Pokal' oder leer (Freundschaftsspiele)."""
+    html = laden(f"{BASIS}/mannschaft/-/team-id/{team_id}")
+    teil = wettbewerbe_abschnitt(html)
+    return wettbewerbe_lesen(teil), teil   # nur den Abschnitt zurueckgeben (die ganze Seite hat ~300 KB)
+
+
+def wettbewerbe_abschnitt(html):
+    i = html.find('id="team-competitions"')
+    if i < 0:
+        raise RuntimeError("Mannschaftsseite ohne 'Aktuelle Wettbewerbe' - fussball.de hat den Aufbau vermutlich geaendert")
+    j = html.find("</section>", i)
+    return "<section " + html[i:j if j > 0 else i + 20000] + "</section>"
+
+
+def wettbewerbe_lesen(teil):
+    liste = []
+    for adresse, staffel_id, name, art in WETTBEWERB.findall(teil):
+        saison = re.search(r"saison(\d{4})", adresse)
+        liste.append({
+            "name": sauber(re.sub(r"<[^>]+>", "", name)),
+            "staffel_id": staffel_id,
+            "art": sauber(re.sub(r"<[^>]+>", "", art)),
+            "saison": saison.group(1) if saison else "",
+            "adresse": adresse,
+        })
+    return liste
+
+
+def staffel_sortierung(staffel_id):
+    """fussball.de vergibt die Staffel-Nummern fortlaufend: eine spaeter angelegte Staffel hat die groessere Nummer."""
+    return staffel_id
+
+
+def richtige_tabelle(team_id, roh_speichern=None):
+    """Holt die Tabelle und prueft, ob sie zur aktuellen Meisterschaft der Mannschaft gehoert (Schritt T3).
+
+    Regel: Massgeblich sind die Wettbewerbe mit dem Vermerk 'Meisterschaft' auf der Mannschaftsseite.
+      - eine Meisterschaft: deren Tabelle (fussball.de zeigt manchmal eine andere, z. B. 2025/26 bei der A-Jugend)
+      - mehrere (Wechsel Herbst -> Fruehjahr): die neueste Staffel, in der wir schon gespielt haben;
+        hat noch keine ein Spiel, die neueste. So bleibt im Winter die Herbsttabelle stehen, bis das erste
+        Fruehjahrsspiel gespielt ist.
+      - keine Meisterschaft gefunden: die Tabelle, die fussball.de zeigt (wird in T4 weiter geprueft)
+    Liefert (staffel_id, zeilen, wettbewerb, hinweis)."""
+    html = tabelle_holen(team_id)
+    if roh_speichern:
+        roh_speichern("tabelle", html)
+    staffel_id, zeilen = tabelle_lesen(html)
+    time.sleep(PAUSE)
+    wettbewerbe, seite = wettbewerbe_holen(team_id)
+    if roh_speichern:
+        roh_speichern("mannschaft", seite)
+    meister = [w for w in wettbewerbe if w["art"] == "Meisterschaft"]
+
+    if not meister:
+        return staffel_id, zeilen, None, "keine Meisterschaft auf der Mannschaftsseite, Tabelle von fussball.de uebernommen"
+
+    tabellen = {staffel_id: zeilen}   # schon geholte Tabellen je Staffel
+    for w in meister:
+        if w["staffel_id"] not in tabellen:
+            time.sleep(PAUSE)
+            h = tabelle_holen(team_id, w["staffel_id"], w["saison"])
+            if roh_speichern:
+                roh_speichern("staffel-" + w["staffel_id"][:10], h)
+            gelesen_id, gelesen = tabelle_lesen(h)
+            tabellen[w["staffel_id"]] = gelesen if gelesen_id == w["staffel_id"] else []
+
+    def gespielt(w):
+        eigene = [z for z in tabellen.get(w["staffel_id"], []) if z["team_id"] == team_id]
+        return bool(eigene) and (eigene[0]["spiele"] or 0) > 0
+
+    meister.sort(key=lambda w: staffel_sortierung(w["staffel_id"]))
+    mit_spielen = [w for w in meister if gespielt(w)]
+    gewaehlt = (mit_spielen or meister)[-1]
+    if not tabellen.get(gewaehlt["staffel_id"]):
+        raise RuntimeError(f"Tabelle der Staffel '{gewaehlt['name']}' nicht lesbar")
+
+    hinweis = ""
+    if gewaehlt["staffel_id"] != staffel_id:
+        hinweis = f"fussball.de zeigte eine andere Staffel, genommen: {gewaehlt['name']}"
+    elif len(meister) > 1:
+        hinweis = f"{len(meister)} Meisterschaften, genommen: {gewaehlt['name']}"
+    return gewaehlt["staffel_id"], tabellen[gewaehlt["staffel_id"]], gewaehlt, hinweis
 
 
 # ---------------------------------------------------------------- Tabelle lesen
@@ -271,12 +368,12 @@ def main():
         if i:
             time.sleep(PAUSE)
         try:
-            html = tabelle_holen(m["team_id"])
-            if args.roh:
-                os.makedirs(ROH, exist_ok=True)
-                with open(os.path.join(ROH, f"{schluessel}.html"), "w", encoding="utf-8") as f:
-                    f.write(html)
-            staffel_id, zeilen = tabelle_lesen(html)
+            def roh(art, html, schluessel=schluessel):
+                if args.roh:
+                    os.makedirs(ROH, exist_ok=True)
+                    with open(os.path.join(ROH, f"{schluessel}-{art}.html"), "w", encoding="utf-8") as f:
+                        f.write(html)
+            staffel_id, zeilen, wettbewerb, hinweis = richtige_tabelle(m["team_id"], roh)
             eigene = [z for z in zeilen if z["team_id"] == m["team_id"]]
             if not zeilen:
                 raise RuntimeError("keine Tabelle in der Antwort")
@@ -286,13 +383,18 @@ def main():
                 "mannschaft": m["name"],
                 "team_id": m["team_id"],
                 "staffel_id": staffel_id,
+                "staffel": wettbewerb["name"] if wettbewerb else "",
+                "saison": wettbewerb["saison"] if wettbewerb else "",
+                "staffel_adresse": wettbewerb["adresse"] if wettbewerb else "",
                 "abgerufen": jetzt.isoformat(timespec="seconds"),
                 "zeilen": zeilen,
             })
+            st["hinweis"] = hinweis
             st["letzter_erfolg"] = jetzt.isoformat(timespec="seconds")
             st["fehler"] = ""
             ok += 1
-            print(f"  ok      {m['name']}: {len(zeilen)} Mannschaften, Platz {eigene[0]['platz']}")
+            print(f"  ok      {m['name']}: {len(zeilen)} Mannschaften, Platz {eigene[0]['platz']}"
+                  f" ({wettbewerb['name'] if wettbewerb else 'ohne Staffelname'}){' - ' + hinweis if hinweis else ''}")
         except Exception as fehler:
             st["fehler"] = str(fehler)[:300]
             fehler_anzahl += 1
