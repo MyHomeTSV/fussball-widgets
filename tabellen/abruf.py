@@ -299,6 +299,75 @@ def tabelle_lesen(html):
     return leser.staffel_id, zeilen
 
 
+# ---------------------------------------------------------------- Plausibilitaet (Schritt T4)
+
+def slug(t):
+    t = t.lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def pruefen(zeilen, team_id, wettbewerb, altersklasse, alt=None):
+    """Prueft eine gelesene Tabelle, bevor sie gespeichert wird.
+
+    Liefert (fehler, hinweise). Bei einem Fehler wird nichts gespeichert, die alte Tabelle bleibt stehen.
+    Hinweise sind Auffaelligkeiten, die echt sein koennen (Punktabzug, zurueckgezogene Mannschaft)."""
+    fehler, hinweise = [], []
+
+    # 1. Richtige Staffel: Meisterschaft der passenden Altersklasse
+    if not wettbewerb:
+        fehler.append("Staffel nicht als Meisterschaft der Mannschaft bestaetigt")
+    else:
+        # Die Adresse der Staffel endet bei fussball.de auf '-<mannschaftsart>-saison<jjjj>',
+        # z. B. '...-bezirksliga-herren-saison2627' oder '...-a-junioren-kreisliga-a-junioren-saison2627'
+        erwartet = f"-{slug(altersklasse)}-saison"
+        if erwartet not in wettbewerb.get("adresse", ""):
+            fehler.append(f"Staffel '{wettbewerb['name']}' gehoert nicht zur Altersklasse {altersklasse}")
+
+    # 2. Umfang und eigene Zeile
+    if len(zeilen) < 3:
+        fehler.append(f"nur {len(zeilen)} Mannschaften in der Tabelle")
+    eigene = [z for z in zeilen if z["team_id"] == team_id]
+    if len(eigene) != 1:
+        fehler.append("unsere Mannschaft steht nicht genau einmal in der Tabelle")
+
+    # 3. Jede Zeile vollstaendig und in sich stimmig
+    felder = ("platz", "spiele", "g", "u", "v", "tore", "gegentore", "diff", "punkte")
+    for z in zeilen:
+        leer = [f for f in felder if z.get(f) is None]
+        if leer or not z.get("name"):
+            fehler.append(f"Zeile '{z.get('name') or '?'}' unvollstaendig ({', '.join(leer) or 'Name'})")
+            continue
+        if z["spiele"] != z["g"] + z["u"] + z["v"]:
+            fehler.append(f"{z['name']}: Spiele {z['spiele']} passen nicht zu S/U/N {z['g']}/{z['u']}/{z['v']}")
+        if z["diff"] != z["tore"] - z["gegentore"]:
+            fehler.append(f"{z['name']}: Tordifferenz {z['diff']} passt nicht zu {z['tore']}:{z['gegentore']}")
+        soll = 3 * z["g"] + z["u"]
+        if z["punkte"] != soll:
+            hinweise.append(f"{z['name']}: {z['punkte']} statt {soll} Punkte (Punktabzug oder Sonderwertung)")
+        if z.get("kuerzel"):
+            hinweise.append(f"{z['name']}: Kuerzel {z['kuerzel']}")
+    if fehler:
+        return fehler, hinweise
+
+    # 4. Plaetze: beginnen bei 1, steigen nie, kein Platz hinter der Tabelle
+    plaetze = [z["platz"] for z in zeilen]
+    if plaetze[0] != 1 or any(b < a for a, b in zip(plaetze, plaetze[1:])) or plaetze[-1] > len(zeilen):
+        fehler.append(f"Plaetze ungewoehnlich: {plaetze}")
+
+    # 5. Tabelle als Ganzes: geschossene = kassierte Tore
+    if sum(z["tore"] for z in zeilen) != sum(z["gegentore"] for z in zeilen):
+        hinweise.append("Summe der Tore ungleich Summe der Gegentore (z. B. Wertung ohne Tore)")
+
+    # 6. Vergleich mit dem letzten Stand derselben Staffel
+    if alt and wettbewerb and alt.get("staffel_id") == wettbewerb["staffel_id"]:
+        vorher = {z["team_id"]: z for z in alt.get("zeilen", [])}
+        if eigene and team_id in vorher and eigene[0]["spiele"] < vorher[team_id]["spiele"]:
+            hinweise.append(f"weniger Spiele als beim letzten Abruf ({vorher[team_id]['spiele']} -> {eigene[0]['spiele']})")
+        if len(vorher) != len(zeilen):
+            hinweise.append(f"Anzahl Mannschaften geaendert ({len(vorher)} -> {len(zeilen)})")
+    return fehler, hinweise
+
+
 # ---------------------------------------------------------------- Dateien
 
 def json_lesen(pfad, leer):
@@ -374,12 +443,14 @@ def main():
                     with open(os.path.join(ROH, f"{schluessel}-{art}.html"), "w", encoding="utf-8") as f:
                         f.write(html)
             staffel_id, zeilen, wettbewerb, hinweis = richtige_tabelle(m["team_id"], roh)
+            pfad = os.path.join(DATEN, f"{schluessel}.json")
+            fehler, hinweise = pruefen(zeilen, m["team_id"], wettbewerb, m["altersklasse"], json_lesen(pfad, None))
+            if hinweis:
+                hinweise.insert(0, hinweis)
+            if fehler:
+                raise RuntimeError("Pruefung: " + "; ".join(fehler[:3]))
             eigene = [z for z in zeilen if z["team_id"] == m["team_id"]]
-            if not zeilen:
-                raise RuntimeError("keine Tabelle in der Antwort")
-            if len(eigene) != 1:
-                raise RuntimeError("unsere Mannschaft steht nicht in der Tabelle")
-            json_schreiben(os.path.join(DATEN, f"{schluessel}.json"), {
+            json_schreiben(pfad, {
                 "mannschaft": m["name"],
                 "team_id": m["team_id"],
                 "staffel_id": staffel_id,
@@ -387,14 +458,16 @@ def main():
                 "saison": wettbewerb["saison"] if wettbewerb else "",
                 "staffel_adresse": wettbewerb["adresse"] if wettbewerb else "",
                 "abgerufen": jetzt.isoformat(timespec="seconds"),
+                "hinweise": hinweise,
                 "zeilen": zeilen,
             })
-            st["hinweis"] = hinweis
+            st["hinweise"] = hinweise
+            st.pop("hinweis", None)
             st["letzter_erfolg"] = jetzt.isoformat(timespec="seconds")
             st["fehler"] = ""
             ok += 1
             print(f"  ok      {m['name']}: {len(zeilen)} Mannschaften, Platz {eigene[0]['platz']}"
-                  f" ({wettbewerb['name'] if wettbewerb else 'ohne Staffelname'}){' - ' + hinweis if hinweis else ''}")
+                  f" ({wettbewerb['name']}){' - ' + '; '.join(hinweise) if hinweise else ''}")
         except Exception as fehler:
             st["fehler"] = str(fehler)[:300]
             fehler_anzahl += 1
