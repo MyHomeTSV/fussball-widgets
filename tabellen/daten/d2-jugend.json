@@ -5,7 +5,7 @@
   "staffel": "D-Junioren,1.KK,Staffel 1_TG_U12_QR",
   "saison": "2627",
   "staffel_adresse": "https://www.fussball.de/spieltagsuebersicht/d-junioren1kkstaffel-1_tg_u12_qr-kreis-oldenburg-l-delmenhorst-d-junioren-1kreisklasse-d-junioren-saison2627-niedersachsen/-/staffel/031IU4UKB8000004VS5489BTVSRD0UH9-G",
-  "abgerufen": "2026-12-05T13:14:27+01:00",
+  "abgerufen": "2026-12-05T13:19:07+01:00",
   "hinweise": [
     "Summe der Tore ungleich Summe der Gegentore (z. B. Wertung ohne Tore)"
   ],
@@ -27,6 +27,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -46,6 +47,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -65,6 +67,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -84,6 +87,7 @@
       "trend": "arrow-up-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -103,6 +107,7 @@
       "trend": "arrow-down-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -122,6 +127,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -141,6 +147,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": true
     },
     {
@@ -160,6 +167,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     }
   ]

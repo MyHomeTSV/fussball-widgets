@@ -5,7 +5,7 @@
   "staffel": "1.Kreisklasse OLL/DEL",
   "saison": "2627",
   "staffel_adresse": "https://www.fussball.de/spieltagsuebersicht/1kreisklasse-oll-del-kreis-oldenburg-l-delmenhorst-1kreisklasse-herren-saison2627-niedersachsen/-/staffel/0315ARM2GC000003VS5489BTVU7GTVLE-G",
-  "abgerufen": "2026-12-05T13:14:27+01:00",
+  "abgerufen": "2026-12-05T13:19:07+01:00",
   "hinweise": [],
   "zeilen": [
     {
@@ -25,6 +25,7 @@
       "trend": "arrow-right",
       "aufstieg": true,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -44,6 +45,7 @@
       "trend": "arrow-right",
       "aufstieg": true,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -63,6 +65,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -82,6 +85,7 @@
       "trend": "arrow-up-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -101,6 +105,7 @@
       "trend": "arrow-up-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -120,6 +125,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -139,6 +145,7 @@
       "trend": "arrow-down-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -158,6 +165,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -177,6 +185,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": true
     },
     {
@@ -196,6 +205,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -215,6 +225,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -234,6 +245,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -253,6 +265,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": true,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -272,6 +285,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": true,
+      "relegation": false,
       "eigene": false
     }
   ]

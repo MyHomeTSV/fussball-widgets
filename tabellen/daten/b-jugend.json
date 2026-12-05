@@ -5,7 +5,7 @@
   "staffel": "B-Junioren 1. KK OL-Land/DEL Herbst",
   "saison": "2627",
   "staffel_adresse": "https://www.fussball.de/spieltagsuebersicht/b-junioren-1-kk-ol-land-del-herbst-kreis-oldenburg-l-delmenhorst-b-junioren-1kreisklasse-b-junioren-saison2627-niedersachsen/-/staffel/031DSV2HK8000000VS5489BUVUR5FS5A-G",
-  "abgerufen": "2026-12-05T13:14:27+01:00",
+  "abgerufen": "2026-12-05T13:19:07+01:00",
   "hinweise": [
     "TV Dötlingen (9er): Kuerzel zg."
   ],
@@ -27,6 +27,7 @@
       "trend": "arrow-up-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -46,6 +47,7 @@
       "trend": "arrow-down-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -65,6 +67,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": true
     },
     {
@@ -84,6 +87,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -103,6 +107,7 @@
       "trend": "arrow-up-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -122,6 +127,7 @@
       "trend": "arrow-down-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     },
     {
@@ -141,6 +147,7 @@
       "trend": "arrow-right",
       "aufstieg": false,
       "abstieg": false,
+      "relegation": false,
       "eigene": false
     }
   ]
