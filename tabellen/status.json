@@ -47,10 +47,11 @@
     }
   },
   "letzter_lauf": {
-    "zeit": "2026-12-05T12:56:56+01:00",
-    "modus": "alle",
+    "zeit": "2026-12-05T12:57:46+01:00",
+    "modus": "abend",
     "fehler": "",
-    "ok": 9,
+    "punktspiele": [],
+    "ok": 0,
     "fehlgeschlagen": 0
   }
 }
