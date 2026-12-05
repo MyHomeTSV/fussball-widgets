@@ -11,6 +11,7 @@ Ergebnisse und Anstosszeiten sind bei fussball.de verschluesselt, die Tabellenza
 Schreibt:
   tabellen/daten/<name>.json  - die Tabelle je Mannschaft (nur wenn sie gelesen werden konnte)
   tabellen/status.json        - wann zuletzt versucht, wann zuletzt geklappt, welcher Fehler
+  tabellen/logos/<id>.png     - Vereinslogos (nur einmal geladen, danach aus dem Zwischenspeicher)
 
 Klappt etwas nicht, bleibt die letzte gute Tabelle stehen.
 
@@ -45,6 +46,7 @@ LISTE = os.path.join(ORDNER, "mannschaften.json")
 DATEN = os.path.join(ORDNER, "daten")
 STATUS = os.path.join(ORDNER, "status.json")
 ROH = os.path.join(ORDNER, "test", "roh")
+LOGOS = os.path.join(ORDNER, "logos")
 
 
 # ---------------------------------------------------------------- fussball.de abfragen
@@ -387,6 +389,30 @@ def json_schreiben(pfad, daten):
     os.replace(tmp, pfad)   # erst komplett schreiben, dann austauschen: nie eine halbe Datei
 
 
+# ---------------------------------------------------------------- Logos
+
+def logos_holen(zeilen):
+    """Laedt fehlende Vereinslogos einmal herunter. Die Seite zeigt sie dann von GitHub, nicht von fussball.de."""
+    os.makedirs(LOGOS, exist_ok=True)
+    for z in zeilen:
+        vid = z.get("logo")
+        if not vid or not re.fullmatch(r"[0-9A-Z]+", vid):
+            continue
+        datei = os.path.join(LOGOS, vid + ".png")
+        if os.path.exists(datei):
+            continue
+        try:
+            time.sleep(1)
+            req = urllib.request.Request(f"{BASIS}/export.media/-/action/getLogo/format/2/id/{vid}", headers=KOPF)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                inhalt = r.read()
+            if inhalt[:8] == b"\x89PNG\r\n\x1a\n" or inhalt[:3] == b"\xff\xd8\xff":
+                with open(datei, "wb") as f:
+                    f.write(inhalt)
+        except Exception as fehler:   # kein Logo ist kein Beinbruch: die Seite zeigt dann Initialen
+            print("  Logo nicht geladen:", vid, fehler)
+
+
 # ---------------------------------------------------------------- Ablauf
 
 def main():
@@ -463,6 +489,7 @@ def main():
             })
             st["hinweise"] = hinweise
             st.pop("hinweis", None)
+            logos_holen(zeilen)
             st["letzter_erfolg"] = jetzt.isoformat(timespec="seconds")
             st["fehler"] = ""
             ok += 1
