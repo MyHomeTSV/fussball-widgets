@@ -8,7 +8,8 @@
     "Die eigene Zeile in der Tabelle wird über die Mannschaftsnummer erkannt, nicht über den Namen (Namen wechseln bei fussball.de, z. B. 'U13' / 'U13 I', 'ß' / 'ss').",
     "altersklasse: wird mit der Spielklasse der Staffel bei fussball.de verglichen (Jugend z. B. 'C-Junioren Kreisliga', Herren nur 'Bezirksliga' ohne Zusatz). Passt sie nicht, gilt die Tabelle als falsch (Schutz vor Pokal-, Hallen- oder Altherren-Staffeln).",
     "rueckfall: Name des offiziellen fussball.de-Widgets in widgets.json, das die Seite zeigt, wenn die eigene Tabelle fehlt oder zu alt ist.",
-    "Mannschaften ohne Tabelle (E-Jugend abwärts, Ü32 nur Pokal) stehen hier nicht."
+    "Mannschaften ohne Tabelle (E-Jugend abwärts, Ü32 nur Pokal) stehen hier nicht.",
+    "ignorieren: weitere Mannschaften des Vereins bei fussball.de ohne eigene Tabelle (Halle/Futsal, Ue32/Ue40, Zusatzmeldungen). Taucht eine Mannschaft auf, die weder oben noch hier steht, kommt montags eine Meldung (HINWEIS) ans Sammelpostfach."
   ],
   "verein_id": "00ES8GN80K000068VV0AG08LVUPGND5I",
   "mannschaften": {
@@ -66,5 +67,16 @@
       "altersklasse": "D-Junioren",
       "rueckfall": "d2-jugend-tabelle"
     }
+  },
+  "ignorieren": {
+    "0207TJ8IV8000000VS548985VSL7HPD7": "Herren Ü40 - SG SWO/Großenkneten Ü40",
+    "03127JIROC000000VS5489BRVV9R0K3A": "Herren Ü32 - TSV Grossenkneten (nur Pokal)",
+    "02UGNDRN6S000000VS5489BRVU8PIU17": "A-Junioren - JSG Großenkneten (Zusatzeintrag, z. B. Halle)",
+    "02N731F97C000000VS5489B2VUET0P3R": "C-Junioren - JSG Grossenkneten I (Zusatzeintrag, z. B. Halle)",
+    "02N731SKHG000000VS5489B2VUET0P3R": "C-Junioren - JSG Grossenkneten II (Zusatzeintrag, z. B. Halle)",
+    "02UGNFHGAK000000VS5489BRVU8PIU17": "C-Junioren - JSG Grossenkneten III (Zusatzeintrag, z. B. Halle)",
+    "0323MLNU9C000000VS5489BRVSFQFD2E": "C-Junioren - JSG Grossenkneten IV (Zusatzeintrag, z. B. Halle)",
+    "0323MMKUD0000000VS5489BRVSFQFD2E": "D-Junioren - JSG Grossenkneten U13 2 (Zusatzeintrag, z. B. Halle)",
+    "03257DBQ7C000000VS5489BSVTGFBIDF": "D-Junioren - JSG Grossenkneten U12 (Hallen-Kreisturnier)"
   }
 }
