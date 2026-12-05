@@ -109,7 +109,8 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;background:#ece9e5
   .tt-platz .gross b{font-size:34px}
 }
 body.einbettung{background:transparent}
-body.einbettung .tt{box-shadow:none;border:1px solid #e4e1dd}   /* steht auf der Homepage schon in einem weißen Kasten */
+body.einbettung .tt{box-shadow:none}   /* steht auf der Homepage schon in einem weißen Kasten mit Überschrift */
+.tt-fuss-d{align-items:flex-end}.tt-fuss-d .tt-info{margin-bottom:3px}
 .tt-leer{padding:18px 14px;font-size:15px;color:#444}
 /* Testseite selbst am Handy: eine Spalte, kein Handy-Rahmen (man ist ja schon am Handy) */
 @media (max-width:900px){
@@ -203,28 +204,20 @@ function platzKurz(d){
     <div class="wt"><b>${w.punkte} Punkte</b> aus ${w.spiele} Spielen<br><span>${w.g} S · ${w.u} U · ${w.v} N · Tore ${w.tore}:${w.gegentore}</span></div></div>`;
 }
 function varianteD(d, kopfHtml){
-  // Ohne Tabellenplatz-Kachel: doppelt zur hellroten eigenen Zeile (Stefan, 06.12.). Die Koepfe bleiben nur zum Vergleich auf der Testseite.
-  kopfHtml = kopfHtml || "";
-  return varianteA(d).replace('<div class="tt va">', '<div class="tt vd">').replace('</div><table>', '</div>' + kopfHtml + '<table>')
+  // Ohne Tabellenplatz-Kachel und ohne eigenen Kopf: beides war doppelt zur Ueberschrift "Tabelle" der Seite und zur
+  // hellroten eigenen Zeile (Stefan, 06.12.). Staffel und Stand stehen klein unten in der Fusszeile.
+  // Die Koepfe (kopfHtml) gibt es nur noch zum Vergleich auf der Testseite.
+  const html = varianteA(d).replace('<div class="tt va">', '<div class="tt vd">')
     .replace(/class="trend sm"/g, 'class="trend"').replace('<th class="sm"></th>', '<th></th>');   // Trend auch am Handy (Stefan, 05.12.)
+  const ohneKopf = html.replace(kopf(d), kopfHtml || "");
+  return ohneKopf.replace(fuss(d), fussD(d));
 }
-
-
-// Drei Ideen fuer den Kopf mit unserem Platz
-function wir(d){ return d.zeilen.find(z => z.team_id === d.team_id); }
-const KOEPFE = {
-  k1: ["Idee 1 – Klartext", "„Platz 10 von 16“ in einem roten Feld, daneben Punkte und Bilanz. Ganz einfach zu lesen.",
-    d => { const w = wir(d); return `<div class="k1"><div class="pl"><small>Platz</small><b>${w.platz}</b><span>von ${d.zeilen.length}</span></div>
-      <div class="wt"><b>${w.punkte} Punkte</b> aus ${w.spiele} Spielen<br><span style="color:#666">${w.g} Siege · ${w.u} Unentschieden · ${w.v} Niederlagen · Tore ${w.tore}:${w.gegentore}</span></div></div>`; }],
-  k2: ["Idee 2 – Tabellenplatz-Kachel", "Wie auf vielen Vereins- und Bundesliga-Seiten: kleine Überschrift „Tabellenplatz“, darunter groß 10 und klein /16.",
-    d => { const w = wir(d); return `<div class="k2"><div class="pl"><small>Tabellenplatz</small><b>${w.platz}</b><span> / ${d.zeilen.length}</span></div>
-      <div class="wt"><b>${w.punkte} Punkte</b><span><i>${w.spiele} Spiele</i> · <i>${w.g} S · ${w.u} U · ${w.v} N</i> · <i>Tore ${w.tore}:${w.gegentore}</i></span></div></div>`; }],
-  k3: ["Idee 3 – Platz mit Positionsleiste", "„Platz 10 von 16“ als Text, darunter eine Leiste mit einem Feld je Mannschaft: unser Feld rot. Man sieht sofort, wo wir stehen.",
-    d => { const w = wir(d); const felder = d.zeilen.map(z => `<i class="${z.team_id===d.team_id?"wir":z.aufstieg?"auf":z.abstieg?"ab":""}" title="${z.platz}. ${esc(z.name)}"></i>`).join("");
-      return `<div class="k3"><div class="zeile"><span class="pl">Platz <b>${w.platz}</b> von ${d.zeilen.length}</span><span class="wt"><b>${w.punkte} Punkte</b> aus ${w.spiele} Spielen</span></div>
-      <div class="leiste">${felder}</div><div class="enden"><span>Platz 1</span><span>Platz ${d.zeilen.length}</span></div>
-      <div class="sub">${w.g} Siege · ${w.u} Unentschieden · ${w.v} Niederlagen · Tore ${w.tore}:${w.gegentore}</div></div>`; }],
-};
+function fussD(d){
+  const auf = d.zeilen.some(z=>z.aufstieg), rel = d.zeilen.some(z=>z.relegation), ab = d.zeilen.some(z=>z.abstieg);
+  const leg = (auf||rel||ab) ? `<span class="tt-legende">${auf?'<span><i style="background:#1f1f1f"></i>Aufstieg</span>':""}${rel?'<span><i style="background:#6d6d6d"></i>Relegation</span>':""}${ab?'<span><i style="background:#b5b5b5"></i>Abstieg</span>':""}</span>` : "";
+  const link = d.staffel_adresse ? `<a href="${esc(d.staffel_adresse)}" target="_blank" rel="noopener">Spielplan und Tabelle bei fussball.de ›</a>` : "";
+  return `<div class="tt-fuss tt-fuss-d"><div><div class="tt-info">${esc(d.staffel||"")}${d.staffel?" · ":""}${esc(stand(d.abgerufen))}</div>${leg}</div>${link}</div>`;
+}
 function varianteDmit(d, k){ return varianteD(d, KOEPFE[k][2](d)); }
 
 const VARIANTEN = {
