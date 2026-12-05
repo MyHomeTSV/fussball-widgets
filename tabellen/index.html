@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Tabellen – Testseite – TSV Großenkneten</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700,300">
+<style>
+/* ---------- Testseite (Rahmen) ---------- */
+body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;background:#ece9e5;color:#262626}
+.test-kopf{background:#e3001b;color:#fff;padding:18px 24px}
+.test-kopf h1{margin:0;font-size:28px}
+.test-kopf p{margin:4px 0 0;font-size:15px;opacity:.95}
+.test-hinweis{background:#1f1f1f;color:#fff;font-size:14px;padding:8px 24px}
+.test-wahl{display:flex;flex-wrap:wrap;gap:8px;padding:16px 24px 0}
+.test-wahl button{font:inherit;font-size:15px;font-weight:700;border:2px solid #e3001b;background:#fff;color:#e3001b;padding:6px 12px;cursor:pointer}
+.test-wahl button.an{background:#e3001b;color:#fff}
+.test-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:24px;padding:20px 24px 40px;align-items:start}
+.test-var h2{margin:0 0 4px;font-size:20px}
+.test-var .test-txt{font-size:14px;color:#555;margin:0 0 10px;min-height:38px}
+.test-handy{width:390px;max-width:100%;border:10px solid #1f1f1f;border-radius:28px;overflow:hidden;background:#fff}
+.test-handy iframe{display:block;width:100%;height:640px;border:0}
+.test-fragen{background:#fff;margin:0 24px 40px;padding:16px 22px;font-size:16px;line-height:1.5;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.test-fragen h2{margin:0 0 6px;font-size:20px}
+
+/* ---------- Tabelle (das kommt spaeter auf die Homepage) ---------- */
+.tt{container-type:inline-size;font-family:'Roboto Condensed',Arial,sans-serif;color:#262626;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);font-size:15px;line-height:1.3}
+.tt *{box-sizing:border-box}
+.tt-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 14px 8px;border-bottom:3px solid #e3001b}
+.tt-staffel{font-weight:700;font-size:17px}
+.tt-stand{font-size:13px;color:#666}
+.tt table{width:100%;border-collapse:collapse}
+.tt th{background:#1f1f1f;color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:7px 6px;text-align:center;white-space:nowrap}
+.tt th.l{text-align:left}
+.tt td{padding:6px;text-align:center;border-bottom:1px solid #ece9e5;white-space:nowrap}
+.tt tr:nth-child(even) td{background:#f7f5f3}
+.tt td.name{text-align:left;white-space:normal;width:100%}
+.tt td.platz{font-weight:700;width:34px}
+.tt td.pkt{font-weight:700}
+.tt .wap{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+.tt .logo{width:24px;height:24px;object-fit:contain;flex:0 0 24px}
+.tt .ini{width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#ddd;color:#555;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.tt .trend{font-size:13px;color:#999;width:18px}
+.tt .marke{display:inline-block;font-size:11px;font-weight:700;background:#ece9e5;color:#555;padding:1px 5px;margin-left:6px;text-transform:uppercase;letter-spacing:.04em}
+.tt tr.auf td:first-child{box-shadow:inset 4px 0 0 #1f1f1f}
+.tt tr.rel td:first-child{box-shadow:inset 4px 0 0 #6d6d6d}
+.tt tr.ab td:first-child{box-shadow:inset 4px 0 0 #b5b5b5}
+.tt-fuss{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;font-size:13px;color:#666}
+.tt-fuss a{color:#b20a1e;font-weight:700;text-decoration:none}
+.tt-legende span{margin-right:12px;white-space:nowrap}
+.tt-legende i{display:inline-block;width:4px;height:12px;vertical-align:-1px;margin-right:4px}
+
+/* Variante A: klassisch, eigene Zeile rot hinterlegt */
+.tt.va tr.wir td{background:#e3001b;color:#fff;font-weight:700}
+.tt.va tr.wir .trend{color:#fff}
+.tt.va tr.wir .marke{background:#fff;color:#e3001b}
+
+/* Variante B: kompakt, eigene Zeile hell mit rotem Balken */
+.tt.vb tr.wir td{background:#fdeaec;font-weight:700}
+.tt.vb tr.wir td:first-child{box-shadow:inset 5px 0 0 #e3001b}
+
+/* Variante C: Ausschnitt mit Platz-Kachel */
+.tt-platz{display:flex;align-items:center;gap:16px;padding:14px}
+.tt-platz .gross{background:#e3001b;color:#fff;font-weight:700;text-align:center;padding:8px 14px;min-width:92px}
+.tt-platz .gross b{display:block;font-size:40px;line-height:1}
+.tt-platz .gross span{font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.tt-platz .werte{font-size:15px;line-height:1.6}
+.tt-platz .werte b{font-size:18px}
+.tt .luecke td{color:#aaa;font-size:12px;padding:2px;background:#fff!important;border-bottom:1px solid #ece9e5}
+.tt-mehr{display:block;width:100%;font:inherit;font-weight:700;font-size:14px;color:#b20a1e;background:#fff;border:0;border-top:1px solid #ece9e5;padding:10px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
+
+/* schmale Tabelle (Handy oder schmale Spalte): weniger Spalten */
+@container (max-width:520px){
+  .tt .sm{display:none}
+  .tt td,.tt th{padding:6px 4px}
+  .tt-platz .gross b{font-size:34px}
+}
+body.einbettung{background:transparent}
+</style></head>
+<body>
+<div id="seite"></div>
+<script>
+"use strict";
+const MANNSCHAFTEN = [
+  ["1-herren","1. Herren"],["2-herren","2. Herren"],["3-herren","3. Herren"],
+  ["a-jugend","A-Jugend"],["b-jugend","B-Jugend"],["c1-jugend","1. C-Jugend"],["c2-jugend","2. C-Jugend"],
+  ["d1-jugend","1. D-Jugend"],["d2-jugend","2. D-Jugend"]
+];
+const Q = new URLSearchParams(location.search);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TAGE = ["So","Mo","Di","Mi","Do","Fr","Sa"];
+function stand(iso){
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  const z = n => String(n).padStart(2,"0");
+  return `Stand: ${TAGE[d.getDay()]}, ${z(d.getDate())}.${z(d.getMonth()+1)}., ${z(d.getHours())}:${z(d.getMinutes())} Uhr`;
+}
+const MARKE = {"zg.":"zurückgezogen","oW":"ohne Wertung","SW":"Sonderwertung"};
+const TREND = {"arrow-up-right":"▲","arrow-down-right":"▼","arrow-right":"–"};
+
+function wappen(z){
+  if (z.logo) return `<img class="logo" src="logos/${esc(z.logo)}.png" alt="" loading="lazy" onerror="this.outerHTML='<span class=ini>${esc(kurz(z.name))}</span>'">`;
+  return `<span class="ini">${esc(kurz(z.name))}</span>`;
+}
+function kurz(n){ return (n||"").replace(/^(JSG|SG|SV|TSV|TuS|TUS|FC|VfL|VFL|TV|SC)\s+/i,"").slice(0,2).toUpperCase(); }
+function zeilenKlasse(z, wir){
+  return [z.team_id===wir?"wir":"", z.aufstieg?"auf":"", z.relegation?"rel":"", z.abstieg?"ab":""].join(" ");
+}
+function nameZelle(z){
+  return `<td class="name"><span class="wap">${wappen(z)}<span>${esc(z.name)}${z.kuerzel?`<span class="marke">${esc(MARKE[z.kuerzel]||z.kuerzel)}</span>`:""}</span></span></td>`;
+}
+function kopf(d){
+  return `<div class="tt-kopf"><span class="tt-staffel">${esc(d.staffel||"Tabelle")}</span><span class="tt-stand">${esc(stand(d.abgerufen))}</span></div>`;
+}
+function fuss(d){
+  const auf = d.zeilen.some(z=>z.aufstieg), rel = d.zeilen.some(z=>z.relegation), ab = d.zeilen.some(z=>z.abstieg);
+  const leg = (auf||rel||ab) ? `<span class="tt-legende">${auf?'<span><i style="background:#1f1f1f"></i>Aufstieg</span>':""}${rel?'<span><i style="background:#6d6d6d"></i>Relegation</span>':""}${ab?'<span><i style="background:#b5b5b5"></i>Abstieg</span>':""}</span>` : "<span></span>";
+  const link = d.staffel_adresse ? `<a href="${esc(d.staffel_adresse)}" target="_blank" rel="noopener">Spielplan und Tabelle bei fussball.de ›</a>` : "";
+  return `<div class="tt-fuss">${leg}${link}</div>`;
+}
+
+// Variante A: alle Spalten, eigene Zeile rot
+function varianteA(d){
+  const r = d.zeilen.map(z => `<tr class="${zeilenKlasse(z,d.team_id)}">
+    <td class="platz">${z.platz}</td><td class="trend sm">${TREND[z.trend]||""}</td>${nameZelle(z)}
+    <td>${z.spiele}</td><td class="sm">${z.g}</td><td class="sm">${z.u}</td><td class="sm">${z.v}</td>
+    <td>${z.tore}:${z.gegentore}</td><td class="sm">${z.diff>0?"+":""}${z.diff}</td><td class="pkt">${z.punkte}</td></tr>`).join("");
+  return `<div class="tt va">${kopf(d)}<table><thead><tr><th>Pl.</th><th class="sm"></th><th class="l">Mannschaft</th><th>Sp.</th><th class="sm">S</th><th class="sm">U</th><th class="sm">N</th><th>Tore</th><th class="sm">Diff.</th><th>Pkt.</th></tr></thead><tbody>${r}</tbody></table>${fuss(d)}</div>`;
+}
+// Variante B: wenige Spalten, eigene Zeile hell mit rotem Balken
+function zeilenB(d, liste){
+  return liste.map(z => z.luecke ? `<tr class="luecke"><td colspan="5">···</td></tr>` : `<tr class="${zeilenKlasse(z,d.team_id)}">
+    <td class="platz">${z.platz}</td>${nameZelle(z)}<td>${z.spiele}</td><td>${z.diff>0?"+":""}${z.diff}</td><td class="pkt">${z.punkte}</td></tr>`).join("");
+}
+function tabelleB(d, liste){
+  return `<table><thead><tr><th>Pl.</th><th class="l">Mannschaft</th><th>Sp.</th><th>Diff.</th><th>Pkt.</th></tr></thead><tbody>${zeilenB(d, liste)}</tbody></table>`;
+}
+function varianteB(d){ return `<div class="tt vb">${kopf(d)}${tabelleB(d, d.zeilen)}${fuss(d)}</div>`; }
+// Variante C: Platz-Kachel und Ausschnitt um die eigene Zeile, ganze Tabelle zum Aufklappen
+function varianteC(d, id){
+  const i = d.zeilen.findIndex(z => z.team_id === d.team_id);
+  const w = d.zeilen[i];
+  const zeigen = new Set([0, i-1, i, i+1, d.zeilen.length-1].filter(k => k >= 0 && k < d.zeilen.length));
+  const aus = []; let vorher = -1;
+  [...zeigen].sort((a,b)=>a-b).forEach(k => { if (vorher >= 0 && k > vorher+1) aus.push({luecke:true}); aus.push(d.zeilen[k]); vorher = k; });
+  return `<div class="tt vb" id="${id}">${kopf(d)}
+    <div class="tt-platz"><div class="gross"><b>${w.platz}.</b><span>von ${d.zeilen.length}</span></div>
+    <div class="werte"><b>${w.punkte} Punkte</b> aus ${w.spiele} Spielen<br>${w.g} Siege · ${w.u} Unentschieden · ${w.v} Niederlagen<br>Tore ${w.tore}:${w.gegentore}</div></div>
+    <div class="tt-teil">${tabelleB(d, aus)}</div>
+    <button class="tt-mehr" onclick="const t=this.previousElementSibling;const ganz=t.dataset.ganz==='1';t.innerHTML=ganz?t.dataset.kurz:t.dataset.lang;t.dataset.ganz=ganz?'0':'1';this.textContent=ganz?'Ganze Tabelle zeigen':'Weniger zeigen';hoehe()">Ganze Tabelle zeigen</button>
+    ${fuss(d)}</div>`;
+}
+
+const VARIANTEN = {
+  a: ["Variante A – Klassisch", "Alle Spalten wie bei fussball.de, unsere Zeile rot hinterlegt. Am Handy werden S/U/N, Differenz und Trend ausgeblendet.", varianteA],
+  b: ["Variante B – Kompakt", "Nur Platz, Spiele, Tordifferenz und Punkte. Unsere Zeile hell mit rotem Balken. Ruhiger, passt gut neben die Spiele.", varianteB],
+  c: ["Variante C – Unser Platz", "Große Platz-Kachel, darunter nur Spitze, unsere Nachbarn und Schluss. Die ganze Tabelle lässt sich aufklappen.", varianteC],
+};
+
+async function laden(m){
+  const r = await fetch(`daten/${m}.json?${Date.now()}`, {cache:"no-store"});
+  if (!r.ok) throw new Error("keine Daten");
+  return r.json();
+}
+function hoehe(){ try { parent.postMessage({tsvTabelle: document.documentElement.scrollHeight}, "*"); } catch(e){} }
+
+async function einbettung(m, v){
+  document.body.classList.add("einbettung");
+  const ziel = document.getElementById("seite");
+  try {
+    const d = await laden(m);
+    ziel.innerHTML = VARIANTEN[v][2](d, "c-"+m);
+    nachC(ziel, d);
+  } catch(e) { ziel.innerHTML = `<div class="tt"><div class="tt-kopf">Tabelle gerade nicht verfügbar</div></div>`; }
+  hoehe(); addEventListener("resize", hoehe);
+}
+function nachC(ziel, d){
+  ziel.querySelectorAll(".tt-teil").forEach(t => { t.dataset.kurz = t.innerHTML; t.dataset.lang = tabelleB(d, d.zeilen); });
+}
+
+async function testseite(m){
+  const ziel = document.getElementById("seite");
+  ziel.innerHTML = `
+    <div class="test-hinweis">Testseite nur für uns: Design und Details der eigenen Tabellen festlegen. Nicht auf der Homepage verlinkt.</div>
+    <div class="test-kopf"><h1>Eigene Tabellen – Testseite</h1><p>Daten automatisch von fussball.de, abgerufen bei GitHub. Mannschaft wählen, drei Varianten vergleichen.</p></div>
+    <div class="test-wahl">${MANNSCHAFTEN.map(([k,n]) => `<button data-m="${k}" class="${k===m?"an":""}">${n}</button>`).join("")}</div>
+    <div class="test-raster" id="raster">lädt …</div>
+    <div class="test-raster" style="grid-template-columns:1fr" id="breit"></div>
+    <div class="test-raster"><div class="test-var"><h2>Am Handy (Variante A)</h2><p class="test-txt">So sieht es auf einem schmalen Bildschirm aus.</p><div class="test-handy"><iframe src="?m=${m}&v=a" title="Handy-Ansicht"></iframe></div></div>
+      <div class="test-var"><h2>Am Handy (Variante B)</h2><p class="test-txt">&nbsp;</p><div class="test-handy"><iframe src="?m=${m}&v=b" title="Handy-Ansicht"></iframe></div></div>
+      <div class="test-var"><h2>Am Handy (Variante C)</h2><p class="test-txt">&nbsp;</p><div class="test-handy"><iframe src="?m=${m}&v=c" title="Handy-Ansicht"></iframe></div></div></div>
+    <div class="test-fragen"><h2>Zu entscheiden</h2>
+      1. Welche Variante (A, B oder C), auf allen Mannschaftsseiten gleich oder z. B. C auf der Fußball-Startseite?<br>
+      2. Unsere Zeile: rot hinterlegt (A) oder hell mit rotem Balken (B/C)?<br>
+      3. Vereinslogos zeigen oder weglassen?<br>
+      4. Auf-, Relegations- und Abstiegsplätze markieren (Striche links in Schwarz, Dunkelgrau, Hellgrau) oder weglassen?<br>
+      5. Trend-Pfeile (▲ ▼) zeigen oder weglassen?<br>
+      6. Hinweis „Stand: …“ oben rechts und Link „Spielplan und Tabelle bei fussball.de“ unten – so lassen?</div>`;
+  ziel.querySelectorAll(".test-wahl button").forEach(b => b.onclick = () => { history.replaceState(null,"","?m="+b.dataset.m+"&test=1"); testseite(b.dataset.m); });
+  try {
+    const d = await laden(m);
+    document.getElementById("raster").innerHTML = Object.entries(VARIANTEN).map(([k,[t,txt,f]]) =>
+      `<div class="test-var"><h2>${t}</h2><p class="test-txt">${txt}</p>${f(d,"c-test-"+k)}</div>`).join("");
+    nachC(document.getElementById("raster"), d);
+    document.getElementById("breit").innerHTML = `<div class="test-var"><h2>Variante A in voller Breite</h2><p class="test-txt" style="min-height:0">So wirkt A am PC, wenn die Tabelle die ganze Breite hat (mit S/U/N, Differenz und Trend).</p>${varianteA(d)}</div>`;
+  } catch(e) { document.getElementById("raster").textContent = "Daten nicht gefunden."; }
+}
+
+const m = MANNSCHAFTEN.some(([k]) => k === Q.get("m")) ? Q.get("m") : "1-herren";
+if (Q.get("v") && VARIANTEN[Q.get("v")]) einbettung(m, Q.get("v")); else testseite(m);
+</script>
+</body></html>
