@@ -64,11 +64,11 @@ Fehlt die eigene Tabelle oder ist sie älter als 8 Tage, zeigt die Seite von sel
 Einbau auf einer Mannschaftsseite (Beispiel 1. Herren, Namen wie in `tabellen/mannschaften.json`):
 
 ```html
-<iframe class="tm-tab-auto" src="https://myhometsv.github.io/fussball-widgets/tabellen/?m=1-herren&amp;v=d" style="height:900px" loading="lazy" title="Tabelle 1. Herren"></iframe>
+<iframe class="tm-tab-auto" src="https://myhometsv.github.io/fussball-widgets/tabellen/?m=1-herren&amp;v=d" style="height:820px" loading="lazy" title="Tabelle 1. Herren"></iframe>
 <script>addEventListener("message",function(e){if(e.origin!=="https://myhometsv.github.io"||!e.data||!e.data.tsvTabelle)return;document.querySelectorAll("iframe.tm-tab-auto").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.ceil(e.data.tsvTabelle)+"px";});});</script>
 ```
 
-Das kleine Skript passt die Höhe an die Tabelle an (Handy und PC). Ohne Skript bleiben 900 px, das reicht für 16 Mannschaften.
+Das kleine Skript passt die Höhe an die Tabelle an (Handy und PC). Ohne Skript bleiben 820 px, das reicht für 16 Mannschaften.
 Namen für `m=`: 1-herren, 2-herren, 3-herren, a-jugend, b-jugend, c1-jugend, c2-jugend, d1-jugend, d2-jugend.
 
 ## Logo-Laufband „Danke an alle, die uns unterstützen“
