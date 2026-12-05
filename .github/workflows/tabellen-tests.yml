@@ -1,0 +1,29 @@
+name: Tabellen testen
+
+# Prueft bei jeder Aenderung am Tabellen-Abruf, ob noch alles richtig gelesen und geprueft wird (Schritt T8).
+# Testdaten: echte Antworten von fussball.de in tabellen/test/roh, dazu nachgestellte Faelle
+# (Staffelwechsel, Pause, Fehler, Stoerung, Nachholen). Es wird nichts bei fussball.de abgerufen.
+# Schlaegt ein Test fehl, schickt GitHub eine Mail an den Konto-Inhaber und die Aenderung ist rot markiert.
+
+on:
+  push:
+    paths:
+      - "tabellen/abruf.py"
+      - "tabellen/mannschaften.json"
+      - "tabellen/test/**"
+      - ".github/workflows/tabellen-tests.yml"
+  pull_request:
+    paths:
+      - "tabellen/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testfaelle ausfuehren
+        run: python3 -m unittest discover -s tabellen/test -v
