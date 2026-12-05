@@ -37,7 +37,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;background:#ece9e5
 .tt .wap{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
 .tt .logo{width:24px;height:24px;object-fit:contain;flex:0 0 24px}
 .tt .ini{width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#ddd;color:#555;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-.tt .trend{font-size:13px;color:#999;width:18px}
+.tt .trend{font-size:13px;color:#999;width:18px;padding-left:0;padding-right:0}
 .tt .marke{display:inline-block;font-size:11px;font-weight:700;background:#ece9e5;color:#555;padding:1px 5px;margin-left:6px;text-transform:uppercase;letter-spacing:.04em}
 .tt tr.auf td:first-child{box-shadow:inset 4px 0 0 #1f1f1f}
 .tt tr.rel td:first-child{box-shadow:inset 4px 0 0 #6d6d6d}
@@ -55,6 +55,17 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;background:#ece9e5
 /* Variante B: kompakt, eigene Zeile hell mit rotem Balken */
 .tt.vb tr.wir td{background:#fdeaec;font-weight:700}
 .tt.vb tr.wir td:first-child{box-shadow:inset 5px 0 0 #e3001b}
+
+/* Variante D (Stefans Mix, 05.12.): Spalten wie A, eigene Zeile wie B, kompakter Platz-Kopf wie C */
+.tt.vd tr.wir td{background:#fdeaec;font-weight:700}
+.tt.vd tr.wir td:first-child{box-shadow:inset 5px 0 0 #e3001b}
+.tt-kurz{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #ece9e5;flex-wrap:wrap}
+.tt-kurz .pl{background:#e3001b;color:#fff;font-weight:700;padding:4px 10px;white-space:nowrap;line-height:1.1}
+.tt-kurz .pl b{font-size:26px;vertical-align:-2px}
+.tt-kurz .pl span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-left:4px}
+.tt-kurz .wt{font-size:15px;line-height:1.35}
+.tt-kurz .wt b{font-size:17px}
+.tt-kurz .wt span{color:#666;white-space:nowrap}
 
 /* Variante C: Ausschnitt mit Platz-Kachel */
 .tt-platz{display:flex;align-items:center;gap:16px;padding:14px}
@@ -148,7 +159,20 @@ function varianteC(d, id){
     ${fuss(d)}</div>`;
 }
 
+// Variante D: kompakter Platz-Kopf, darunter die ganze Tabelle mit allen Spalten
+function platzKurz(d){
+  const w = d.zeilen.find(z => z.team_id === d.team_id);
+  if (!w) return "";
+  return `<div class="tt-kurz"><div class="pl"><b>${w.platz}.</b><span>von ${d.zeilen.length}</span></div>
+    <div class="wt"><b>${w.punkte} Punkte</b> aus ${w.spiele} Spielen<br><span>${w.g} S · ${w.u} U · ${w.v} N · Tore ${w.tore}:${w.gegentore}</span></div></div>`;
+}
+function varianteD(d){
+  return varianteA(d).replace('<div class="tt va">', '<div class="tt vd">').replace('</div><table>', '</div>' + platzKurz(d) + '<table>')
+    .replace(/class="trend sm"/g, 'class="trend"').replace('<th class="sm"></th>', '<th></th>');   // Trend auch am Handy (Stefan, 05.12.)
+}
+
 const VARIANTEN = {
+  d: ["Variante D – Mix", "Alle Spalten wie A mit Trend-Pfeilen, unsere Zeile hellrot mit rotem Balken wie B, oben kompakt unser Platz wie bei C.", varianteD],
   a: ["Variante A – Klassisch", "Alle Spalten wie bei fussball.de, unsere Zeile rot hinterlegt. Am Handy werden S/U/N, Differenz und Trend ausgeblendet.", varianteA],
   b: ["Variante B – Kompakt", "Nur Platz, Spiele, Tordifferenz und Punkte. Unsere Zeile hell mit rotem Balken. Ruhiger, passt gut neben die Spiele.", varianteB],
   c: ["Variante C – Unser Platz", "Große Platz-Kachel, darunter nur Spitze, unsere Nachbarn und Schluss. Die ganze Tabelle lässt sich aufklappen.", varianteC],
@@ -181,22 +205,23 @@ async function testseite(m){
     <div class="test-hinweis">Testseite nur für uns: Design und Details der eigenen Tabellen festlegen. Nicht auf der Homepage verlinkt.</div>
     <div class="test-kopf"><h1>Eigene Tabellen – Testseite</h1><p>Daten automatisch von fussball.de, abgerufen bei GitHub. Mannschaft wählen, drei Varianten vergleichen.</p></div>
     <div class="test-wahl">${MANNSCHAFTEN.map(([k,n]) => `<button data-m="${k}" class="${k===m?"an":""}">${n}</button>`).join("")}</div>
-    <div class="test-raster" id="raster">lädt …</div>
+    <div class="test-raster" style="grid-template-columns:minmax(0,1fr) 410px" id="favorit">lädt …</div>
+    <h2 style="margin:10px 24px 0;font-size:22px">Zum Vergleich: die ersten drei Varianten</h2>
+    <div class="test-raster" id="raster"></div>
     <div class="test-raster" style="grid-template-columns:1fr" id="breit"></div>
     <div class="test-raster"><div class="test-var"><h2>Am Handy (Variante A)</h2><p class="test-txt">So sieht es auf einem schmalen Bildschirm aus.</p><div class="test-handy"><iframe src="?m=${m}&v=a" title="Handy-Ansicht"></iframe></div></div>
       <div class="test-var"><h2>Am Handy (Variante B)</h2><p class="test-txt">&nbsp;</p><div class="test-handy"><iframe src="?m=${m}&v=b" title="Handy-Ansicht"></iframe></div></div>
       <div class="test-var"><h2>Am Handy (Variante C)</h2><p class="test-txt">&nbsp;</p><div class="test-handy"><iframe src="?m=${m}&v=c" title="Handy-Ansicht"></iframe></div></div></div>
-    <div class="test-fragen"><h2>Zu entscheiden</h2>
-      1. Welche Variante (A, B oder C), auf allen Mannschaftsseiten gleich oder z. B. C auf der Fußball-Startseite?<br>
-      2. Unsere Zeile: rot hinterlegt (A) oder hell mit rotem Balken (B/C)?<br>
-      3. Vereinslogos zeigen oder weglassen?<br>
-      4. Auf-, Relegations- und Abstiegsplätze markieren (Striche links in Schwarz, Dunkelgrau, Hellgrau) oder weglassen?<br>
-      5. Trend-Pfeile (▲ ▼) zeigen oder weglassen?<br>
-      6. Hinweis „Stand: …“ oben rechts und Link „Spielplan und Tabelle bei fussball.de“ unten – so lassen?</div>`;
+    <div class="test-fragen"><h2>Festgelegt (05.12.)</h2>
+      Variante D: alle Spalten wie A mit Trend-Pfeilen · unsere Zeile hellrot mit rotem Balken (wie B) · oben kompakt unser Platz (wie C) · Vereinslogos in der Tabelle bleiben, kein zusätzliches Logo im Kopf · „Stand“ oben und Link zu fussball.de unten bleiben.
+      <h2 style="margin-top:14px">Noch offen</h2>
+      Auf-, Relegations- und Abstiegsplätze markieren (Striche links in Schwarz, Dunkelgrau, Hellgrau) oder weglassen?</div>`;
   ziel.querySelectorAll(".test-wahl button").forEach(b => b.onclick = () => { history.replaceState(null,"","?m="+b.dataset.m+"&test=1"); testseite(b.dataset.m); });
   try {
     const d = await laden(m);
-    document.getElementById("raster").innerHTML = Object.entries(VARIANTEN).map(([k,[t,txt,f]]) =>
+    document.getElementById("favorit").innerHTML = `<div class="test-var"><h2>${VARIANTEN.d[0]} (Favorit)</h2><p class="test-txt" style="min-height:0">${VARIANTEN.d[1]}</p>${varianteD(d)}</div>
+      <div class="test-var"><h2>Am Handy</h2><p class="test-txt" style="min-height:0">Variante D auf einem schmalen Bildschirm.</p><div class="test-handy"><iframe src="?m=${m}&v=d" title="Handy-Ansicht Variante D"></iframe></div></div>`;
+    document.getElementById("raster").innerHTML = Object.entries(VARIANTEN).filter(([k]) => k !== "d").map(([k,[t,txt,f]]) =>
       `<div class="test-var"><h2>${t}</h2><p class="test-txt">${txt}</p>${f(d,"c-test-"+k)}</div>`).join("");
     nachC(document.getElementById("raster"), d);
     document.getElementById("breit").innerHTML = `<div class="test-var"><h2>Variante A in voller Breite</h2><p class="test-txt" style="min-height:0">So wirkt A am PC, wenn die Tabelle die ganze Breite hat (mit S/U/N, Differenz und Trend).</p>${varianteA(d)}</div>`;
