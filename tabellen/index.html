@@ -109,6 +109,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;background:#ece9e5
   .tt-platz .gross b{font-size:34px}
 }
 body.einbettung{background:transparent}
+.tt-leer{padding:18px 14px;font-size:15px;color:#444}
 /* Testseite selbst am Handy: eine Spalte, kein Handy-Rahmen (man ist ja schon am Handy) */
 @media (max-width:900px){
   .test-raster{grid-template-columns:1fr!important;padding:16px 12px 28px;gap:20px}
@@ -239,15 +240,65 @@ async function laden(m){
 }
 function hoehe(){ try { parent.postMessage({tsvTabelle: document.documentElement.scrollHeight}, "*"); } catch(e){} }
 
+// ---- Einbettung auf der Homepage mit Rueckfall (T7) ----
+// Die eigene Tabelle erscheint nur, wenn sie bestaetigt ist: zuletzt erfolgreich geholt oder in einer Pause
+// (keine laufende Meisterschaft) geprueft, und das hoechstens ZU_ALT_TAGE her. Sonst zeigt die Seite das
+// offizielle fussball.de-Widget (Name in mannschaften.json "rueckfall", Nummer in ../widgets.json) und,
+// falls auch das nicht geht, einen Knopf zur Mannschaft bei fussball.de.
+// Test: ?m=1-herren&v=d&rueckfall=1 zeigt den Rueckfall erzwungen.
+const ZU_ALT_TAGE = 8;     // montags werden alle Tabellen geholt, abends wird Verpasstes nachgeholt
+async function json(url){
+  const r = await fetch(`${url}?${Date.now()}`, {cache:"no-store"});
+  if (!r.ok) throw new Error(url);
+  return r.json();
+}
+function eigeneZeigen(d, st){
+  if (Q.get("rueckfall") === "1") return [false, "erzwungen (Test)"];
+  if (!d || !Array.isArray(d.zeilen) || !d.zeilen.some(z => z.team_id === d.team_id)) return [false, "keine Daten"];
+  const zeit = (st && st.bestaetigt) || d.abgerufen;
+  const alter = (Date.now() - new Date(zeit).getTime()) / 864e5;
+  if (!(alter <= ZU_ALT_TAGE)) return [false, `zuletzt bestätigt vor ${Math.floor(alter)} Tagen`];
+  return [true, st && st.fehler ? "Abruf hakt, letzte gute Tabelle" : "aktuell"];
+}
+function beobachteHoehe(){
+  hoehe(); addEventListener("resize", hoehe);
+  try { new ResizeObserver(hoehe).observe(document.body); } catch(e) {}
+}
+function knopfKarte(m, d, liste){
+  const team = (d && d.team_id) || (liste && liste.mannschaften && liste.mannschaften[m] && liste.mannschaften[m].team_id);
+  const ziel = team ? `https://www.fussball.de/mannschaft/-/team-id/${encodeURIComponent(team)}` : "https://www.fussball.de";
+  const name = (MANNSCHAFTEN.find(([k]) => k === m) || [m, m])[1];
+  return `<div class="tt vd"><div class="tt-kopf"><span class="tt-staffel">Tabelle ${esc(name)}</span></div>
+    <div class="tt-leer">Die aktuelle Tabelle findest du direkt bei fussball.de.</div>
+    <div class="tt-fuss"><span></span><a href="${esc(ziel)}" target="_blank" rel="noopener">Spielplan und Tabelle bei fussball.de ›</a></div></div>`;
+}
+function rueckfall(ziel, m, d, liste, widgets){
+  const name = liste && liste.mannschaften && liste.mannschaften[m] && liste.mannschaften[m].rueckfall;
+  const w = name && widgets && widgets.widgets && widgets.widgets[name];
+  if (!w || !/^[0-9a-f-]{36}$/i.test(w.id || "")) { ziel.innerHTML = knopfKarte(m, d, liste); return; }
+  ziel.innerHTML = `<div class="fussballde_widget" data-id="${esc(w.id)}" data-type="${esc(w.type || "table")}" style="width:100%"></div>`;
+  const s = document.createElement("script");
+  s.src = "https://www.fussball.de/widgets.js";
+  s.onerror = () => { ziel.innerHTML = knopfKarte(m, d, liste); hoehe(); };
+  document.body.appendChild(s);
+}
 async function einbettung(m, v){
   document.body.classList.add("einbettung");
   const ziel = document.getElementById("seite");
-  try {
-    const d = await laden(m);
-    ziel.innerHTML = VARIANTEN[v][2](d, "c-"+m);
-    nachC(ziel, d);
-  } catch(e) { ziel.innerHTML = `<div class="tt"><div class="tt-kopf">Tabelle gerade nicht verfügbar</div></div>`; }
-  hoehe(); addEventListener("resize", hoehe);
+  const [d, status, liste, widgets] = (await Promise.allSettled([
+    json(`daten/${m}.json`), json("status.json"), json("mannschaften.json"), json("../widgets.json")
+  ])).map(x => x.status === "fulfilled" ? x.value : null);
+  const st = status && status.mannschaften && status.mannschaften[m];
+  const [ja, grund] = eigeneZeigen(d, st);
+  document.body.dataset.quelle = ja ? "eigene" : "rueckfall";
+  document.body.dataset.grund = grund;
+  if (ja) {
+    try { ziel.innerHTML = VARIANTEN[v][2](d, "c-"+m); nachC(ziel, d); }
+    catch(e) { rueckfall(ziel, m, d, liste, widgets); }
+  } else {
+    rueckfall(ziel, m, d, liste, widgets);
+  }
+  beobachteHoehe();
 }
 function nachC(ziel, d){
   ziel.querySelectorAll(".tt-teil").forEach(t => { t.dataset.kurz = t.innerHTML; t.dataset.lang = tabelleB(d, d.zeilen); });
@@ -270,8 +321,10 @@ async function testseite(m){
       <div class="test-var"><h2>Am Handy (Variante C)</h2><p class="test-txt">&nbsp;</p><div class="test-handy"><iframe src="?m=${m}&v=c&t=${Date.now()}" title="Handy-Ansicht"></iframe></div></div></div>
     <div class="test-fragen"><h2>Festgelegt (05.12.)</h2>
       Variante D: alle Spalten wie A mit Trend-Pfeilen · unsere Zeile hellrot mit rotem Balken (wie B) · oben die Tabellenplatz-Kachel (Idee 2: „Tabellenplatz“, groß die Zahl, klein „/ 16“) · Vereinslogos in der Tabelle bleiben, kein zusätzliches Logo im Kopf · „Stand“ oben und Link zu fussball.de unten bleiben.
-      <h2 style="margin-top:14px">Noch offen</h2>
-      Auf-, Relegations- und Abstiegsplätze markieren (Striche links in Schwarz, Dunkelgrau, Hellgrau) oder weglassen?</div>`;
+      Auf-, Relegations- und Abstiegsplätze bleiben markiert (Striche links in Schwarz, Dunkelgrau, Hellgrau, Stefan 05.12.).
+      <h2 style="margin-top:14px">Rückfall (T7)</h2>
+      Ist die eigene Tabelle älter als ${ZU_ALT_TAGE} Tage oder fehlt sie, zeigt die Seite von selbst das offizielle fussball.de-Widget, notfalls einen Knopf zu fussball.de.
+      Ansehen: <a href="?m=${m}&v=d&rueckfall=1" target="_blank">Rückfall mit Widget ›</a></div>`;
   ziel.querySelectorAll(".test-wahl button").forEach(b => b.onclick = () => { history.replaceState(null,"","?m="+b.dataset.m+"&test=1"); testseite(b.dataset.m); });
   try {
     const d = await laden(m);
