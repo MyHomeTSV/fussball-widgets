@@ -1,0 +1,51 @@
+name: Tabellen holen
+
+on:
+  schedule:
+    - cron: "47 21 * * *"   # jeden Abend ca. 22:47 Uhr (Sommerzeit 23:47). Montags werden alle Mannschaften geholt, sonst nur die mit Punktspiel gestern/heute.
+  workflow_dispatch:         # von Hand starten: Actions > Tabellen holen > Run workflow
+    inputs:
+      modus:
+        description: "auto = montags alle, sonst nur mit Punktspiel"
+        type: choice
+        options: [auto, abend, alle]
+        default: auto
+      roh:
+        description: "Original-Antworten als Testdaten speichern"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tabellen
+  cancel-in-progress: false
+
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tabellen bei fussball.de abrufen
+        run: |
+          python3 tabellen/abruf.py --modus "${{ inputs.modus || 'auto' }}" ${{ inputs.roh && '--roh' || '' }}
+
+      - name: Aenderungen speichern
+        if: always()   # auch nach einem Fehler: status.json soll den Fehler festhalten
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tabellen/daten tabellen/status.json tabellen/test/roh 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nichts Neues."
+            exit 0
+          fi
+          git commit -m "Tabellen aktualisiert"
+          # Die anderen Ablaeufe schreiben ins selbe Projekt: bei Ueberschneidung neu aufsetzen und noch einmal
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

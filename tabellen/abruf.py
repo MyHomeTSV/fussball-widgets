@@ -1,0 +1,310 @@
+"""Holt die Tabellen unserer Mannschaften von fussball.de (eigene Tabellen auf der Homepage).
+
+Laeuft automatisch bei GitHub (.github/workflows/tabellen.yml), jeden Abend.
+  - abends:   nur Mannschaften, die gestern oder heute ein Punktspiel hatten
+  - montags:  alle Mannschaften (faengt nachtraegliche Wertungen und neue Staffeln ab)
+
+Grundlage ist allein die Mannschaftsnummer (team_id) aus tabellen/mannschaften.json.
+Saison und Staffel stehen nirgends fest: fussball.de liefert zur Mannschaft die aktuelle Tabelle.
+Ergebnisse und Anstosszeiten sind bei fussball.de verschluesselt, die Tabellenzahlen nicht.
+
+Schreibt:
+  tabellen/daten/<name>.json  - die Tabelle je Mannschaft (nur wenn sie gelesen werden konnte)
+  tabellen/status.json        - wann zuletzt versucht, wann zuletzt geklappt, welcher Fehler
+
+Klappt etwas nicht, bleibt die letzte gute Tabelle stehen.
+
+Aufruf:  python3 tabellen/abruf.py [--modus auto|abend|alle] [--nur NAME] [--roh]
+  --roh  speichert zusaetzlich die Original-Antworten unter tabellen/test/roh/ (fuer Testfaelle)
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+from html.parser import HTMLParser
+from zoneinfo import ZoneInfo
+
+BASIS = "https://www.fussball.de"
+ZEITZONE = ZoneInfo("Europe/Berlin")
+PAUSE = 3                 # Sekunden zwischen zwei Abrufen (hoeflich bleiben)
+WARTEN = [10, 30]         # Wartezeit vor dem 2. und 3. Versuch
+KOPF = {
+    "User-Agent": "Mozilla/5.0 (TSV Grossenkneten Homepage; Tabellen)",
+    "Accept": "application/json, text/html;q=0.9",
+    "Accept-Language": "de-DE,de;q=0.9",
+}
+
+ORDNER = os.path.dirname(os.path.abspath(__file__))
+LISTE = os.path.join(ORDNER, "mannschaften.json")
+DATEN = os.path.join(ORDNER, "daten")
+STATUS = os.path.join(ORDNER, "status.json")
+ROH = os.path.join(ORDNER, "test", "roh")
+
+
+# ---------------------------------------------------------------- fussball.de abfragen
+
+def laden(url):
+    """Holt eine Adresse, bis zu drei Versuche. Wirft den letzten Fehler weiter."""
+    letzter = None
+    for i in range(len(WARTEN) + 1):
+        try:
+            req = urllib.request.Request(url, headers=KOPF)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode("utf-8")
+        except Exception as fehler:
+            letzter = fehler
+            if i < len(WARTEN):
+                time.sleep(WARTEN[i])
+    raise letzter
+
+
+def mannschaften_mit_punktspiel(verein_id, heute):
+    """team_ids aller Mannschaften des Vereins mit Punktspiel gestern oder heute.
+
+    Eine Abfrage fuer den ganzen Verein (Vereinsspielplan, nur Meisterschaftsspiele)."""
+    von = (heute - dt.timedelta(days=1)).isoformat()
+    bis = heute.isoformat()
+    ids = set()
+    offset = 0
+    for _ in range(10):
+        url = (f"{BASIS}/ajax.club.matchplan/-/id/{verein_id}/mime-type/JSON/mode/PAGE/show-filter/false"
+               f"/max/100/datum-von/{von}/datum-bis/{bis}/match-type/1/offset/{offset}")
+        antwort = json.loads(laden(url))
+        if not antwort.get("success"):
+            raise RuntimeError("fussball.de meldet keinen Erfolg (success=false)")
+        ids.update(re.findall(r"/team-id/([0-9A-Z]+)", antwort.get("html") or ""))
+        if antwort.get("final", True):
+            break
+        offset += 100
+        time.sleep(PAUSE)
+    return ids
+
+
+def tabelle_holen(team_id):
+    return laden(f"{BASIS}/ajax.team.table/-/team-id/{team_id}")
+
+
+# ---------------------------------------------------------------- Tabelle lesen
+
+class TabellenLeser(HTMLParser):
+    """Liest die Zeilen der Tabelle aus der Antwort von fussball.de (nur Standardbibliothek)."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.zeilen = []
+        self.staffel_id = ""
+        self.zeile = None      # aktuelle Zeile
+        self.zelle = None      # aktuelle Zelle
+        self.im_namen = False
+        self.tiefe_namen = 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        klassen = (a.get("class") or "").split()
+        if tag == "a" and a.get("href"):
+            m = re.search(r"/staffel/([0-9A-Z]+-G)", a["href"])
+            if m and not self.staffel_id:
+                self.staffel_id = m.group(1)
+        if tag == "tr":
+            self.zeile = {"klassen": klassen, "zellen": [], "kopf": "thead" in klassen}
+        elif self.zeile is None:
+            return
+        elif tag in ("td", "th"):
+            self.zelle = {"klassen": klassen, "text": "", "href": "", "bild": "", "symbol": ""}
+            self.zeile["zellen"].append(self.zelle)
+        elif self.zelle is not None:
+            if tag == "a" and a.get("href") and not self.zelle["href"]:
+                self.zelle["href"] = a["href"]
+            elif tag == "img" and a.get("src") and not self.zelle["bild"]:
+                self.zelle["bild"] = a["src"]
+            elif tag == "span" and not self.zelle["symbol"]:
+                s = [k for k in klassen if k.startswith("icon-")]
+                if s:
+                    self.zelle["symbol"] = s[0][5:]
+            if tag == "div" and "club-name" in klassen:
+                self.im_namen = True
+                self.zelle["name"] = ""
+
+    def handle_endtag(self, tag):
+        if tag == "div" and self.im_namen:
+            self.im_namen = False
+        elif tag in ("td", "th"):
+            self.zelle = None
+        elif tag == "tr" and self.zeile is not None:
+            if not self.zeile["kopf"] and self.zeile["zellen"]:
+                self.zeilen.append(self.zeile)
+            self.zeile = None
+            self.zelle = None
+
+    def handle_data(self, data):
+        if self.zelle is not None:
+            self.zelle["text"] += data
+            if self.im_namen:
+                self.zelle["name"] = self.zelle.get("name", "") + data
+
+
+def sauber(t):
+    t = (t or "").replace("​", "").replace("\xa0", " ")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def zahl(t):
+    t = sauber(t)
+    return int(t) if re.fullmatch(r"-?\d+", t) else None
+
+
+KUERZEL = re.compile(r"\s+(oW|zg\.|SW)$")
+
+
+def tabelle_lesen(html):
+    """Macht aus der Antwort eine Liste von Zeilen. Liefert (staffel_id, zeilen)."""
+    leser = TabellenLeser()
+    leser.feed(html)
+    zeilen = []
+    for z in leser.zeilen:
+        c = z["zellen"]
+        if len(c) < 10:
+            continue
+        name = sauber(c[2].get("name") or c[2]["text"])
+        kuerzel = ""
+        m = KUERZEL.search(name)
+        if m:
+            kuerzel, name = m.group(1), name[:m.start()].strip()
+        team = re.search(r"/team-id/([0-9A-Z]+)", c[2]["href"])
+        logo = re.search(r"/id/([0-9A-Z]+)", c[2]["bild"])
+        tore = re.fullmatch(r"(\d+)\s*:\s*(\d+)", sauber(c[7]["text"]))
+        zeilen.append({
+            "platz": zahl(sauber(c[1]["text"]).rstrip(".")),
+            "name": name,
+            "kuerzel": kuerzel,
+            "team_id": team.group(1) if team else "",
+            "logo": logo.group(1) if logo else "",
+            "spiele": zahl(c[3]["text"]),
+            "g": zahl(c[4]["text"]),
+            "u": zahl(c[5]["text"]),
+            "v": zahl(c[6]["text"]),
+            "tore": tore.group(1) if tore else None,
+            "gegentore": tore.group(2) if tore else None,
+            "diff": zahl(c[8]["text"]),
+            "punkte": zahl(c[9]["text"]),
+            "trend": c[0]["symbol"],
+            "aufstieg": "row-promotion" in z["klassen"],
+            "abstieg": "row-relegation" in z["klassen"],
+            "eigene": "own" in z["klassen"],
+        })
+    for z in zeilen:
+        for k in ("tore", "gegentore"):
+            z[k] = int(z[k]) if z[k] is not None else None
+    return leser.staffel_id, zeilen
+
+
+# ---------------------------------------------------------------- Dateien
+
+def json_lesen(pfad, leer):
+    try:
+        with open(pfad, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return leer
+
+
+def json_schreiben(pfad, daten):
+    os.makedirs(os.path.dirname(pfad), exist_ok=True)
+    tmp = pfad + ".neu"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(daten, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    os.replace(tmp, pfad)   # erst komplett schreiben, dann austauschen: nie eine halbe Datei
+
+
+# ---------------------------------------------------------------- Ablauf
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--modus", choices=["auto", "abend", "alle"], default="auto")
+    ap.add_argument("--nur", help="nur diese Mannschaft (Name aus mannschaften.json)")
+    ap.add_argument("--roh", action="store_true", help="Original-Antworten fuer Testfaelle speichern")
+    args = ap.parse_args()
+
+    jetzt = dt.datetime.now(ZEITZONE)
+    heute = jetzt.date()
+    liste = json_lesen(LISTE, None)
+    if not liste:
+        print("mannschaften.json fehlt oder ist kaputt")
+        return 1
+    mannschaften = liste["mannschaften"]
+
+    modus = args.modus
+    if modus == "auto":
+        modus = "alle" if heute.weekday() == 0 else "abend"   # montags alle
+
+    status = json_lesen(STATUS, {})
+    status.setdefault("mannschaften", {})
+    lauf = {"zeit": jetzt.isoformat(timespec="seconds"), "modus": modus, "fehler": ""}
+
+    if args.nur:
+        auswahl = [args.nur]
+    elif modus == "alle":
+        auswahl = list(mannschaften)
+    else:
+        try:
+            gespielt = mannschaften_mit_punktspiel(liste["verein_id"], heute)
+            auswahl = [k for k, m in mannschaften.items() if m["team_id"] in gespielt]
+            lauf["punktspiele"] = auswahl
+        except Exception as fehler:
+            # Spielplan nicht lesbar: lieber alle holen als eine Tabelle verpassen
+            lauf["fehler"] = f"Spielplan nicht lesbar ({fehler}), deshalb alle Mannschaften geholt"
+            auswahl = list(mannschaften)
+        time.sleep(PAUSE)
+
+    print(f"{jetzt:%d.%m.%Y %H:%M} Modus {modus}: {len(auswahl)} Mannschaft(en) {', '.join(auswahl) or '-'}")
+
+    ok = fehler_anzahl = 0
+    for i, schluessel in enumerate(auswahl):
+        m = mannschaften[schluessel]
+        st = status["mannschaften"].setdefault(schluessel, {})
+        st["letzter_versuch"] = jetzt.isoformat(timespec="seconds")
+        if i:
+            time.sleep(PAUSE)
+        try:
+            html = tabelle_holen(m["team_id"])
+            if args.roh:
+                os.makedirs(ROH, exist_ok=True)
+                with open(os.path.join(ROH, f"{schluessel}.html"), "w", encoding="utf-8") as f:
+                    f.write(html)
+            staffel_id, zeilen = tabelle_lesen(html)
+            eigene = [z for z in zeilen if z["team_id"] == m["team_id"]]
+            if not zeilen:
+                raise RuntimeError("keine Tabelle in der Antwort")
+            if len(eigene) != 1:
+                raise RuntimeError("unsere Mannschaft steht nicht in der Tabelle")
+            json_schreiben(os.path.join(DATEN, f"{schluessel}.json"), {
+                "mannschaft": m["name"],
+                "team_id": m["team_id"],
+                "staffel_id": staffel_id,
+                "abgerufen": jetzt.isoformat(timespec="seconds"),
+                "zeilen": zeilen,
+            })
+            st["letzter_erfolg"] = jetzt.isoformat(timespec="seconds")
+            st["fehler"] = ""
+            ok += 1
+            print(f"  ok      {m['name']}: {len(zeilen)} Mannschaften, Platz {eigene[0]['platz']}")
+        except Exception as fehler:
+            st["fehler"] = str(fehler)[:300]
+            fehler_anzahl += 1
+            print(f"  FEHLER  {m['name']}: {fehler}")
+
+    lauf["ok"], lauf["fehlgeschlagen"] = ok, fehler_anzahl
+    status["letzter_lauf"] = lauf
+    json_schreiben(STATUS, status)
+    print(f"fertig: {ok} ok, {fehler_anzahl} Fehler")
+    # Nur wenn gar nichts geklappt hat, gilt der Lauf als gescheitert (dann meldet auch GitHub)
+    return 1 if auswahl and ok == 0 else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
