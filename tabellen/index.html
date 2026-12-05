@@ -239,7 +239,8 @@ async function laden(m){
   if (!r.ok) throw new Error("keine Daten");
   return r.json();
 }
-function hoehe(){ try { parent.postMessage({tsvTabelle: document.documentElement.scrollHeight}, "*"); } catch(e){} }
+// Hoehe fuer die Homepage: die des Inhalts, nicht des Fensters (scrollHeight waere nie kleiner als der iframe selbst)
+function hoehe(){ try { const s = document.getElementById("seite"); parent.postMessage({tsvTabelle: Math.ceil(s.getBoundingClientRect().height)}, "*"); } catch(e){} }
 
 // ---- Einbettung auf der Homepage mit Rueckfall (T7) ----
 // Die eigene Tabelle erscheint nur, wenn sie bestaetigt ist: zuletzt erfolgreich geholt oder in einer Pause
@@ -263,7 +264,7 @@ function eigeneZeigen(d, st){
 }
 function beobachteHoehe(){
   hoehe(); addEventListener("resize", hoehe);
-  try { new ResizeObserver(hoehe).observe(document.body); } catch(e) {}
+  try { new ResizeObserver(hoehe).observe(document.getElementById("seite")); } catch(e) {}
 }
 function knopfKarte(m, d, liste){
   const team = (d && d.team_id) || (liste && liste.mannschaften && liste.mannschaften[m] && liste.mannschaften[m].team_id);
