@@ -203,8 +203,8 @@ function platzKurz(d){
     <div class="wt"><b>${w.punkte} Punkte</b> aus ${w.spiele} Spielen<br><span>${w.g} S · ${w.u} U · ${w.v} N · Tore ${w.tore}:${w.gegentore}</span></div></div>`;
 }
 function varianteD(d, kopfHtml){
-  // Kopf mit unserem Platz: Idee 2 "Tabellenplatz-Kachel" (Stefan, 05.12.)
-  kopfHtml = kopfHtml || KOEPFE.k2[2](d);
+  // Ohne Tabellenplatz-Kachel: doppelt zur hellroten eigenen Zeile (Stefan, 06.12.). Die Koepfe bleiben nur zum Vergleich auf der Testseite.
+  kopfHtml = kopfHtml || "";
   return varianteA(d).replace('<div class="tt va">', '<div class="tt vd">').replace('</div><table>', '</div>' + kopfHtml + '<table>')
     .replace(/class="trend sm"/g, 'class="trend"').replace('<th class="sm"></th>', '<th></th>');   // Trend auch am Handy (Stefan, 05.12.)
 }
@@ -228,7 +228,7 @@ const KOEPFE = {
 function varianteDmit(d, k){ return varianteD(d, KOEPFE[k][2](d)); }
 
 const VARIANTEN = {
-  d: ["Variante D – Mix", "Alle Spalten wie A mit Trend-Pfeilen, unsere Zeile hellrot mit rotem Balken wie B, oben die Tabellenplatz-Kachel (Idee 2).", d => varianteD(d)],
+  d: ["Variante D – Mix", "Alle Spalten wie A mit Trend-Pfeilen, unsere Zeile hellrot mit rotem Balken wie B. Ohne Tabellenplatz-Kachel (Stefan, 06.12.).", d => varianteD(d)],
   a: ["Variante A – Klassisch", "Alle Spalten wie bei fussball.de, unsere Zeile rot hinterlegt. Am Handy werden S/U/N, Differenz und Trend ausgeblendet.", varianteA],
   b: ["Variante B – Kompakt", "Nur Platz, Spiele, Tordifferenz und Punkte. Unsere Zeile hell mit rotem Balken. Ruhiger, passt gut neben die Spiele.", varianteB],
   c: ["Variante C – Unser Platz", "Große Platz-Kachel, darunter nur Spitze, unsere Nachbarn und Schluss. Die ganze Tabelle lässt sich aufklappen.", varianteC],
@@ -313,7 +313,7 @@ async function testseite(m){
     <div class="test-kopf"><h1>Eigene Tabellen – Testseite</h1><p>Daten automatisch von fussball.de, abgerufen bei GitHub. Mannschaft wählen, drei Varianten vergleichen.</p></div>
     <div class="test-wahl">${MANNSCHAFTEN.map(([k,n]) => `<button data-m="${k}" class="${k===m?"an":""}">${n}</button>`).join("")}</div>
     <div class="test-raster" style="grid-template-columns:minmax(0,1fr) 410px" id="favorit">lädt …</div>
-    <h2 style="margin:20px 24px 0;font-size:22px">Zum Vergleich: drei Ideen für den Kopf (gewählt: Idee 2)</h2>
+    <h2 style="margin:20px 24px 0;font-size:22px">Zum Vergleich: drei Ideen für einen Kopf (am 06.12. verworfen)</h2>
     <div class="test-raster" id="koepfe">lädt …</div>
     <h2 style="margin:10px 24px 0;font-size:22px">Zum Vergleich: die ersten drei Varianten</h2>
     <div class="test-raster" id="raster"></div>
@@ -322,7 +322,7 @@ async function testseite(m){
       <div class="test-var"><h2>Am Handy (Variante B)</h2><p class="test-txt">&nbsp;</p><div class="test-handy"><iframe src="?m=${m}&v=b&t=${Date.now()}" title="Handy-Ansicht"></iframe></div></div>
       <div class="test-var"><h2>Am Handy (Variante C)</h2><p class="test-txt">&nbsp;</p><div class="test-handy"><iframe src="?m=${m}&v=c&t=${Date.now()}" title="Handy-Ansicht"></iframe></div></div></div>
     <div class="test-fragen"><h2>Festgelegt (05.12.)</h2>
-      Variante D: alle Spalten wie A mit Trend-Pfeilen · unsere Zeile hellrot mit rotem Balken (wie B) · oben die Tabellenplatz-Kachel (Idee 2: „Tabellenplatz“, groß die Zahl, klein „/ 16“) · Vereinslogos in der Tabelle bleiben, kein zusätzliches Logo im Kopf · „Stand“ oben und Link zu fussball.de unten bleiben.
+      Variante D: alle Spalten wie A mit Trend-Pfeilen · unsere Zeile hellrot mit rotem Balken (wie B) · keine Tabellenplatz-Kachel mehr (doppelt zur eigenen Zeile, Stefan 06.12.) · Vereinslogos in der Tabelle bleiben, kein zusätzliches Logo im Kopf · „Stand“ oben und Link zu fussball.de unten bleiben.
       Auf-, Relegations- und Abstiegsplätze bleiben markiert (Striche links in Schwarz, Dunkelgrau, Hellgrau, Stefan 05.12.).
       <h2 style="margin-top:14px">Rückfall (T7)</h2>
       Ist die eigene Tabelle älter als ${ZU_ALT_TAGE} Tage oder fehlt sie, zeigt die Seite von selbst das offizielle fussball.de-Widget, notfalls einen Knopf zu fussball.de.
