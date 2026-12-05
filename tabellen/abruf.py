@@ -11,7 +11,7 @@ Ergebnisse und Anstosszeiten sind bei fussball.de verschluesselt, die Tabellenza
 Schreibt:
   tabellen/daten/<name>.json  - die Tabelle je Mannschaft (nur wenn sie gelesen werden konnte)
   tabellen/status.json        - wann zuletzt versucht, wann zuletzt geklappt, welcher Fehler
-  tabellen/logos/<id>.png     - Vereinslogos (nur einmal geladen, danach aus dem Zwischenspeicher)
+  tabellen/logos/<id>.png     - Vereinslogos (neue sofort, vorhandene einmal je Saison neu geladen)
 
 Klappt etwas nicht, bleibt die letzte gute Tabelle stehen.
 
@@ -392,15 +392,22 @@ def json_schreiben(pfad, daten):
 
 # ---------------------------------------------------------------- Logos
 
-def logos_holen(zeilen):
-    """Laedt fehlende Vereinslogos einmal herunter. Die Seite zeigt sie dann von GitHub, nicht von fussball.de."""
+def logos_holen(zeilen, saison):
+    """Laedt Vereinslogos herunter. Die Seite zeigt sie dann von GitHub, nicht von fussball.de.
+
+    Neues Logo (neuer Gegner, neue Staffel, neue Mannschaft): sofort laden.
+    Vorhandenes Logo: einmal je Saison neu laden, falls ein Verein sein Wappen geaendert hat.
+    Welches Logo in welcher Saison zuletzt geladen wurde, steht in logos/stand.json."""
     os.makedirs(LOGOS, exist_ok=True)
+    stand_pfad = os.path.join(LOGOS, "stand.json")
+    stand = json_lesen(stand_pfad, {})
+    geaendert = False
     for z in zeilen:
         vid = z.get("logo")
         if not vid or not re.fullmatch(r"[0-9A-Z]+", vid):
             continue
         datei = os.path.join(LOGOS, vid + ".png")
-        if os.path.exists(datei):
+        if os.path.exists(datei) and (not saison or stand.get(vid) == saison):
             continue
         try:
             time.sleep(1)
@@ -408,10 +415,18 @@ def logos_holen(zeilen):
             with urllib.request.urlopen(req, timeout=60) as r:
                 inhalt = r.read()
             if inhalt[:8] == b"\x89PNG\r\n\x1a\n" or inhalt[:3] == b"\xff\xd8\xff":
-                with open(datei, "wb") as f:
-                    f.write(inhalt)
-        except Exception as fehler:   # kein Logo ist kein Beinbruch: die Seite zeigt dann Initialen
+                alt = open(datei, "rb").read() if os.path.exists(datei) else None
+                if inhalt != alt:
+                    with open(datei, "wb") as f:
+                        f.write(inhalt)
+                    print("  Logo", "erneuert:" if alt else "neu:", z.get("name"))
+                if saison:
+                    stand[vid] = saison
+                    geaendert = True
+        except Exception as fehler:   # kein Logo ist kein Beinbruch: die Seite zeigt dann Initialen, naechster Lauf versucht es wieder
             print("  Logo nicht geladen:", vid, fehler)
+    if geaendert:
+        json_schreiben(stand_pfad, stand)
 
 
 # ---------------------------------------------------------------- Ablauf
@@ -490,7 +505,7 @@ def main():
             })
             st["hinweise"] = hinweise
             st.pop("hinweis", None)
-            logos_holen(zeilen)
+            logos_holen(zeilen, wettbewerb["saison"] if wettbewerb else "")
             st["letzter_erfolg"] = jetzt.isoformat(timespec="seconds")
             st["fehler"] = ""
             ok += 1
