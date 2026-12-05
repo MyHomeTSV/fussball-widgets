@@ -12,7 +12,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;background:#ece9e5
 .test-wahl{display:flex;flex-wrap:wrap;gap:8px;padding:16px 24px 0}
 .test-wahl button{font:inherit;font-size:15px;font-weight:700;border:2px solid #e3001b;background:#fff;color:#e3001b;padding:6px 12px;cursor:pointer}
 .test-wahl button.an{background:#e3001b;color:#fff}
-.test-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:24px;padding:20px 24px 40px;align-items:start}
+.test-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:24px;padding:20px 24px 40px;align-items:start}
 .test-var h2{margin:0 0 4px;font-size:20px}
 .test-var .test-txt{font-size:14px;color:#555;margin:0 0 10px;min-height:38px}
 .test-handy{width:390px;max-width:100%;border:10px solid #1f1f1f;border-radius:28px;overflow:hidden;background:#fff}
@@ -75,12 +75,12 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;background:#ece9e5
 .k1 .pl b{font-size:28px}
 .k1 .pl span{font-size:15px;font-weight:400;margin-left:6px}
 .k2{display:flex;align-items:stretch;border-bottom:1px solid #ece9e5}
-.k2 .pl{background:#e3001b;color:#fff;padding:8px 16px;text-align:center;min-width:110px}
-.k2 .pl small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.k2 .pl{background:#e3001b;color:#fff;padding:8px 14px;text-align:center;min-width:110px;flex:0 0 auto}
+.k2 .pl small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
 .k2 .pl b{font-size:34px;line-height:1}
 .k2 .pl span{font-size:16px;opacity:.85}
 .k2 .wt{padding:8px 14px;display:flex;flex-direction:column;justify-content:center;font-size:15px;line-height:1.4}
-.k2 .wt b{font-size:17px}.k2 .wt span{color:#666}
+.k2 .wt b{font-size:17px}.k2 .wt span{color:#666}.k2 .wt span i{font-style:normal;white-space:nowrap}
 .k3{padding:10px 14px 12px;border-bottom:1px solid #ece9e5}
 .k3 .zeile{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .k3 .pl{font-size:20px;font-weight:700}.k3 .pl b{color:#e3001b;font-size:26px}
@@ -109,6 +109,15 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;background:#ece9e5
   .tt-platz .gross b{font-size:34px}
 }
 body.einbettung{background:transparent}
+/* Testseite selbst am Handy: eine Spalte, kein Handy-Rahmen (man ist ja schon am Handy) */
+@media (max-width:900px){
+  .test-raster{grid-template-columns:1fr!important;padding:16px 12px 28px;gap:20px}
+  .test-kopf,.test-hinweis{padding-left:12px;padding-right:12px}
+  .test-wahl{padding:12px 12px 0}
+  .test-kopf h1{font-size:24px}
+  .test-handy-block{display:none}
+  .test-fragen{margin:0 12px 28px}
+}
 </style></head>
 <body>
 <div id="seite"></div>
@@ -207,7 +216,7 @@ const KOEPFE = {
       <div class="wt"><b>${w.punkte} Punkte</b> aus ${w.spiele} Spielen<br><span style="color:#666">${w.g} Siege · ${w.u} Unentschieden · ${w.v} Niederlagen · Tore ${w.tore}:${w.gegentore}</span></div></div>`; }],
   k2: ["Idee 2 – Tabellenplatz-Kachel", "Wie auf vielen Vereins- und Bundesliga-Seiten: kleine Überschrift „Tabellenplatz“, darunter groß 10 und klein /16.",
     d => { const w = wir(d); return `<div class="k2"><div class="pl"><small>Tabellenplatz</small><b>${w.platz}</b><span> / ${d.zeilen.length}</span></div>
-      <div class="wt"><b>${w.punkte} Punkte</b><span>${w.spiele} Spiele · ${w.g} S · ${w.u} U · ${w.v} N · Tore ${w.tore}:${w.gegentore}</span></div></div>`; }],
+      <div class="wt"><b>${w.punkte} Punkte</b><span><i>${w.spiele} Spiele</i> · <i>${w.g} S · ${w.u} U · ${w.v} N</i> · <i>Tore ${w.tore}:${w.gegentore}</i></span></div></div>`; }],
   k3: ["Idee 3 – Platz mit Positionsleiste", "„Platz 10 von 16“ als Text, darunter eine Leiste mit einem Feld je Mannschaft: unser Feld rot. Man sieht sofort, wo wir stehen.",
     d => { const w = wir(d); const felder = d.zeilen.map(z => `<i class="${z.team_id===d.team_id?"wir":z.aufstieg?"auf":z.abstieg?"ab":""}" title="${z.platz}. ${esc(z.name)}"></i>`).join("");
       return `<div class="k3"><div class="zeile"><span class="pl">Platz <b>${w.platz}</b> von ${d.zeilen.length}</span><span class="wt"><b>${w.punkte} Punkte</b> aus ${w.spiele} Spielen</span></div>
@@ -256,9 +265,9 @@ async function testseite(m){
     <h2 style="margin:10px 24px 0;font-size:22px">Zum Vergleich: die ersten drei Varianten</h2>
     <div class="test-raster" id="raster"></div>
     <div class="test-raster" style="grid-template-columns:1fr" id="breit"></div>
-    <div class="test-raster"><div class="test-var"><h2>Am Handy (Variante A)</h2><p class="test-txt">So sieht es auf einem schmalen Bildschirm aus.</p><div class="test-handy"><iframe src="?m=${m}&v=a" title="Handy-Ansicht"></iframe></div></div>
-      <div class="test-var"><h2>Am Handy (Variante B)</h2><p class="test-txt">&nbsp;</p><div class="test-handy"><iframe src="?m=${m}&v=b" title="Handy-Ansicht"></iframe></div></div>
-      <div class="test-var"><h2>Am Handy (Variante C)</h2><p class="test-txt">&nbsp;</p><div class="test-handy"><iframe src="?m=${m}&v=c" title="Handy-Ansicht"></iframe></div></div></div>
+    <div class="test-raster test-handy-block"><div class="test-var"><h2>Am Handy (Variante A)</h2><p class="test-txt">So sieht es auf einem schmalen Bildschirm aus.</p><div class="test-handy"><iframe src="?m=${m}&v=a&t=${Date.now()}" title="Handy-Ansicht"></iframe></div></div>
+      <div class="test-var"><h2>Am Handy (Variante B)</h2><p class="test-txt">&nbsp;</p><div class="test-handy"><iframe src="?m=${m}&v=b&t=${Date.now()}" title="Handy-Ansicht"></iframe></div></div>
+      <div class="test-var"><h2>Am Handy (Variante C)</h2><p class="test-txt">&nbsp;</p><div class="test-handy"><iframe src="?m=${m}&v=c&t=${Date.now()}" title="Handy-Ansicht"></iframe></div></div></div>
     <div class="test-fragen"><h2>Festgelegt (05.12.)</h2>
       Variante D: alle Spalten wie A mit Trend-Pfeilen · unsere Zeile hellrot mit rotem Balken (wie B) · oben die Tabellenplatz-Kachel (Idee 2: „Tabellenplatz“, groß die Zahl, klein „/ 16“) · Vereinslogos in der Tabelle bleiben, kein zusätzliches Logo im Kopf · „Stand“ oben und Link zu fussball.de unten bleiben.
       <h2 style="margin-top:14px">Noch offen</h2>
@@ -270,7 +279,7 @@ async function testseite(m){
       `<div class="test-var"><h2>${titel}</h2><p class="test-txt">${txt}</p><div class="tt vd">${kopf(d)}${f(d)}</div>
        <p class="test-txt" style="margin-top:8px;min-height:0"><a href="?m=${m}&v=${k}" target="_blank">Ganze Tabelle mit diesem Kopf ›</a></p></div>`).join("");
     document.getElementById("favorit").innerHTML = `<div class="test-var"><h2>${VARIANTEN.d[0]} (gewählt)</h2><p class="test-txt" style="min-height:0">${VARIANTEN.d[1]}</p>${varianteD(d)}</div>
-      <div class="test-var"><h2>Am Handy</h2><p class="test-txt" style="min-height:0">Variante D auf einem schmalen Bildschirm.</p><div class="test-handy"><iframe src="?m=${m}&v=d" title="Handy-Ansicht Variante D"></iframe></div></div>`;
+      <div class="test-var test-handy-block"><h2>Am Handy</h2><p class="test-txt" style="min-height:0">Variante D auf einem schmalen Bildschirm.</p><div class="test-handy"><iframe src="?m=${m}&v=d&t=${Date.now()}" title="Handy-Ansicht Variante D"></iframe></div></div>`;
     document.getElementById("raster").innerHTML = Object.entries(VARIANTEN).filter(([k]) => k !== "d").map(([k,[t,txt,f]]) =>
       `<div class="test-var"><h2>${t}</h2><p class="test-txt">${txt}</p>${f(d,"c-test-"+k)}</div>`).join("");
     nachC(document.getElementById("raster"), d);
