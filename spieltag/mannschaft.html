@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TSV Großenkneten – Nächste Spiele</title>
+<!--
+  Nächste Spiele einer Mannschaft für die Mannschaftsseiten (Schritt 4c, S6).
+  Aufruf: https://myhometsv.github.io/fussball-widgets/spieltag/mannschaft.html?m=1-herren
+  m = Name aus tabellen/mannschaften.json (1-herren, 2-herren, 3-herren, a-jugend, b-jugend,
+      c1-jugend, c2-jugend, d1-jugend, d2-jugend).
+
+  Daten: spieltag/je_mannschaft/<m>.json, holt GitHub bei fussball.de (bis 16 Wochen voraus).
+  Diese Seite lädt nichts direkt von fussball.de, außer man schaltet auf "Alle Spiele" um:
+  dann erscheint das offizielle fussball.de-Widget der Mannschaft (widgets.json: <m>-spiele).
+  Ist der Abruf gestört oder älter als 3 Tage, zeigt die Seite von selbst das fussball.de-Widget.
+
+  Höhe und Anzahl: Die Seite meldet ihre Höhe an die Homepage ({tsvSpiele: px}). Die Homepage
+  meldet zurück, wie hoch die Tabelle daneben ist ({tsvPlatz: px}, 0 = Tabelle steht darunter).
+  Dann zeigt die Seite so viele Spiele, wie neben die Tabelle passen, sonst 3.
+  Ohne Skript auf der Homepage: 3 Spiele, feste Höhe des iframes.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:transparent;overflow-x:hidden}
+body{font-family:'Roboto Condensed',Arial,sans-serif;color:#262626}
+*{box-sizing:border-box}
+button{font:inherit;cursor:pointer}
+#seite{background:#fff;container-type:inline-size}
+
+/* Kopf wie bei der Tabelle und bei fussball.de: 52 px, dunkel mit Punktmuster */
+.kopf{height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 10px 0 14px;
+  background:rgb(25,25,30) url(../tabellen/muster.svg) repeat-x 0 calc(100% + 2px)/7px 203px;color:#fff}
+.kopf h2{margin:0;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kopf button{flex:0 0 auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.kopf button:hover,.kopf button:focus-visible{background:#fff;color:#19191e}
+
+/* Liste der Spiele */
+.liste{margin:0;padding:0;list-style:none}
+.sp{display:flex;gap:14px;align-items:stretch;padding:10px 14px;border-bottom:1px solid #ece9e5;color:inherit;text-decoration:none;min-height:92px}
+.liste li:nth-child(even) .sp{background:#f7f5f3}
+a.sp:hover,a.sp:focus-visible{background:#fbeaec!important;outline:none}
+.dat{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid #ece9e5;padding-right:12px;text-align:center}
+.wt{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#777}
+.tg{font-size:19px;font-weight:700;line-height:1.15}
+.rel{margin-top:3px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#e3001b;color:#fff;border-radius:3px;padding:1px 5px}
+.mitte{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.z1{display:flex;align-items:baseline;gap:8px;min-width:0}
+.zeit{font-size:17px;font-weight:700;white-space:nowrap}
+.zeit small{font-weight:400;color:#777;font-size:14px}
+.liga{font-size:14px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.geg{display:flex;align-items:center;gap:8px;min-width:0;font-size:16px;line-height:1.2}
+.vs{font-size:12px;color:#777;text-transform:uppercase;flex:0 0 auto}
+.name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logo{width:26px;height:26px;object-fit:contain;flex:0 0 26px}
+.logo.klein{width:22px;height:22px;flex-basis:22px}
+.ini{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:#e4e1de;color:#555;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.ini.klein{width:22px;height:22px;flex-basis:22px;font-size:9px}
+.logos{display:flex;align-items:center;gap:3px;min-width:0;overflow:hidden}
+.mehr{font-size:13px;color:#777;margin-left:3px;white-space:nowrap}
+.ort{display:flex;align-items:center;gap:8px;min-width:0}
+.marke{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;border-radius:12px;padding:2px 10px 2px 8px;font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap}
+.marke svg{width:13px;height:13px;fill:currentColor}
+.marke.heim{background:#e3001b;color:#fff}
+.marke.aus{background:#19191e;color:#fff}
+.platz{font-size:13px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hinweis{align-self:flex-start;background:#19191e;color:#fff;font-size:12px;font-weight:700;border-radius:3px;padding:1px 6px}
+.sp.faellt .z1,.sp.faellt .geg,.sp.faellt .ort,.sp.faellt .dat{opacity:.45}
+
+/* leer (Pause), Fuß */
+.leer{padding:22px 16px;font-size:16px;line-height:1.4;color:#444}
+.leer b{display:block;font-size:17px;color:#262626;margin-bottom:4px}
+.fuss{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;font-size:14px;color:#777}
+.fuss button{background:none;border:0;padding:0;color:#b20a1e;font-weight:700;font-size:14px}
+
+/* Alle Spiele (fussball.de-Widget) */
+.info{padding:8px 14px;font-size:14px;color:#555;background:#f7f5f3;border-bottom:1px solid #ece9e5}
+#widget iframe{display:block;width:100%;height:800px;border:0}
+
+@container (max-width:520px){
+  .sp{gap:10px;padding:9px 10px;min-height:86px}
+  .dat{flex-basis:50px;padding-right:9px}
+  .tg{font-size:17px}
+  .zeit{font-size:16px}
+  .liga{font-size:13px}
+  .geg{font-size:15px}
+  .kopf{padding-left:10px}
+  .kopf h2{font-size:13px;letter-spacing:.03em}
+  .kopf button{font-size:13px;padding:4px 10px}
+  #widget iframe{height:560px}
+}
+</style>
+</head>
+<body>
+<div id="seite">
+  <div class="kopf"><h2 id="titel">Nächste Spiele</h2><button type="button" id="umschalter" hidden>Alle Spiele ›</button></div>
+  <div id="inhalt"></div>
+</div>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var M = (p.get('m') || '').replace(/[^a-z0-9-]/g, '');
+  var ICON_HEIM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>';
+  var ICON_AUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+  var WT = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+
+  var inhalt = document.getElementById('inhalt'), titel = document.getElementById('titel'), knopf = document.getElementById('umschalter');
+  var daten = null, widgetName = '', modus = 'naechste', platz = 0;
+
+  function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+  function iso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function ausIso(s){ var t = s.split('-'); return new Date(+t[0], +t[1] - 1, +t[2]); }
+  function tt(d){ return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.'; }
+  function kuerzel(name){
+    var w = (name || '').replace(/[^A-Za-zÄÖÜäöüß0-9 ]/g, ' ').split(/\s+/).filter(function(x){ return x && !/^(SV|TSV|TuS|TV|FC|SC|JSG|SG|VfL|VfB|JFV|U\d+|I+V?|\d+)$/i.test(x); });
+    return ((w[0] || '?').charAt(0) + (w[1] || '').charAt(0)).toUpperCase();
+  }
+  function logo(id, name, klein){
+    var k = klein ? ' klein' : '';
+    if (id) return '<img class="logo' + k + '" src="logos/' + esc(id) + '.png" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;ini' + k + '&quot;>' + esc(kuerzel(name)) + '</span>\'">';
+    return '<span class="ini' + k + '" aria-hidden="true">' + esc(kuerzel(name)) + '</span>';
+  }
+
+  // Spiele, die noch kommen: heute zaehlt bis 2 Stunden nach Anpfiff (Turnier: nach dem letzten Spiel)
+  function kommend(t, jetzt){
+    var heute = iso(jetzt);
+    if (t.datum > heute) return true;
+    if (t.datum < heute) return false;
+    var z = (t.turnier && t.bis) || t.zeit;
+    if (!z) return true;
+    var h = z.split(':'), ende = new Date(jetzt); ende.setHours(+h[0] + 2, +h[1], 0, 0);
+    return jetzt < ende;
+  }
+
+  function zeile(t, jetzt){
+    var d = ausIso(t.datum), heute = iso(jetzt), morgen = new Date(jetzt); morgen.setDate(morgen.getDate() + 1);
+    var rel = t.datum === heute ? 'Heute' : t.datum === iso(morgen) ? 'Morgen' : '';
+    var faellt = /^(Abgesagt|Verlegt)/.test(t.status || '');
+    var zeit = t.zeit ? esc(t.zeit) + (t.turnier && t.bis ? ' <small>bis ' + esc(t.bis) + '</small>' : ' <small>Uhr</small>') : '<small>Uhrzeit offen</small>';
+    var liga = (t.wettbewerb || '') + (t.turnier && t.spiele > 1 ? ' · ' + t.spiele + ' Spiele' : '');
+    var h = '<div class="dat"><span class="wt">' + WT[d.getDay()] + '</span><span class="tg">' + tt(d) + '</span>' + (rel ? '<span class="rel">' + rel + '</span>' : '') + '</div><div class="mitte">';
+    if (t.status) h += '<span class="hinweis">' + esc(t.status) + '</span>';
+    h += '<div class="z1"><span class="zeit">' + zeit + '</span><span class="liga" title="' + esc(liga) + '">' + esc(liga) + '</span></div>';
+    if (t.turnier) {
+      var g = t.gegner || [], max = 6;
+      h += '<div class="geg"><span class="vs">gegen</span><span class="logos">';
+      g.slice(0, max).forEach(function(x){ h += '<span title="' + esc(x.name) + '">' + logo(x.logo, x.name, true) + '</span>'; });
+      h += '</span>' + (g.length > max ? '<span class="mehr">+' + (g.length - max) + '</span>' : '') + '</div>';
+    } else {
+      h += '<div class="geg"><span class="vs">gegen</span>' + logo(t.gegner.logo, t.gegner.name) + '<span class="name" title="' + esc(t.gegner.name) + '">' + esc(t.gegner.name) + '</span></div>';
+    }
+    var ok = t.ort_kennzeichen || {}, teile = (t.ort || '').split(', ');
+    var ortKurz = teile.length > 1 ? teile.slice(0, -1).join(', ') : '';
+    h += '<div class="ort"><span class="marke ' + (ok.heim ? 'heim' : 'aus') + '">' + (ok.heim ? ICON_HEIM : ICON_AUS) + '<span>' + esc(ok.text || (ok.heim ? 'Heimspiel' : 'Auswärts')) + '</span></span>' +
+         (ortKurz ? '<span class="platz" title="' + esc(t.ort) + '">' + esc(ortKurz) + '</span>' : '') + '</div></div>';
+    var cls = 'sp' + (faellt ? ' faellt' : '');
+    var tit = esc((t.turnier ? (t.wettbewerb || 'Turnier') : 'gegen ' + t.gegner.name) + (t.ort ? ', ' + t.ort : ''));
+    if (/^https:\/\/www\.fussball\.de\//.test(t.link || '')) return '<li><a class="' + cls + '" href="' + esc(t.link) + '" target="_blank" rel="noopener" title="' + tit + ' (Spiel bei fussball.de)">' + h + '</a></li>';
+    return '<li><div class="' + cls + '" title="' + tit + '">' + h + '</div></li>';
+  }
+
+  function naechste(){
+    modus = 'naechste';
+    titel.textContent = 'Nächste Spiele';
+    knopf.textContent = 'Alle Spiele ›';
+    knopf.hidden = !widgetName;
+    var jetzt = new Date();
+    var liste = (daten.termine || []).filter(function(t){ return kommend(t, jetzt); });
+    var h;
+    if (!liste.length) {
+      h = '<div class="leer"><b>Gerade sind keine Spiele angesetzt.</b>' +
+          (daten.bis ? 'Bis zum ' + tt(ausIso(daten.bis)) + ausIso(daten.bis).getFullYear() + ' steht noch nichts im Spielplan. ' : '') +
+          'Sobald neue Spiele feststehen, erscheinen sie hier.</div>';
+    } else {
+      h = '<ul class="liste">' + liste.slice(0, platz ? 40 : 3).map(function(t){ return zeile(t, jetzt); }).join('') + '</ul>';
+    }
+    var st = daten.stand ? ausIso(daten.stand) : null;
+    h += '<div class="fuss"><span>' + (st ? 'Stand: ' + tt(st) + st.getFullYear() : '') + '</span>' +
+         (widgetName ? '<button type="button" data-alle>Alle Spiele und Ergebnisse ›</button>' : '') + '</div>';
+    inhalt.innerHTML = h;
+    // Neben der Tabelle: so viele Spiele, wie in ihre Höhe passen (mindestens 3)
+    if (platz) {
+      var seite = document.getElementById('seite'), li = inhalt.querySelectorAll('.liste li');
+      for (var i = li.length - 1; i >= 3 && seite.getBoundingClientRect().height > platz; i--) li[i].remove();
+    }
+  }
+
+  function alle(rueckfall){
+    modus = 'alle';
+    titel.textContent = rueckfall ? 'Spiele' : 'Alle Spiele';
+    knopf.textContent = '‹ Nächste Spiele';
+    knopf.hidden = !!rueckfall;
+    inhalt.innerHTML = (widgetName
+      ? '<div class="info">' + (rueckfall ? 'Direkt von fussball.de. ' : '') + 'Mit dem Pfeil links im Fenster kommst du zu den Ergebnissen.</div>' +
+        '<div id="widget"><iframe src="../?w=' + encodeURIComponent(widgetName) + '" title="Spiele (fussball.de)"></iframe></div>'
+      : '<div class="leer">Die Spiele findest du bei <a href="https://www.fussball.de" target="_blank" rel="noopener">fussball.de</a>.</div>');
+  }
+
+  knopf.onclick = function(){ if (modus === 'alle') naechste(); else alle(false); };
+  inhalt.addEventListener('click', function(e){ if (e.target.closest('[data-alle]')) alle(false); });
+
+  // Höhe an die Homepage melden, Platz neben der Tabelle empfangen
+  function melden(){ try { parent.postMessage({tsvSpiele: Math.ceil(document.getElementById('seite').getBoundingClientRect().height)}, '*'); } catch (e) {} }
+  if (window.ResizeObserver) new ResizeObserver(melden).observe(document.getElementById('seite')); else setInterval(melden, 1000);
+  addEventListener('message', function(e){
+    if (!e.data || typeof e.data.tsvPlatz !== 'number' || e.source !== parent) return;
+    var neu = Math.max(0, Math.round(e.data.tsvPlatz));
+    if (neu !== platz) { platz = neu; if (modus === 'naechste' && daten) naechste(); }
+  });
+
+  function json(url){ return fetch(url + '?' + Date.now(), {cache: 'no-store'}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  var widgets = json('../widgets.json').then(function(w){ var n = M + '-spiele'; widgetName = (w.widgets && w.widgets[n]) ? n : ''; }).catch(function(){});
+  Promise.all([json('status.json'), json('je_mannschaft/' + M + '.json'), widgets]).then(function(e){
+    var status = e[0]; daten = e[1];
+    var alter = status.letzter_erfolg ? (new Date() - ausIso(status.letzter_erfolg)) / 86400000 : 99;
+    if (status.stoerung || alter > 3 || !daten || !daten.termine) return alle(true);
+    naechste();
+  }).catch(function(){ widgets.then(function(){ alle(true); }); });
+})();
+</script>
+</body>
+</html>
