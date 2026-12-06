@@ -1,81 +1,99 @@
-# Übergabe: Spiele und Tabelle auf den Mannschaftsseiten (Stand 06.12.2026)
+# Übergabe: Spiele und Tabelle auf den Mannschaftsseiten (Stand 06.12.2026, abends)
 
 Für den Chat „TSV Fußballseite Entwurf“ (Mannschaftsseiten, Vorschau, Contao).
 Gebaut im Chat „Tabellen fussball.de“, abgestimmt mit Stefan am 05./06.12.2026.
 
 ## Kurz
-Auf den 9 Mannschaftsseiten mit Tabelle steht statt des fussball.de-Tabellen-Widgets die **eigene Tabelle** von GitHub
-(`tabellen/`, Daten holt GitHub selbst von fussball.de, keine Widgets mehr pro Saison/Runde anlegen).
-Der Block „Spiele und Tabelle“ in `vorschau/<seite>.html` ist schon umgestellt. **Bitte so übernehmen und beim nächsten
-Neubau der Seiten nicht überschreiben** – also die Vorlage/den Baukasten (Generator, Mannschaftsdaten, Contao-Code)
-genauso anpassen, dass ein Neubau genau diesen Stand erzeugt.
+Auf **allen Mannschaftsseiten mit Spielen** (15 Seiten, auch E-, F-, G-Jugend und Ü32) steht statt des fussball.de-Spiele-Widgets
+die eigene Liste **„Nächste Spiele“** von GitHub (`spieltag/mannschaft.html?m=…`). Auf den 9 Seiten mit Tabelle steht daneben
+die **eigene Tabelle** (`tabellen/?m=…&v=d`). Die Daten holt GitHub selbst bei fussball.de; Widgets müssen nicht mehr pro
+Saison oder Runde angelegt werden.
+
+Die Blöcke in `vorschau/<seite>.html` sind schon umgestellt. **Bitte so übernehmen und beim nächsten Neubau der Seiten nicht
+überschreiben** – also die Vorlage/den Baukasten (Generator, Mannschaftsdaten, Contao-Code) so anpassen, dass ein Neubau genau
+diesen Stand erzeugt.
 
 ## Entscheidungen von Stefan (bitte nicht ändern ohne Rückfrage)
-- Keine Überschriften „Spiele“ und „Tabelle“ über den beiden Elementen, auch kein Liganame: beide beginnen direkt mit dem
-  schwarzen Balken (fussball.de-Widget bzw. Tabellenkopf). Der Tabellenkopf hat dieselbe Höhe (52 px) und denselben
-  Hintergrund wie der fussball.de-Balken.
-- Spiele-Widget am PC 800 px hoch (vorher 1260/900). Freier Platz unter kurzen Jugendtabellen ist so gewollt („dann ist das halt so“).
-- Am Handy: Spiele im Kasten 560 px mit Rahmen, weißem Auslaufen nach unten und dem Hinweis
-  „Im Kasten wischen für weitere Spiele“ darunter. Reihenfolge bleibt: erst Spiele, dann Tabelle.
+- Seiten mit Tabelle: keine Überschriften „Spiele“ und „Tabelle“, auch kein Liganame. Beide Elemente beginnen direkt mit dem
+  schwarzen 52-px-Balken („Nächste Spiele“ bzw. Tabellenkopf, gleicher Hintergrund wie bei fussball.de).
+- Nächste Spiele: Karten mit Wochentag/Datum, Uhrzeit, Wettbewerb, Gegner mit Logo, „Heim am Esch“/„Auswärts in …“ und Platz.
+  Am PC so viele Spiele, wie neben die Tabelle (bzw. den Nachbarkasten) passen, mindestens 4; am Handy 4, darunter die Tabelle.
+  Hallenturniere kommen mit hinein (eine Karte je Turnier). Kein „letztes Spiel“/Ergebnis (entschieden 06.12.).
+- Knopf „Alle Spiele ›“ im Balken bzw. „Alle Spiele und Ergebnisse ›“ unten: zeigt im selben Kasten das fussball.de-Widget
+  der Mannschaft (Ergebnisse mit dem Pfeil links), „‹ Nächste Spiele“ schaltet zurück. Kein drittes Element.
+- Der frühere Wisch-Kasten am Handy (560 px, „Im Kasten wischen …“) ist entfallen, ebenso sein CSS.
 - Tabelle: alle Spalten, Trend-Pfeile, Vereinslogos, eigene Zeile hellrot **ohne** roten Balken; links Striche
-  Aufstieg grün / Relegation orange / Abstieg rot; unten Stand und Legende. Keine Tabellenplatz-Kachel.
-- Das Aussehen der Tabelle selbst wird nur in `tabellen/index.html` geändert (eine Datei für alle Seiten).
-  Auf den Mannschaftsseiten steht nur der Einbau unten.
-- Seiten ohne Tabelle (E-, F-, G-Jugend, Bambini, Ü32, Ü48) bleiben wie sie sind.
+  Aufstieg grün / Relegation orange / Abstieg rot; unten Stand und Legende.
+- Aussehen nur an einer Stelle ändern: Spiele in `spieltag/mannschaft.html`, Tabelle in `tabellen/index.html`
+  (je eine Datei für alle Seiten). Auf den Mannschaftsseiten steht nur der Einbau unten.
+- Seiten ohne Tabelle (E-, F-, G-Jugend, Ü32) behalten ihren Aufbau mit Überschrift „Spiele“ und Nachbarkasten
+  (Spielform bzw. Hinweis); nur das Spiele-Widget ist durch „Nächste Spiele“ ersetzt. F- und G-Jugend: je Mannschaft ein
+  Reiter wie bisher. Bambini und Ü48 haben keine Spiele und bleiben unverändert.
 
 ## Seiten
-| Seite | `m=` (Tabelle) | Spiele-Widget `?w=` | feste Ersatzhöhe Tabelle |
+| Seite | Spiele `mannschaft.html?m=` | Tabelle `tabellen/?m=` | Ersatzhöhe Tabelle |
 |---|---|---|---|
-| erste-herren.html | `1-herren` | `1-herren-spiele` | 820 px |
-| zweite-herren.html | `2-herren` | `2-herren-spiele` | 730 px |
-| dritte-herren.html | `3-herren` | `3-herren-spiele` | 730 px |
-| a-jugend.html | `a-jugend` | `a-jugend-spiele` | 550 px |
-| b-jugend.html | `b-jugend` | `b-jugend-spiele` | 420 px |
-| c-jugend.html | `c1-jugend` | `c1-jugend-spiele` | 460 px |
-| c-jugend-2.html | `c2-jugend` | `c2-jugend-spiele` | 420 px |
-| d-jugend.html | `d1-jugend` | `d1-jugend-spiele` | 420 px |
-| d-jugend-2.html | `d2-jugend` | `d2-jugend-spiele` | 460 px |
+| erste-herren.html | `1-herren` | `1-herren` | 820 px |
+| zweite-herren.html | `2-herren` | `2-herren` | 730 px |
+| dritte-herren.html | `3-herren` | `3-herren` | 730 px |
+| a-jugend.html | `a-jugend` | `a-jugend` | 550 px |
+| b-jugend.html | `b-jugend` | `b-jugend` | 420 px |
+| c-jugend.html | `c1-jugend` | `c1-jugend` | 460 px |
+| c-jugend-2.html | `c2-jugend` | `c2-jugend` | 420 px |
+| d-jugend.html | `d1-jugend` | `d1-jugend` | 420 px |
+| d-jugend-2.html | `d2-jugend` | `d2-jugend` | 460 px |
+| e-jugend.html | `e1-jugend` | – | – |
+| e-jugend-2.html | `e2-jugend` | – | – |
+| f-jugend.html | `f-jugend-u9`, `f-jugend-u8-1`, `f-jugend-u8-2` (Reiter) | – | – |
+| g-jugend.html | `g-jugend-u7-1`, `g-jugend-u7-2` (Reiter) | – | – |
+| ue32.html | `ue32` | – | – |
 
-Ersatzhöhe = Höhe ohne Skript (ca. 100 px + 45 px je Mannschaft). Mit dem Skript passt sich die Höhe selbst an.
+Ersatzhöhe Spiele überall 470 px. Ersatzhöhe = Höhe ohne Skript; mit dem Skript passen sich die Höhen selbst an.
+Der Knopf „Alle Spiele“ nutzt das Widget `<m>-spiele` aus `widgets.json` – diese Spiele-Widgets also **nicht löschen**.
 
-## 1. CSS (einmal pro Seite, direkt nach `.tm-w iframe{display:block;width:100%;border:0}`)
+## 1. CSS (einmal pro Seite mit Tabelle, direkt nach `.tm-w iframe{display:block;width:100%;border:0}`)
 ```css
-/* Spiele-Kasten: am Handy als eigener, scrollbarer Kasten erkennbar (Stefan, 06.12.) */
-.tm-spiele{position:relative}
-.tm-wisch{display:none}
+/* Spiele und Tabelle untereinander (Handy): etwas mehr Abstand */
 @media (max-width:700px){
 .tm-w{gap:34px}
-.tm-spiele{border:1px solid #cfcac4;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px #fff}
-.tm-spiele iframe{height:560px!important}
-.tm-spiele::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;pointer-events:none;background:linear-gradient(rgba(255,255,255,0),#fff 85%)}
-.tm-wisch{display:block;margin:8px 0 0;font-size:14px;color:#666}
-.tm-wisch .fa{color:#e3001b;margin-right:4px}
 }
 ```
+Die alten Regeln `.tm-spiele…` und `.tm-wisch…` werden nicht mehr gebraucht.
 
-## 2. HTML-Block (Beispiel 1. Herren, für andere Seiten `?w=`, `m=`, Titel und Ersatzhöhe aus der Tabelle oben)
+## 2. HTML-Block mit Tabelle (Beispiel 1. Herren; für andere Seiten `m=`, Titel und Ersatzhöhe aus der Tabelle oben)
 ```html
-<div class="tm-box tm-in"><div class="tm-w"><div><div class="tm-spiele"><iframe src="https://myhometsv.github.io/fussball-widgets/?w=1-herren-spiele" style="height:800px" loading="lazy" title="Spiele 1. Herren (fussball.de)"></iframe></div><div class="tm-wisch"><i class="fa fa-hand-o-up"></i> Im Kasten wischen für weitere Spiele</div></div><div><iframe class="tm-tab-auto" src="https://myhometsv.github.io/fussball-widgets/tabellen/?m=1-herren&amp;v=d" style="height:820px" loading="lazy" title="Tabelle 1. Herren"></iframe><script>/* Eigene Tabelle (GitHub MyHomeTSV/fussball-widgets/tabellen): Höhe passt sich dem Inhalt an. Ohne Skript bleibt die feste Höhe. */addEventListener("message",function(e){if(e.origin!=="https://myhometsv.github.io"||!e.data||!e.data.tsvTabelle)return;document.querySelectorAll("iframe.tm-tab-auto").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.ceil(e.data.tsvTabelle)+"px";});});</script></div></div></div>
+<div class="tm-box tm-in"><div class="tm-w"><div><iframe class="tm-sp-auto" src="https://myhometsv.github.io/fussball-widgets/spieltag/mannschaft.html?m=1-herren" style="height:470px" loading="lazy" title="Nächste Spiele 1. Herren"></iframe></div><div><iframe class="tm-tab-auto" src="https://myhometsv.github.io/fussball-widgets/tabellen/?m=1-herren&amp;v=d" style="height:820px" loading="lazy" title="Tabelle 1. Herren"></iframe><script>/* Eigene Tabelle und nächste Spiele (GitHub MyHomeTSV/fussball-widgets): Höhen passen sich an, neben der Tabelle bzw. dem Nachbarkasten stehen so viele Spiele, wie daneben passen. Ohne Skript bleiben die festen Höhen. */(function(){if(window.tsvSpieleSkript)return;window.tsvSpieleSkript=1;var Q="https://myhometsv.github.io";function platz(){document.querySelectorAll("iframe.tm-sp-auto").forEach(function(s){if(!s.contentWindow||!s.offsetParent)return;var sp=s.closest(".tm-w>div"),n=0;if(sp){var o=sp.getBoundingClientRect().top,v=s.getBoundingClientRect().top-o;[].forEach.call(sp.parentNode.children,function(d){if(d!==sp&&Math.abs(d.getBoundingClientRect().top-o)<5){var u=0;[].forEach.call(d.children,function(c){u=Math.max(u,c.getBoundingClientRect().bottom-o);});n=Math.max(n,u-v);}});}s.contentWindow.postMessage({tsvPlatz:Math.max(0,Math.round(n))},Q);});}addEventListener("message",function(e){if(e.origin!==Q||!e.data)return;var h=e.data.tsvTabelle||e.data.tsvSpiele;if(!h)return;var k=e.data.tsvTabelle?"iframe.tm-tab-auto":"iframe.tm-sp-auto";document.querySelectorAll(k).forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.ceil(h)+"px";});platz();});addEventListener("resize",platz);document.addEventListener("change",function(){setTimeout(platz,50);});if(window.ResizeObserver){var r=new ResizeObserver(platz);document.querySelectorAll(".tm-w>div").forEach(function(d){r.observe(d);});}})();</script></div></div></div>
 ```
 
-Das Skript im Block (nur Höhenanpassung, nimmt nur Nachrichten von myhometsv.github.io an):
+## 3. Seiten ohne Tabelle (Beispiel 1. E-Jugend)
+Statt des bisherigen `<iframe src="…/?w=e1-jugend-spiele" …>` steht:
 ```html
-<script>/* Eigene Tabelle (GitHub MyHomeTSV/fussball-widgets/tabellen): Höhe passt sich dem Inhalt an. Ohne Skript bleibt die feste Höhe. */addEventListener("message",function(e){if(e.origin!=="https://myhometsv.github.io"||!e.data||!e.data.tsvTabelle)return;document.querySelectorAll("iframe.tm-tab-auto").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.ceil(e.data.tsvTabelle)+"px";});});</script>
+<iframe class="tm-sp-auto" src="https://myhometsv.github.io/fussball-widgets/spieltag/mannschaft.html?m=e1-jugend" style="height:470px" loading="lazy" title="Nächste Spiele 1. E-Jugend (U11)"></iframe>
+```
+direkt danach (bei Reitern nur einmal pro Seite, nach dem ersten iframe) das Skript aus Abschnitt 4.
+
+## 4. Das Skript (einmal pro Seite, nimmt nur Nachrichten von myhometsv.github.io an)
+Passt die Höhen von Tabelle und Spielen an und sagt der Spiele-Liste, wie viel Platz neben ihr ist.
+Es ersetzt das frühere Tabellen-Skript („Eigene Tabelle (GitHub …)“). Läuft es zweimal, arbeitet es nur einmal.
+```html
+<script>/* Eigene Tabelle und nächste Spiele (GitHub MyHomeTSV/fussball-widgets): Höhen passen sich an, neben der Tabelle bzw. dem Nachbarkasten stehen so viele Spiele, wie daneben passen. Ohne Skript bleiben die festen Höhen. */(function(){if(window.tsvSpieleSkript)return;window.tsvSpieleSkript=1;var Q="https://myhometsv.github.io";function platz(){document.querySelectorAll("iframe.tm-sp-auto").forEach(function(s){if(!s.contentWindow||!s.offsetParent)return;var sp=s.closest(".tm-w>div"),n=0;if(sp){var o=sp.getBoundingClientRect().top,v=s.getBoundingClientRect().top-o;[].forEach.call(sp.parentNode.children,function(d){if(d!==sp&&Math.abs(d.getBoundingClientRect().top-o)<5){var u=0;[].forEach.call(d.children,function(c){u=Math.max(u,c.getBoundingClientRect().bottom-o);});n=Math.max(n,u-v);}});}s.contentWindow.postMessage({tsvPlatz:Math.max(0,Math.round(n))},Q);});}addEventListener("message",function(e){if(e.origin!==Q||!e.data)return;var h=e.data.tsvTabelle||e.data.tsvSpiele;if(!h)return;var k=e.data.tsvTabelle?"iframe.tm-tab-auto":"iframe.tm-sp-auto";document.querySelectorAll(k).forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.ceil(h)+"px";});platz();});addEventListener("resize",platz);document.addEventListener("change",function(){setTimeout(platz,50);});if(window.ResizeObserver){var r=new ResizeObserver(platz);document.querySelectorAll(".tm-w>div").forEach(function(d){r.observe(d);});}})();</script>
 ```
 
-## 3. Contao
-Derselbe Block und dasselbe CSS kommen später so in die Contao-Elemente der Mannschaftsseiten
-(Contao nur auf Stefans ausdrückliche Bitte). Die Tabelle wird per iframe von `https://myhometsv.github.io/fussball-widgets/tabellen/` geladen.
+## 5. Contao
+Dieselben Blöcke und dasselbe CSS kommen später so in die Contao-Elemente der Mannschaftsseiten
+(Contao nur auf Stefans ausdrückliche Bitte).
 
-## 4. Was bei Fehlern passiert (zur Info)
-- Ist die eigene Tabelle älter als 8 Tage oder fehlt sie, zeigt die Seite von selbst das alte fussball.de-Tabellen-Widget
-  (Rückfall, Nummern in `widgets.json`), notfalls einen Knopf zu fussball.de. Deshalb die Tabellen-Widgets in
-  `widgets.json` vorerst **nicht löschen**.
+## 6. Was bei Fehlern passiert (zur Info)
+- Spiele: Ist der Abruf gestört oder älter als 3 Tage, zeigt die Liste von selbst das fussball.de-Spiele-Widget.
+  Keine Spiele angesetzt (Winter-/Sommerpause): Hinweis „Gerade sind keine Spiele angesetzt“.
+- Tabelle: Ist sie älter als 8 Tage oder fehlt sie, erscheint das alte fussball.de-Tabellen-Widget (Nummern in `widgets.json`),
+  notfalls ein Knopf zu fussball.de. Auch die Tabellen-Widgets deshalb vorerst **nicht löschen**.
 - Störungen meldet GitHub per Mail an abteilungsleiter-fussball@ (Flows „Fußballseite: Störungen melden“ und „Abruf-Wächter“).
 
-## 5. Prüfen nach dem Übernehmen
+## 7. Prüfen nach dem Übernehmen
 1. Generator/Vorlage anpassen, Seiten neu bauen.
-2. `git diff vorschau/` – der Block „Spiele und Tabelle“ und das CSS dürfen sich gegenüber diesem Stand nicht ändern.
-3. Eine Seite am PC und in `vorschau/handy.html` ansehen.
+2. `git diff vorschau/` – die Blöcke „Spiele und Tabelle“/„Spiele“, das Skript und das CSS dürfen sich gegenüber diesem Stand
+   nicht ändern.
+3. Eine Seite mit Tabelle und eine ohne (z. B. F-Jugend mit Reitern) am PC und in `vorschau/handy.html` ansehen.
 
-Ausführlich: `WIDGETS.md`, Abschnitt „Eigene Tabellen“.
+Ausführlich: `WIDGETS.md`, Abschnitte „Eigene Tabellen“ und „Nächste Spiele“.
