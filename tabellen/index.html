@@ -39,13 +39,13 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;background:#ece9e5
 .tt .ini{width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#ddd;color:#555;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 .tt .trend{font-size:13px;color:#999;width:18px;padding-left:0;padding-right:0}
 .tt .marke{display:inline-block;font-size:11px;font-weight:700;background:#ece9e5;color:#555;padding:1px 5px;margin-left:6px;text-transform:uppercase;letter-spacing:.04em}
-.tt tr.auf td:first-child{box-shadow:inset 4px 0 0 #1f1f1f}
-.tt tr.rel td:first-child{box-shadow:inset 4px 0 0 #6d6d6d}
-.tt tr.ab td:first-child{box-shadow:inset 4px 0 0 #b5b5b5}
+.tt tr.auf td:first-child{box-shadow:inset 5px 0 0 #2f9e44}
+.tt tr.rel td:first-child{box-shadow:inset 5px 0 0 #f59f00}
+.tt tr.ab td:first-child{box-shadow:inset 5px 0 0 #c92a2a}
 .tt-fuss{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;font-size:13px;color:#666}
 .tt-fuss a{color:#b20a1e;font-weight:700;text-decoration:none}
 .tt-legende span{margin-right:12px;white-space:nowrap}
-.tt-legende i{display:inline-block;width:4px;height:12px;vertical-align:-1px;margin-right:4px}
+.tt-legende i{display:inline-block;width:5px;height:13px;vertical-align:-2px;margin-right:5px}
 
 /* Variante A: klassisch, eigene Zeile rot hinterlegt */
 .tt.va tr.wir td{background:#e3001b;color:#fff;font-weight:700}
@@ -58,7 +58,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;background:#ece9e5
 
 /* Variante D (Stefans Mix, 05.12.): Spalten wie A, eigene Zeile wie B, kompakter Platz-Kopf wie C */
 .tt.vd tr.wir td{background:#fdeaec;font-weight:700}
-.tt.vd tr.wir td:first-child{box-shadow:inset 5px 0 0 #e3001b}
+/* kein roter Balken mehr an der eigenen Zeile: sie ist hellrot hinterlegt, der Balken links zeigt nur Auf-/Abstieg (Stefan, 06.12.) */
 .tt-kurz{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #ece9e5;flex-wrap:wrap}
 .tt-kurz .pl{background:#e3001b;color:#fff;font-weight:700;padding:4px 10px;white-space:nowrap;line-height:1.1}
 .tt-kurz .pl b{font-size:26px;vertical-align:-2px}
@@ -171,7 +171,7 @@ function kopf(d){
 }
 function fuss(d){
   const auf = d.zeilen.some(z=>z.aufstieg), rel = d.zeilen.some(z=>z.relegation), ab = d.zeilen.some(z=>z.abstieg);
-  const leg = (auf||rel||ab) ? `<span class="tt-legende">${auf?'<span><i style="background:#1f1f1f"></i>Aufstieg</span>':""}${rel?'<span><i style="background:#6d6d6d"></i>Relegation</span>':""}${ab?'<span><i style="background:#b5b5b5"></i>Abstieg</span>':""}</span>` : "<span></span>";
+  const leg = (auf||rel||ab) ? `<span class="tt-legende">${auf?'<span><i style="background:#2f9e44"></i>Aufstieg</span>':""}${rel?'<span><i style="background:#f59f00"></i>Relegation</span>':""}${ab?'<span><i style="background:#c92a2a"></i>Abstieg</span>':""}</span>` : "<span></span>";
   const link = d.staffel_adresse ? `<a href="${esc(d.staffel_adresse)}" target="_blank" rel="noopener">Spielplan und Tabelle bei fussball.de ›</a>` : "";
   return `<div class="tt-fuss">${leg}${link}</div>`;
 }
@@ -223,7 +223,7 @@ function varianteD(d, kopfHtml){
     .replace(/class="trend sm"/g, 'class="trend"').replace('<th class="sm"></th>', '<th></th>');   // Trend auch am Handy (Stefan, 05.12.)
   const ohneKopf = html.replace(kopf(d), kopfHtml || "");
   const auf = d.zeilen.some(z=>z.aufstieg), rel = d.zeilen.some(z=>z.relegation), ab = d.zeilen.some(z=>z.abstieg);
-  const leg = (auf||rel||ab) ? `<span class="tt-legende">${auf?'<span><i style="background:#1f1f1f"></i>Aufstieg</span>':""}${rel?'<span><i style="background:#6d6d6d"></i>Relegation</span>':""}${ab?'<span><i style="background:#b5b5b5"></i>Abstieg</span>':""}</span>` : "";
+  const leg = (auf||rel||ab) ? `<span class="tt-legende">${auf?'<span><i style="background:#2f9e44"></i>Aufstieg</span>':""}${rel?'<span><i style="background:#f59f00"></i>Relegation</span>':""}${ab?'<span><i style="background:#c92a2a"></i>Abstieg</span>':""}</span>` : "";
   return ohneKopf.replace(fuss(d), `<div class="tt-fuss tt-fuss-d"><span>${esc(stand(d.abgerufen))}</span>${leg}</div>`);   // Legende wieder dabei (Stefan, 06.12.)
 }
 // Ueberschrift wie "Spiele" auf der Mannschaftsseite (.tm-wt: fett, 19 px)
@@ -340,7 +340,7 @@ async function testseite(m){
       <div class="test-var"><h2>Am Handy (Variante B)</h2><p class="test-txt">&nbsp;</p><div class="test-handy"><iframe src="?m=${m}&v=b&t=${Date.now()}" title="Handy-Ansicht"></iframe></div></div>
       <div class="test-var"><h2>Am Handy (Variante C)</h2><p class="test-txt">&nbsp;</p><div class="test-handy"><iframe src="?m=${m}&v=c&t=${Date.now()}" title="Handy-Ansicht"></iframe></div></div></div>
     <div class="test-fragen"><h2>Festgelegt (05.12.)</h2>
-      Variante D: alle Spalten wie A mit Trend-Pfeilen · unsere Zeile hellrot mit rotem Balken (wie B) · keine Tabellenplatz-Kachel mehr (doppelt zur eigenen Zeile, Stefan 06.12.) · Vereinslogos in der Tabelle bleiben, kein zusätzliches Logo im Kopf · „Stand“ oben und Link zu fussball.de unten bleiben.
+      Variante D: alle Spalten wie A mit Trend-Pfeilen · unsere Zeile hellrot ohne roten Balken (Stefan 06.12.) · Aufstieg grün, Relegation orange, Abstieg rot · keine Tabellenplatz-Kachel mehr (doppelt zur eigenen Zeile, Stefan 06.12.) · Vereinslogos in der Tabelle bleiben, kein zusätzliches Logo im Kopf · „Stand“ oben und Link zu fussball.de unten bleiben.
       Auf-, Relegations- und Abstiegsplätze bleiben markiert (Striche links in Schwarz, Dunkelgrau, Hellgrau, Stefan 05.12.).
       <h2 style="margin-top:14px">Rückfall (T7)</h2>
       Ist die eigene Tabelle älter als ${ZU_ALT_TAGE} Tage oder fehlt sie, zeigt die Seite von selbst das offizielle fussball.de-Widget, notfalls einen Knopf zu fussball.de.
