@@ -8,7 +8,8 @@ Ergebnisse werden nicht gelesen (bei fussball.de verschluesselt).
 Schreibt:
   spieltag/spiele.json  - die Termine fuer die Seite (Startseite, diese Woche plus 4 weitere)
   spieltag/je_mannschaft/<name>.json - die naechsten Spiele je Mannschaft fuer die Mannschaftsseiten,
-                          bis 16 Wochen voraus (Namen und Nummern aus tabellen/mannschaften.json)
+                          bis 16 Wochen voraus (Namen und Nummern aus tabellen/mannschaften.json,
+                          Mannschaften ohne Tabelle aus mannschaftsseiten in spieltag/mannschaften.json)
   spieltag/je_mannschaft/_weiter.json - Zwischenspeicher fuer die Wochen nach dem Kalender-Zeitraum,
                           einmal am Tag geholt
   spieltag/status.json  - ob der letzte Abruf geklappt hat (liest auch der Stoerungs-Flow in Office 365)
@@ -446,14 +447,14 @@ def je_mannschaft_bauen(jetzt, kalender_bis, kalender, weiter, liste):
     alle = [t for t in kalender if t["datum"] >= heute]
     alle += [t for t in (weiter.get("termine") or []) if kalender_bis < t["datum"]]
     alle.sort(key=lambda t: (t["datum"], t["zeit"] or "99:99", t.get("reihenfolge", 50)))
-    unsere_ids = {m["team_id"] for m in liste.values()}
+    unsere_ids = {m["team_id"] for m in liste.values() if m.get("team_id")}
     bis = max(kalender_bis, weiter.get("bis") or "") if weiter.get("termine") is not None else kalender_bis
     ergebnis = {}
     for schluessel, m in liste.items():
         eigene = []
         for t in alle:
             tid = t.get("team_id") or ""
-            if tid == m["team_id"] or (tid not in unsere_ids and t["mannschaft"] == m["name"]):
+            if (tid and tid == m.get("team_id")) or (tid not in unsere_ids and t["mannschaft"] == m["name"]):
                 e = {k: v for k, v in t.items() if k not in ("reihenfolge", "fd_name", "team_id", "mannschaft")}
                 eigene.append(e)
         ergebnis[schluessel] = {
@@ -560,7 +561,10 @@ def main(jetzt=None, holen=None):
     # Mannschaftsseiten: weitere Wochen (einmal am Tag) dazu
     weiter = weiter_holen(jetzt, (bis + dt.timedelta(days=1)).isoformat(), regeln_datei, orte, unbekannt,
                           mit_speichern("weiter", holen) if roh else holen, erzwingen=roh)
-    liste = (json_lesen(TABELLEN_LISTE) or {}).get("mannschaften") or {}
+    liste = dict((json_lesen(TABELLEN_LISTE) or {}).get("mannschaften") or {})
+    for schluessel, name in (regeln_datei.get("mannschaftsseiten") or {}).items():
+        if not schluessel.startswith("_") and schluessel not in liste:
+            liste[schluessel] = {"name": name, "team_id": ""}  # ohne Tabelle: Zuordnung ueber den Namen
 
     logos = logos_holen(termine + (weiter.get("termine") or []))
     for t in termine + (weiter.get("termine") or []):
