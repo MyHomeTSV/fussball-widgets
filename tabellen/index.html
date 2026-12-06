@@ -110,7 +110,8 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;background:#ece9e5
 }
 body.einbettung{background:transparent}
 body.einbettung .tt{box-shadow:none}   /* steht auf der Homepage schon in einem weißen Kasten mit Überschrift */
-.tt-fuss-d{align-items:flex-end}.tt-fuss-d .tt-info{margin-bottom:3px}
+.tt-titel{font-family:'Roboto Condensed',Arial,sans-serif;font-weight:700;font-size:19px;line-height:1.5;color:#262626;margin:0 0 8px}
+.tt-fuss-d{padding:8px 14px;font-size:13px;color:#777}
 .tt-leer{padding:18px 14px;font-size:15px;color:#444}
 /* Testseite selbst am Handy: eine Spalte, kein Handy-Rahmen (man ist ja schon am Handy) */
 @media (max-width:900px){
@@ -204,20 +205,16 @@ function platzKurz(d){
     <div class="wt"><b>${w.punkte} Punkte</b> aus ${w.spiele} Spielen<br><span>${w.g} S · ${w.u} U · ${w.v} N · Tore ${w.tore}:${w.gegentore}</span></div></div>`;
 }
 function varianteD(d, kopfHtml){
-  // Ohne Tabellenplatz-Kachel und ohne eigenen Kopf: beides war doppelt zur Ueberschrift "Tabelle" der Seite und zur
-  // hellroten eigenen Zeile (Stefan, 06.12.). Staffel und Stand stehen klein unten in der Fusszeile.
+  // Stand 06.12. (Stefan): Ueberschrift "Tabelle <Staffel>" ueber der Tabelle (ersetzt die Ueberschrift der Homepage,
+  // die die Staffel nicht kennt), keine Tabellenplatz-Kachel, kein eigener Kopf; unten nur der Stand.
   // Die Koepfe (kopfHtml) gibt es nur noch zum Vergleich auf der Testseite.
   const html = varianteA(d).replace('<div class="tt va">', '<div class="tt vd">')
     .replace(/class="trend sm"/g, 'class="trend"').replace('<th class="sm"></th>', '<th></th>');   // Trend auch am Handy (Stefan, 05.12.)
   const ohneKopf = html.replace(kopf(d), kopfHtml || "");
-  return ohneKopf.replace(fuss(d), fussD(d));
+  return titel(d.staffel ? `Tabelle ${d.staffel}` : "Tabelle") + ohneKopf.replace(fuss(d), `<div class="tt-fuss tt-fuss-d">${esc(stand(d.abgerufen))}</div>`);
 }
-function fussD(d){
-  const auf = d.zeilen.some(z=>z.aufstieg), rel = d.zeilen.some(z=>z.relegation), ab = d.zeilen.some(z=>z.abstieg);
-  const leg = (auf||rel||ab) ? `<span class="tt-legende">${auf?'<span><i style="background:#1f1f1f"></i>Aufstieg</span>':""}${rel?'<span><i style="background:#6d6d6d"></i>Relegation</span>':""}${ab?'<span><i style="background:#b5b5b5"></i>Abstieg</span>':""}</span>` : "";
-  const link = d.staffel_adresse ? `<a href="${esc(d.staffel_adresse)}" target="_blank" rel="noopener">Spielplan und Tabelle bei fussball.de ›</a>` : "";
-  return `<div class="tt-fuss tt-fuss-d"><div><div class="tt-info">${esc(d.staffel||"")}${d.staffel?" · ":""}${esc(stand(d.abgerufen))}</div>${leg}</div>${link}</div>`;
-}
+// Ueberschrift wie "Spiele" auf der Mannschaftsseite (.tm-wt: fett, 19 px)
+function titel(text){ return `<div class="tt-titel">${esc(text)}</div>`; }
 // Drei Ideen fuer den Kopf mit unserem Platz
 function wir(d){ return d.zeilen.find(z => z.team_id === d.team_id); }
 const KOEPFE = {
@@ -278,7 +275,7 @@ function knopfKarte(m, d, liste){
   const team = (d && d.team_id) || (liste && liste.mannschaften && liste.mannschaften[m] && liste.mannschaften[m].team_id);
   const ziel = team ? `https://www.fussball.de/mannschaft/-/team-id/${encodeURIComponent(team)}` : "https://www.fussball.de";
   const name = (MANNSCHAFTEN.find(([k]) => k === m) || [m, m])[1];
-  return `<div class="tt vd"><div class="tt-kopf"><span class="tt-staffel">Tabelle ${esc(name)}</span></div>
+  return titel("Tabelle") + `<div class="tt vd">
     <div class="tt-leer">Die aktuelle Tabelle findest du direkt bei fussball.de.</div>
     <div class="tt-fuss"><span></span><a href="${esc(ziel)}" target="_blank" rel="noopener">Spielplan und Tabelle bei fussball.de ›</a></div></div>`;
 }
@@ -286,7 +283,7 @@ function rueckfall(ziel, m, d, liste, widgets){
   const name = liste && liste.mannschaften && liste.mannschaften[m] && liste.mannschaften[m].rueckfall;
   const w = name && widgets && widgets.widgets && widgets.widgets[name];
   if (!w || !/^[0-9a-f-]{36}$/i.test(w.id || "")) { ziel.innerHTML = knopfKarte(m, d, liste); return; }
-  ziel.innerHTML = `<div class="fussballde_widget" data-id="${esc(w.id)}" data-type="${esc(w.type || "table")}" style="width:100%"></div>`;
+  ziel.innerHTML = titel("Tabelle") + `<div class="fussballde_widget" data-id="${esc(w.id)}" data-type="${esc(w.type || "table")}" style="width:100%"></div>`;
   const s = document.createElement("script");
   s.src = "https://www.fussball.de/widgets.js";
   s.onerror = () => { ziel.innerHTML = knopfKarte(m, d, liste); hoehe(); };
