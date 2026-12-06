@@ -217,12 +217,14 @@ function platzKurz(d){
 }
 function varianteD(d, kopfHtml){
   // Stand 06.12. (Stefan): keine Ueberschrift, keine Tabellenplatz-Kachel, kein eigener Kopf – oben direkt der schwarze
-  // Balken wie bei den fussball.de-Widgets daneben (gleiche Hoehe 52 px, gleicher Hintergrund); unten nur der Stand.
+  // Balken wie bei den fussball.de-Widgets daneben (gleiche Hoehe 52 px, gleicher Hintergrund); unten der Stand und die Legende.
   // Die Koepfe (kopfHtml) gibt es nur noch zum Vergleich auf der Testseite.
   const html = varianteA(d).replace('<div class="tt va">', '<div class="tt vd">')
     .replace(/class="trend sm"/g, 'class="trend"').replace('<th class="sm"></th>', '<th></th>');   // Trend auch am Handy (Stefan, 05.12.)
   const ohneKopf = html.replace(kopf(d), kopfHtml || "");
-  return ohneKopf.replace(fuss(d), `<div class="tt-fuss tt-fuss-d">${esc(stand(d.abgerufen))}</div>`);
+  const auf = d.zeilen.some(z=>z.aufstieg), rel = d.zeilen.some(z=>z.relegation), ab = d.zeilen.some(z=>z.abstieg);
+  const leg = (auf||rel||ab) ? `<span class="tt-legende">${auf?'<span><i style="background:#1f1f1f"></i>Aufstieg</span>':""}${rel?'<span><i style="background:#6d6d6d"></i>Relegation</span>':""}${ab?'<span><i style="background:#b5b5b5"></i>Abstieg</span>':""}</span>` : "";
+  return ohneKopf.replace(fuss(d), `<div class="tt-fuss tt-fuss-d"><span>${esc(stand(d.abgerufen))}</span>${leg}</div>`);   // Legende wieder dabei (Stefan, 06.12.)
 }
 // Ueberschrift wie "Spiele" auf der Mannschaftsseite (.tm-wt: fett, 19 px)
 function titel(text){ return `<div class="tt-titel">${esc(text)}</div>`; }
