@@ -141,6 +141,17 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 .tm-w>div{flex:1 1 440px;min-width:0}
 .tm-wt{font-weight:700;font-size:19px;margin-bottom:8px}
 .tm-w iframe{display:block;width:100%;border:0}
+/* Spiele-Kasten: am Handy als eigener, scrollbarer Kasten erkennbar (Stefan, 06.12.) */
+.tm-spiele{position:relative}
+.tm-wisch{display:none}
+@media (max-width:700px){
+.tm-w{gap:34px}
+.tm-spiele{border:1px solid #cfcac4;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px #fff}
+.tm-spiele iframe{height:560px!important}
+.tm-spiele::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;pointer-events:none;background:linear-gradient(rgba(255,255,255,0),#fff 85%)}
+.tm-wisch{display:block;margin:8px 0 0;font-size:14px;color:#666}
+.tm-wisch .fa{color:#e3001b;margin-right:4px}
+}
 .tm-tlink{display:flex;flex-direction:column}
 .tm-sf img{display:block;width:100%;height:auto}
 .tm-sf .tm-sf-hoch{display:none}
@@ -261,7 +272,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 </div></div>
 <div class="tm" id="spiele">
 <h2 class="tm-h2">Spiele und Tabelle</h2>
-<div class="tm-box tm-in"><div class="tm-w"><div><div class="tm-wt">Spiele</div><iframe src="https://myhometsv.github.io/fussball-widgets/?w=b-jugend-spiele" style="height:900px" loading="lazy" title="Spiele B-Jugend (U17) (fussball.de)"></iframe></div><div><div class="tm-wt">Tabelle</div><iframe src="https://myhometsv.github.io/fussball-widgets/?w=b-jugend-tabelle" style="height:900px" loading="lazy" title="Tabelle B-Jugend (U17) (fussball.de)"></iframe></div></div></div>
+<div class="tm-box tm-in"><div class="tm-w"><div><div class="tm-spiele"><iframe src="https://myhometsv.github.io/fussball-widgets/?w=b-jugend-spiele" style="height:800px" loading="lazy" title="Spiele B-Jugend (U17) (fussball.de)"></iframe></div><div class="tm-wisch"><i class="fa fa-hand-o-up"></i> Im Kasten wischen für weitere Spiele</div></div><div><iframe class="tm-tab-auto" src="https://myhometsv.github.io/fussball-widgets/tabellen/?m=b-jugend&amp;v=d" style="height:420px" loading="lazy" title="Tabelle B-Jugend (U17)"></iframe><script>/* Eigene Tabelle (GitHub MyHomeTSV/fussball-widgets/tabellen): Höhe passt sich dem Inhalt an. Ohne Skript bleibt die feste Höhe. */addEventListener("message",function(e){if(e.origin!=="https://myhometsv.github.io"||!e.data||!e.data.tsvTabelle)return;document.querySelectorAll("iframe.tm-tab-auto").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.ceil(e.data.tsvTabelle)+"px";});});</script></div></div></div>
 </div>
 <div class="tm" id="foerderer"><label class="tm-nwf-band" for="pop-nwf" role="button" tabindex="0" title="Unsere Nachwuchsförderer" aria-label="Unsere Nachwuchsförderer, alle ansehen">
 <div class="tm-nwf-dank" style="text-align:center;font-weight:700;font-size:16px;color:#b20a1e;margin:2px 0 8px">Danke an unsere Nachwuchsförderer für die Unterstützung!</div>
