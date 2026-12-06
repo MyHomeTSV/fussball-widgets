@@ -215,6 +215,8 @@ a.sp:hover,a.sp:focus-visible{background:#fbeaec!important;outline:none}
   if (window.ResizeObserver) new ResizeObserver(melden).observe(document.getElementById('seite')); else setInterval(melden, 1000);
   addEventListener('message', function(e){
     if (!e.data || typeof e.data.tsvPlatz !== 'number' || e.source !== parent) return;
+    // Die Homepage passt die Höhe an: dann keinen eigenen Scrollbalken (sonst bleibt er manchmal sichtbar)
+    document.documentElement.style.overflowY = 'hidden';
     var neu = Math.max(0, Math.round(e.data.tsvPlatz));
     if (neu !== platz) { platz = neu; if (modus === 'naechste' && daten) naechste(); else widgetHoehe(); }
   });
