@@ -1,8 +1,8 @@
 {
   "stoerung": false,
-  "letzter_erfolg": "2026-12-05",
+  "letzter_erfolg": "2026-12-06",
   "fehler_seit": "",
   "fehler": "",
   "unbekannt": [],
-  "_hinweis": "stoerung = true: fussball.de liefert seit mehr als 6 Stunden keine lesbaren Daten. Die Seite zeigt dann das normale fussball.de-Widget, der Flow in Office 365 meldet es an das Sammelpostfach. unbekannt = Mannschaften ohne Regel in mannschaften.json."
+  "_hinweis": "stoerung = true: fussball.de liefert seit mindestens 4 Stunden keine lesbaren Daten. Die Seite zeigt dann das normale fussball.de-Widget, der Flow in Office 365 meldet es an das Sammelpostfach. unbekannt = Mannschaften ohne Regel in mannschaften.json."
 }
