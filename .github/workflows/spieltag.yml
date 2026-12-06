@@ -2,7 +2,9 @@ name: Spieltag-Kalender holen
 
 on:
   schedule:
-    - cron: "41 5-21/2 * * *"   # alle 2 Stunden von ca. 6:41 bis 22:41 Uhr deutscher Zeit
+    # Zeiten in UTC. Winter: Uhrzeit +1, Sommer: +2. Nachts kein Abruf.
+    - cron: "41 5,10,16 * * 1-5"         # Mo-Fr 3x: ca. 6:41, 11:41, 17:41 Uhr (Sommer eine Stunde spaeter)
+    - cron: "41 5,7,9,11,14,17 * * 0,6"  # Sa/So 6x: ca. 6:41, 8:41, 10:41, 12:41, 15:41, 18:41 Uhr (kurzfristige Absagen)
   workflow_dispatch:            # von Hand starten: Actions > Spieltag-Kalender holen > Run workflow
   push:
     branches: [main]
@@ -46,7 +48,7 @@ jobs:
           fi
           # Commit-Text als Signal fuer den Flow in Office 365 (liest den Feed
           # https://github.com/MyHomeTSV/fussball-widgets/commits/main/spieltag/status.json.atom):
-          #   STOERUNG …  = fussball.de liefert seit mehr als 6 Stunden nichts Lesbares
+          #   STOERUNG …  = fussball.de liefert seit mindestens 4 Stunden nichts Lesbares (frühestens beim 2. Fehlversuch)
           #   WIEDER OK … = Abruf klappt wieder
           #   HINWEIS …   = neue Mannschaft ohne Regel in mannschaften.json
           neu=$(jq -r '.stoerung' spieltag/status.json)

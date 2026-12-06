@@ -385,7 +385,8 @@ def logos_holen(termine):
 
 # ---------------------------------------------------------------- Hauptteil
 
-STOERUNG_AB = dt.timedelta(hours=6)  # so lange darf fussball.de haken, bevor es als Stoerung gilt
+STOERUNG_AB = dt.timedelta(hours=4)  # so lange darf fussball.de haken, bevor es als Stoerung gilt
+# Bei den Abrufzeiten (Mo-Fr 3x, Sa/So 6x) ist das fruehestens der zweite Fehlversuch in Folge.
 
 
 def status_schreiben(jetzt, fehler=None, unbekannt=None):
@@ -419,7 +420,7 @@ def status_schreiben(jetzt, fehler=None, unbekannt=None):
             "fehler": str(fehler)[:300],
             "unbekannt": alt.get("unbekannt", []),
         }
-    daten["_hinweis"] = ("stoerung = true: fussball.de liefert seit mehr als 6 Stunden keine lesbaren Daten. "
+    daten["_hinweis"] = ("stoerung = true: fussball.de liefert seit mindestens 4 Stunden keine lesbaren Daten. "
                          "Die Seite zeigt dann das normale fussball.de-Widget, der Flow in Office 365 meldet es "
                          "an das Sammelpostfach. unbekannt = Mannschaften ohne Regel in mannschaften.json.")
     if daten != alt:
