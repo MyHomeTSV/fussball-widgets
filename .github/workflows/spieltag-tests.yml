@@ -1,0 +1,31 @@
+name: Spieltag testen
+
+# Prueft bei jeder Aenderung am Spieltag-Abruf, ob Startseite und Mannschaftsseiten noch richtig gebaut werden
+# (Schritt S5). Testdaten: echte Antworten von fussball.de in spieltag/test/roh, dazu nachgestellte Faelle
+# (Zuordnung, Hallenturnier, Pause, Absage, Jahres- und Saisonwechsel, Fehler, Stoerung).
+# Es wird nichts bei fussball.de abgerufen. Schlaegt ein Test fehl, ist die Aenderung rot markiert.
+
+on:
+  push:
+    paths:
+      - "spieltag/abruf.py"
+      - "spieltag/mannschaften.json"
+      - "spieltag/orte.json"
+      - "spieltag/test/**"
+      - "tabellen/mannschaften.json"
+      - ".github/workflows/spieltag-tests.yml"
+  pull_request:
+    paths:
+      - "spieltag/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testfaelle ausfuehren
+        run: python3 -m unittest discover -s spieltag/test -v

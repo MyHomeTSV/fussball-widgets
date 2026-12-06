@@ -6,7 +6,11 @@ Quelle: der Vereinsspielplan bei fussball.de, abgefragt ueber einen Datumsbereic
 Ergebnisse werden nicht gelesen (bei fussball.de verschluesselt).
 
 Schreibt:
-  spieltag/spiele.json  - die Termine fuer die Seite
+  spieltag/spiele.json  - die Termine fuer die Seite (Startseite, diese Woche plus 4 weitere)
+  spieltag/je_mannschaft/<name>.json - die naechsten Spiele je Mannschaft fuer die Mannschaftsseiten,
+                          bis 16 Wochen voraus (Namen und Nummern aus tabellen/mannschaften.json)
+  spieltag/je_mannschaft/_weiter.json - Zwischenspeicher fuer die Wochen nach dem Kalender-Zeitraum,
+                          einmal am Tag geholt
   spieltag/status.json  - ob der letzte Abruf geklappt hat (liest auch der Stoerungs-Flow in Office 365)
   spieltag/logos/       - Vereinslogos, hier zwischengespeichert
 
@@ -25,6 +29,7 @@ from zoneinfo import ZoneInfo
 
 VEREIN_ID = "00ES8GN80K000068VV0AG08LVUPGND5I"  # TSV Grossenkneten bei fussball.de
 WOCHEN = 5           # diese Woche plus 4 weitere
+WEITER_WOCHEN = 16   # so weit voraus fuer die Mannschaftsseiten (Winter- und Sommerpause ueberbruecken)
 SEITE = 100          # Spiele je Abfrage (fussball.de blaettert dann weiter)
 BASIS = "https://www.fussball.de"
 ZEITZONE = ZoneInfo("Europe/Berlin")
@@ -33,6 +38,9 @@ ORDNER = os.path.dirname(os.path.abspath(__file__))
 LOGOS = os.path.join(ORDNER, "logos")
 SPIELE = os.path.join(ORDNER, "spiele.json")
 STATUS = os.path.join(ORDNER, "status.json")
+JE = os.path.join(ORDNER, "je_mannschaft")
+WEITER = os.path.join(JE, "_weiter.json")
+TABELLEN_LISTE = os.path.join(ORDNER, "..", "tabellen", "mannschaften.json")
 
 KOPF = {
     "User-Agent": "Mozilla/5.0 (TSV Grossenkneten Homepage; Spieltag-Kalender)",
@@ -301,7 +309,7 @@ def termine_bauen(spiele, regeln, art_namen, orte, unbekannt):
         einzel.append({
             "datum": s["datum"], "zeit": s["zeit"], "art": s["art"], "wettbewerb": s["wettbewerb"],
             "mannschaft": mannschaft["name"], "reihenfolge": mannschaft["reihenfolge"],
-            "fd_name": unser["name"], "logo": unser["verein_id"],
+            "fd_name": unser["name"], "team_id": unser["team_id"], "logo": unser["verein_id"],
             "gegner": gegner_info, "wir_heim": wir_heim,
             "ort_kennzeichen": ort_kennzeichnen(s, wir_heim, orte),
             "ort": s.get("ort", ""), "status": status_text(s["info"]), "link": s["link"],
@@ -383,6 +391,92 @@ def logos_holen(termine):
     return vorhanden
 
 
+# ---------------------------------------------------------------- Mannschaftsseiten
+
+def json_lesen(pfad):
+    try:
+        with open(pfad, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def json_schreiben(pfad, daten):
+    """Schreibt nur, wenn sich etwas geaendert hat (keine unnoetigen Eintraege im Repo)."""
+    neu = json.dumps(daten, ensure_ascii=False, indent=1)
+    alt = ""
+    if os.path.exists(pfad):
+        with open(pfad, encoding="utf-8") as f:
+            alt = f.read().rstrip("\n")
+    if neu != alt:
+        os.makedirs(os.path.dirname(pfad), exist_ok=True)
+        with open(pfad, "w", encoding="utf-8") as f:
+            f.write(neu + "\n")
+        return True
+    return False
+
+
+def weiter_holen(jetzt, ab, regeln_datei, orte, unbekannt, holen=None, erzwingen=False):
+    """Spiele nach dem Kalender-Zeitraum (ab = erster Tag danach) bis WEITER_WOCHEN ab heute.
+    Nur einmal am Tag (bzw. wenn sich der Zeitraum verschiebt). Klappt es nicht, bleibt der alte Stand."""
+    holen = holen or spielplan_html
+    alt = json_lesen(WEITER) or {}
+    heute = jetzt.date().isoformat()
+    bis = (jetzt.date() + dt.timedelta(weeks=WEITER_WOCHEN)).isoformat()
+    if alt.get("abgerufen") == heute and alt.get("von") == ab and not alt.get("fehler") and not erzwingen:
+        return alt
+    try:
+        spiele = []
+        for stueck in holen(ab, bis):
+            spiele.extend(spiele_lesen(stueck))
+        termine = termine_bauen(spiele, regeln_datei["regeln"], regeln_datei.get("art_namen", {}), orte, unbekannt)
+        return {"abgerufen": heute, "von": ab, "bis": bis, "termine": termine}
+    except Exception as fehler:
+        print("HINWEIS: weitere Wochen nicht geholt, alter Stand bleibt:", fehler)
+        neu = dict(alt)
+        neu["fehler"] = str(fehler)[:200]
+        return neu
+
+
+def je_mannschaft_bauen(jetzt, kalender_bis, kalender, weiter, liste):
+    """Naechste Spiele je Mannschaft. Zuordnung zuerst ueber die Mannschaftsnummer (bleibt ueber Saisons
+    gleich), sonst ueber den Namen aus den Regeln (fuer Hallen- und Zusatzeintraege mit eigener Nummer).
+    Innerhalb des Kalender-Zeitraums zaehlen die frischen Termine (Absagen!), danach der Tagesstand."""
+    heute = jetzt.date().isoformat()
+    alle = [t for t in kalender if t["datum"] >= heute]
+    alle += [t for t in (weiter.get("termine") or []) if kalender_bis < t["datum"]]
+    alle.sort(key=lambda t: (t["datum"], t["zeit"] or "99:99", t.get("reihenfolge", 50)))
+    unsere_ids = {m["team_id"] for m in liste.values()}
+    bis = max(kalender_bis, weiter.get("bis") or "") if weiter.get("termine") is not None else kalender_bis
+    ergebnis = {}
+    for schluessel, m in liste.items():
+        eigene = []
+        for t in alle:
+            tid = t.get("team_id") or ""
+            if tid == m["team_id"] or (tid not in unsere_ids and t["mannschaft"] == m["name"]):
+                e = {k: v for k, v in t.items() if k not in ("reihenfolge", "fd_name", "team_id", "mannschaft")}
+                eigene.append(e)
+        ergebnis[schluessel] = {
+            "mannschaft": m["name"],
+            "stand": heute,
+            "bis": bis,
+            "termine": eigene,
+        }
+    return ergebnis
+
+
+def je_mannschaft_schreiben(daten):
+    os.makedirs(JE, exist_ok=True)
+    for schluessel, inhalt in daten.items():
+        inhalt = dict(inhalt)
+        inhalt["_hinweis"] = ("Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten "
+                              "erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause.")
+        json_schreiben(os.path.join(JE, schluessel + ".json"), inhalt)
+    for datei in os.listdir(JE):  # abgemeldete Mannschaften entfernen
+        if datei.endswith(".json") and not datei.startswith("_") and datei[:-5] not in daten:
+            os.remove(os.path.join(JE, datei))
+
+
 # ---------------------------------------------------------------- Hauptteil
 
 STOERUNG_AB = dt.timedelta(hours=4)  # so lange darf fussball.de haken, bevor es als Stoerung gilt
@@ -429,8 +523,23 @@ def status_schreiben(jetzt, fehler=None, unbekannt=None):
             f.write("\n")
 
 
-def main():
-    jetzt = dt.datetime.now(ZEITZONE)
+def mit_speichern(name, holen):
+    """Fuer Testfaelle: speichert die Original-Antworten unter spieltag/test/roh/ (SPIELTAG_ROH=1)."""
+    def h(von, bis):
+        stuecke = holen(von, bis)
+        ordner = os.path.join(ORDNER, "test", "roh")
+        os.makedirs(ordner, exist_ok=True)
+        for i, x in enumerate(stuecke):
+            with open(os.path.join(ordner, f"{name}-{i + 1}.html"), "w", encoding="utf-8") as f:
+                f.write(x)
+        return stuecke
+    return h
+
+
+def main(jetzt=None, holen=None):
+    jetzt = jetzt or dt.datetime.now(ZEITZONE)
+    holen = holen or spielplan_html
+    roh = bool(os.environ.get("SPIELTAG_ROH"))
     montag = (jetzt - dt.timedelta(days=jetzt.weekday())).date()
     bis = montag + dt.timedelta(days=7 * WOCHEN - 1)
     unbekannt = set()
@@ -438,7 +547,7 @@ def main():
         regeln_datei = laden_json("mannschaften.json")
         orte = laden_json("orte.json")["orte"]
         spiele = []
-        for stueck in spielplan_html(montag.isoformat(), bis.isoformat()):
+        for stueck in (mit_speichern("kalender", holen) if roh else holen)(montag.isoformat(), bis.isoformat()):
             spiele.extend(spiele_lesen(stueck))
         termine = termine_bauen(spiele, regeln_datei["regeln"], regeln_datei.get("art_namen", {}), orte, unbekannt)
         if spiele and not termine:
@@ -448,8 +557,13 @@ def main():
         status_schreiben(jetzt, fehler=fehler)
         return 0  # kein roter Haken bei GitHub: gemeldet wird ueber status.json und den Flow
 
-    logos = logos_holen(termine)
-    for t in termine:
+    # Mannschaftsseiten: weitere Wochen (einmal am Tag) dazu
+    weiter = weiter_holen(jetzt, (bis + dt.timedelta(days=1)).isoformat(), regeln_datei, orte, unbekannt,
+                          mit_speichern("weiter", holen) if roh else holen, erzwingen=roh)
+    liste = (json_lesen(TABELLEN_LISTE) or {}).get("mannschaften") or {}
+
+    logos = logos_holen(termine + (weiter.get("termine") or []))
+    for t in termine + (weiter.get("termine") or []):
         t["logo"] = t["logo"] if t["logo"] in logos else ""
         for g in (t["gegner"] if isinstance(t["gegner"], list) else [t["gegner"]]):
             g["logo"] = g["logo"] if g["logo"] in logos else ""
@@ -458,14 +572,10 @@ def main():
         "von": montag.isoformat(), "bis": bis.isoformat(),
         "termine": termine,
     }
-    neu = json.dumps(ausgabe, ensure_ascii=False, indent=1)
-    alt = ""
-    if os.path.exists(SPIELE):
-        with open(SPIELE, encoding="utf-8") as f:
-            alt = f.read().rstrip("\n")
-    if neu != alt:
-        with open(SPIELE, "w", encoding="utf-8") as f:
-            f.write(neu + "\n")
+    json_schreiben(SPIELE, ausgabe)
+    json_schreiben(WEITER, weiter)
+    if liste:
+        je_mannschaft_schreiben(je_mannschaft_bauen(jetzt, bis.isoformat(), termine, weiter, liste))
     status_schreiben(jetzt, unbekannt=unbekannt)
     print(len(spiele), "Spiele gelesen,", len(termine), "Termine gespeichert.",
           ("Unbekannte Mannschaften: " + ", ".join(sorted(unbekannt))) if unbekannt else "")
