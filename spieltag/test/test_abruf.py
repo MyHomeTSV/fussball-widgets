@@ -1,0 +1,343 @@
+"""Testfaelle fuer spieltag/abruf.py (Schritt S5: naechste Spiele auf den Mannschaftsseiten).
+
+Laufen bei GitHub automatisch bei jeder Aenderung am Abruf (Ablauf "Spieltag testen"),
+von Hand:  python3 -m unittest discover -s spieltag/test -v
+
+Nur Standardbibliothek, es wird nichts bei fussball.de abgerufen:
+  - test/roh/kalender-*.html und weiter-*.html sind echte Antworten von fussball.de, gespeichert mit
+    Actions > Spieltag-Kalender holen > Run workflow > Haken "Original-Antworten speichern".
+    Fehlen sie, werden diese Tests uebersprungen.
+  - Alles andere (Zuordnung, Hallenturnier, Pause, Absage, Jahres- und Saisonwechsel, Fehler,
+    Stoerung) wird mit kuenstlichen Antworten im Aufbau des Vereinsspielplans nachgestellt.
+"""
+import contextlib
+import datetime as dt
+import glob
+import io
+import json
+import os
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+SPIELTAG = os.path.dirname(HIER)
+sys.path.insert(0, SPIELTAG)
+import abruf  # noqa: E402
+
+with open(os.path.join(SPIELTAG, "..", "tabellen", "mannschaften.json"), encoding="utf-8") as f:
+    LISTE = json.load(f)["mannschaften"]
+with open(os.path.join(SPIELTAG, "mannschaften.json"), encoding="utf-8") as f:
+    REGELN = json.load(f)
+with open(os.path.join(SPIELTAG, "orte.json"), encoding="utf-8") as f:
+    ORTE = json.load(f)["orte"]
+
+TSV = abruf.VEREIN_ID
+ID_1H = LISTE["1-herren"]["team_id"]
+ID_2H = LISTE["2-herren"]["team_id"]
+ID_C1 = LISTE["c1-jugend"]["team_id"]
+ID_C1_HALLE = "02N731F97C000000VS5489B2VUET0P3R"  # Zusatzeintrag C-Junioren I (Halle), eigene Nummer
+GEGNER = "00ES8GN7U4000043VV0AG08LVUPGND5I"
+Z = abruf.ZEITZONE
+
+
+# ---------------------------------------------------------------- kuenstliche Antworten
+
+def verein(name, verein_id, team_id):
+    return (f'<td class="column-club"><a href="https://www.fussball.de/mannschaft/x/-/saison/2627/team-id/{team_id}">'
+            f'<div class="club-logo"><span data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/3/id/{verein_id}"></span></div>'
+            f'<div class="club-name">{name}</div></a></td>')
+
+
+def spiel(datum, zeit, art, wettbewerb, heim, gast, info="", ort="Sportplatz, Am Esch, 26197 Großenkneten"):
+    """Ein Spiel im Aufbau des Vereinsspielplans: Kopfzeile, Spielzeile, Ortszeile."""
+    tag = dt.date.fromisoformat(datum).strftime("%d.%m.%Y")
+    kopf = f'<tr class="row-headline"><td colspan="5">Samstag, {tag} - {zeit} | {art} | {wettbewerb}</td></tr>'
+    score = (f'<td class="column-score"><a href="https://www.fussball.de/spiel/x/-/spiel/ABC{datum}">'
+             f'<span class="info-text">{info}</span></a></td>')
+    zeile = f'<tr class="odd">{verein(*heim)}<td class="column-colon">:</td>{verein(*gast)}{score}</tr>'
+    return kopf + zeile + f'<tr class="row-venue"><td colspan="5">{ort}</td></tr>'
+
+
+def seite(*spiele):
+    return ('<table class="table"><thead><tr><th>Datum | Zeit</th></tr></thead><tbody>'
+            + "".join(spiele) + "</tbody></table>")
+
+
+HERREN_1 = ("TSV Grossenkneten", TSV, ID_1H)
+HERREN_2 = ("TSV Grossenkneten II", TSV, ID_2H)
+C1 = ("JSG Grossenkneten U15 I", TSV, ID_C1)
+C1_HALLE = ("JSG Grossenkneten U15 I", TSV, ID_C1_HALLE)
+
+
+def fremd(name="SV Gegner"):
+    return (name, GEGNER, "02ZZZZZZZZ000000VS5489B2VUET0P3R")
+
+
+class Holen:
+    """Ersetzt den Abruf bei fussball.de: liefert je Zeitraum die passenden Spiele, zaehlt die Aufrufe."""
+
+    def __init__(self, spiele, fehler_ab=None):
+        self.spiele = spiele  # Liste (datum, html)
+        self.aufrufe = []
+        self.fehler_ab = fehler_ab
+
+    def __call__(self, von, bis):
+        self.aufrufe.append((von, bis))
+        if self.fehler_ab is not None and len(self.aufrufe) > self.fehler_ab:
+            raise RuntimeError("fussball.de nicht erreichbar")
+        return [seite(*[h for d, h in self.spiele if von <= d <= bis])]
+
+
+def termine(*spiele):
+    gelesen = abruf.spiele_lesen(seite(*spiele))
+    return abruf.termine_bauen(gelesen, REGELN["regeln"], REGELN.get("art_namen", {}), ORTE, set())
+
+
+# ---------------------------------------------------------------- Tests
+
+class Zuordnung(unittest.TestCase):
+    def test_nummer_wird_mitgeschrieben(self):
+        t = termine(spiel("2026-12-12", "14:00", "Herren", "Bezirksliga", HERREN_1, fremd()))
+        self.assertEqual(t[0]["team_id"], ID_1H)
+        self.assertEqual(t[0]["mannschaft"], "1. Herren")
+
+    def test_jede_mannschaft_nur_ihre_spiele(self):
+        jetzt = dt.datetime(2026, 12, 7, 10, 0, tzinfo=Z)
+        k = termine(
+            spiel("2026-12-12", "14:00", "Herren", "Bezirksliga", HERREN_1, fremd()),
+            spiel("2026-12-13", "11:00", "Herren", "1. Kreisklasse", fremd("TuS Andere"), HERREN_2),
+        )
+        e = abruf.je_mannschaft_bauen(jetzt, "2027-01-10", k, {}, LISTE)
+        self.assertEqual([t["datum"] for t in e["1-herren"]["termine"]], ["2026-12-12"])
+        self.assertEqual([t["datum"] for t in e["2-herren"]["termine"]], ["2026-12-13"])
+        self.assertEqual(e["3-herren"]["termine"], [])
+        self.assertEqual(set(e), set(LISTE))
+
+    def test_nummer_geht_vor_namen(self):
+        """Saisonwechsel: fussball.de benennt um, die Nummer bleibt -> Spiel bleibt bei der richtigen Mannschaft."""
+        jetzt = dt.datetime(2027, 8, 2, 10, 0, tzinfo=Z)
+        umbenannt = ("JSG Grossenkneten U15", TSV, ID_C1)  # Regel wuerde nicht mehr auf "1. C" passen
+        k = termine(spiel("2027-08-14", "11:00", "C-Junioren", "Kreisliga", umbenannt, fremd()))
+        e = abruf.je_mannschaft_bauen(jetzt, "2027-09-05", k, {}, LISTE)
+        self.assertEqual(len(e["c1-jugend"]["termine"]), 1)
+        self.assertEqual(e["c2-jugend"]["termine"], [])
+
+    def test_hallenturnier_ueber_namen(self):
+        """Hallen-Zusatzeintrag hat eine eigene Nummer: Zuordnung ueber den Namen, als ein Turnier."""
+        jetzt = dt.datetime(2026, 12, 7, 10, 0, tzinfo=Z)
+        ort = "Halle, Sporthalle Gymnasium Wildeshausen, Humboldtstr. 3, 27793 Wildeshausen"
+        k = termine(
+            spiel("2026-12-12", "10:00", "C-Junioren", "Hallen-Kreisturnier", C1_HALLE, fremd("SV A"), ort=ort),
+            spiel("2026-12-12", "10:30", "C-Junioren", "Hallen-Kreisturnier", fremd("SV B"), C1_HALLE, ort=ort),
+        )
+        e = abruf.je_mannschaft_bauen(jetzt, "2027-01-10", k, {}, LISTE)
+        t = e["c1-jugend"]["termine"]
+        self.assertEqual(len(t), 1)
+        self.assertTrue(t[0]["turnier"])
+        self.assertEqual(t[0]["spiele"], 2)
+        self.assertEqual(t[0]["bis"], "10:30")
+        self.assertEqual(e["c2-jugend"]["termine"], [])
+
+
+class Zeitraum(unittest.TestCase):
+    def test_vergangene_tage_fallen_weg_heute_bleibt(self):
+        jetzt = dt.datetime(2026, 12, 9, 20, 0, tzinfo=Z)
+        k = termine(
+            spiel("2026-12-08", "19:30", "Herren", "Bezirksliga", HERREN_1, fremd()),
+            spiel("2026-12-09", "19:30", "Herren", "Bezirksliga", HERREN_1, fremd()),
+        )
+        e = abruf.je_mannschaft_bauen(jetzt, "2027-01-10", k, {}, LISTE)
+        self.assertEqual([t["datum"] for t in e["1-herren"]["termine"]], ["2026-12-09"])
+
+    def test_jahreswechsel_sortiert(self):
+        jetzt = dt.datetime(2026, 12, 28, 10, 0, tzinfo=Z)
+        k = termine(spiel("2027-01-02", "13:00", "Herren", "Testspiel", HERREN_1, fremd()))
+        w = {"bis": "2027-04-19", "termine": termine(
+            spiel("2027-02-14", "15:00", "Herren", "Bezirksliga", fremd(), HERREN_1),
+            spiel("2027-01-31", "13:00", "Herren", "Bezirksliga", HERREN_1, fremd()))}
+        e = abruf.je_mannschaft_bauen(jetzt, "2027-01-31", k, w, LISTE)
+        self.assertEqual([t["datum"] for t in e["1-herren"]["termine"]], ["2027-01-02", "2027-02-14"])
+        self.assertEqual(e["1-herren"]["bis"], "2027-04-19")
+
+    def test_absage_im_kalender_zaehlt(self):
+        """Innerhalb des Kalender-Zeitraums gilt der frische Stand, nicht der Tagesstand von morgens."""
+        jetzt = dt.datetime(2026, 12, 12, 9, 0, tzinfo=Z)
+        k = termine(spiel("2026-12-12", "14:00", "Herren", "Bezirksliga", HERREN_1, fremd(), info="Absetzung"))
+        w = {"bis": "2027-04-03", "termine": termine(spiel("2026-12-12", "14:00", "Herren", "Bezirksliga", HERREN_1, fremd()))}
+        e = abruf.je_mannschaft_bauen(jetzt, "2027-01-10", k, w, LISTE)
+        self.assertEqual(len(e["1-herren"]["termine"]), 1)
+        self.assertEqual(e["1-herren"]["termine"][0]["status"], "Abgesagt")
+
+    def test_pause_ohne_spiele(self):
+        jetzt = dt.datetime(2027, 6, 20, 10, 0, tzinfo=Z)
+        e = abruf.je_mannschaft_bauen(jetzt, "2027-07-25", [], {"bis": "2027-10-10", "termine": []}, LISTE)
+        self.assertEqual(e["1-herren"]["termine"], [])
+        self.assertEqual(e["1-herren"]["bis"], "2027-10-10")
+        self.assertEqual(e["1-herren"]["stand"], "2027-06-20")
+
+
+class WeitereWochen(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.p = mock.patch.object(abruf, "WEITER", os.path.join(self.tmp.name, "_weiter.json"))
+        self.p.start()
+
+    def tearDown(self):
+        self.p.stop()
+        self.tmp.cleanup()
+
+    def test_nur_einmal_am_tag(self):
+        h = Holen([("2027-02-14", spiel("2027-02-14", "15:00", "Herren", "Bezirksliga", HERREN_1, fremd()))])
+        jetzt = dt.datetime(2026, 12, 7, 7, 0, tzinfo=Z)
+        w = abruf.weiter_holen(jetzt, "2027-01-11", REGELN, ORTE, set(), h)
+        self.assertEqual(len(w["termine"]), 1)
+        self.assertEqual(w["bis"], "2027-03-29")
+        abruf.json_schreiben(abruf.WEITER, w)
+        abruf.weiter_holen(jetzt.replace(hour=18), "2027-01-11", REGELN, ORTE, set(), h)
+        self.assertEqual(len(h.aufrufe), 1)
+        abruf.weiter_holen(jetzt + dt.timedelta(days=1), "2027-01-11", REGELN, ORTE, set(), h)
+        self.assertEqual(len(h.aufrufe), 2)
+
+    def test_fehler_alter_stand_bleibt_und_neuer_versuch(self):
+        h = Holen([("2027-02-14", spiel("2027-02-14", "15:00", "Herren", "Bezirksliga", HERREN_1, fremd()))], fehler_ab=1)
+        jetzt = dt.datetime(2026, 12, 7, 7, 0, tzinfo=Z)
+        abruf.json_schreiben(abruf.WEITER, abruf.weiter_holen(jetzt, "2027-01-11", REGELN, ORTE, set(), h))
+        with contextlib.redirect_stdout(io.StringIO()):
+            w = abruf.weiter_holen(jetzt + dt.timedelta(days=1), "2027-01-11", REGELN, ORTE, set(), h)
+        self.assertIn("fehler", w)
+        self.assertEqual(len(w["termine"]), 1)  # alter Stand bleibt
+        abruf.json_schreiben(abruf.WEITER, w)
+        h.fehler_ab = None
+        w = abruf.weiter_holen((jetzt + dt.timedelta(days=1)).replace(hour=12), "2027-01-11", REGELN, ORTE, set(), h)
+        self.assertNotIn("fehler", w)
+        self.assertEqual(len(h.aufrufe), 3)
+
+
+class Stoerung(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.p = mock.patch.object(abruf, "STATUS", os.path.join(self.tmp.name, "status.json"))
+        self.p.start()
+
+    def tearDown(self):
+        self.p.stop()
+        self.tmp.cleanup()
+
+    def lesen(self):
+        with open(abruf.STATUS, encoding="utf-8") as f:
+            return json.load(f)
+
+    def test_erst_beim_zweiten_fehlversuch_werktags(self):
+        abruf.status_schreiben(dt.datetime(2026, 12, 8, 6, 41, tzinfo=Z), fehler="kaputt")
+        self.assertFalse(self.lesen()["stoerung"])
+        abruf.status_schreiben(dt.datetime(2026, 12, 8, 11, 41, tzinfo=Z), fehler="kaputt")
+        self.assertTrue(self.lesen()["stoerung"])
+        abruf.status_schreiben(dt.datetime(2026, 12, 8, 17, 41, tzinfo=Z))
+        self.assertFalse(self.lesen()["stoerung"])
+
+    def test_wochenende_zwei_stunden_reichen_nicht(self):
+        abruf.status_schreiben(dt.datetime(2026, 12, 12, 6, 41, tzinfo=Z), fehler="kaputt")
+        abruf.status_schreiben(dt.datetime(2026, 12, 12, 8, 41, tzinfo=Z), fehler="kaputt")
+        self.assertFalse(self.lesen()["stoerung"])
+        abruf.status_schreiben(dt.datetime(2026, 12, 12, 10, 41, tzinfo=Z), fehler="kaputt")
+        self.assertTrue(self.lesen()["stoerung"])
+
+
+class GanzerLauf(unittest.TestCase):
+    """main() in einem leeren Ordner: Startseite und Mannschaftsseiten werden geschrieben."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        t = self.tmp.name
+        tab = os.path.join(t, "tabellen_mannschaften.json")
+        with open(tab, "w", encoding="utf-8") as f:
+            json.dump({"mannschaften": LISTE}, f)
+        self.patches = [mock.patch.object(abruf, k, os.path.join(t, v)) for k, v in
+                        [("SPIELE", "spiele.json"), ("STATUS", "status.json"), ("JE", "je"),
+                         ("WEITER", "je/_weiter.json"), ("LOGOS", "logos")]]
+        self.patches.append(mock.patch.object(abruf, "TABELLEN_LISTE", tab))
+        self.patches.append(mock.patch.object(abruf, "logos_holen", lambda termine: set()))
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        self.tmp.cleanup()
+
+    def lauf(self, jetzt, holen):
+        with contextlib.redirect_stdout(io.StringIO()):
+            abruf.main(jetzt, holen)
+
+    def lesen(self, name):
+        with open(os.path.join(self.tmp.name, name), encoding="utf-8") as f:
+            return json.load(f)
+
+    def test_winterpause(self):
+        """Im Dezember liegt das naechste Spiel der 1. Herren Ende Januar, weit hinter dem Kalender."""
+        h = Holen([
+            ("2026-12-12", spiel("2026-12-12", "13:00", "C-Junioren", "Hallen-Kreisturnier", C1_HALLE, fremd())),
+            ("2027-01-31", spiel("2027-01-31", "13:00", "Herren", "Bezirksliga", HERREN_1, fremd())),
+        ])
+        self.lauf(dt.datetime(2026, 12, 7, 6, 41, tzinfo=Z), h)
+        self.assertEqual(len(h.aufrufe), 2)  # Kalender und weitere Wochen
+        start = self.lesen("spiele.json")
+        self.assertEqual(set(start), {"von", "bis", "termine"})
+        self.assertEqual(len(start["termine"]), 1)  # Startseite: nur ihr Zeitraum
+        herren = self.lesen("je/1-herren.json")
+        self.assertEqual([t["datum"] for t in herren["termine"]], ["2027-01-31"])
+        self.assertTrue(self.lesen("je/c1-jugend.json")["termine"][0]["turnier"])
+        self.assertEqual(self.lesen("je/3-herren.json")["termine"], [])
+        self.lauf(dt.datetime(2026, 12, 7, 11, 41, tzinfo=Z), h)
+        self.assertEqual(len(h.aufrufe), 3)  # weitere Wochen nur einmal am Tag
+        self.assertFalse(self.lesen("status.json")["stoerung"])
+
+    def test_abruf_kaputt_alles_bleibt_stehen(self):
+        h = Holen([("2026-12-12", spiel("2026-12-12", "14:00", "Herren", "Bezirksliga", HERREN_1, fremd()))])
+        self.lauf(dt.datetime(2026, 12, 7, 6, 41, tzinfo=Z), h)
+        vorher = self.lesen("je/1-herren.json")
+        h.fehler_ab = 0
+        self.lauf(dt.datetime(2026, 12, 8, 6, 41, tzinfo=Z), h)
+        self.lauf(dt.datetime(2026, 12, 8, 11, 41, tzinfo=Z), h)
+        self.assertEqual(self.lesen("je/1-herren.json"), vorher)
+        st = self.lesen("status.json")
+        self.assertTrue(st["stoerung"])
+        self.assertEqual(st["letzter_erfolg"], "2026-12-07")
+
+    def test_abgemeldete_mannschaft_verschwindet(self):
+        h = Holen([])
+        os.makedirs(os.path.join(self.tmp.name, "je"))
+        with open(os.path.join(self.tmp.name, "je", "alt-mannschaft.json"), "w") as f:
+            f.write("{}")
+        self.lauf(dt.datetime(2026, 12, 7, 6, 41, tzinfo=Z), h)
+        self.assertFalse(os.path.exists(os.path.join(self.tmp.name, "je", "alt-mannschaft.json")))
+        self.assertTrue(os.path.exists(os.path.join(self.tmp.name, "je", "_weiter.json")))
+
+
+ROH = sorted(glob.glob(os.path.join(HIER, "roh", "*.html")))
+
+
+@unittest.skipUnless(ROH, "keine echten Antworten gespeichert")
+class EchteAntworten(unittest.TestCase):
+    def test_echte_seiten_werden_gelesen(self):
+        for pfad in ROH:
+            with open(pfad, encoding="utf-8") as f:
+                html = f.read()
+            if "<table" not in html:
+                continue  # leere Seite (z. B. Pause) ist erlaubt
+            spiele = abruf.spiele_lesen(html)
+            unbekannt = set()
+            t = abruf.termine_bauen(spiele, REGELN["regeln"], REGELN.get("art_namen", {}), ORTE, unbekannt)
+            with self.subTest(datei=os.path.basename(pfad)):
+                self.assertTrue(spiele)
+                self.assertTrue(t, "kein Spiel unserem Verein zugeordnet")
+                for x in t:
+                    self.assertRegex(x["datum"], r"^\d{4}-\d{2}-\d{2}$")
+                    self.assertRegex(x["team_id"], r"^[0-9A-Z]{20,}$")
+                    self.assertTrue(x["gegner"])
+
+
+if __name__ == "__main__":
+    unittest.main()

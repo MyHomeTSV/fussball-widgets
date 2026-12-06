@@ -6,12 +6,18 @@ on:
     - cron: "41 5,10,16 * * 1-5"         # Mo-Fr 3x: ca. 6:41, 11:41, 17:41 Uhr (Sommer eine Stunde spaeter)
     - cron: "41 5,7,9,11,14,17 * * 0,6"  # Sa/So 6x: ca. 6:41, 8:41, 10:41, 12:41, 15:41, 18:41 Uhr (kurzfristige Absagen)
   workflow_dispatch:            # von Hand starten: Actions > Spieltag-Kalender holen > Run workflow
+    inputs:
+      roh:
+        description: "Original-Antworten von fussball.de fuer die Testfaelle speichern (spieltag/test/roh)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:                      # nach Änderungen an der Zuordnung sofort neu aufbauen
       - "spieltag/mannschaften.json"
       - "spieltag/orte.json"
       - "spieltag/abruf.py"
+      - "tabellen/mannschaften.json"
 
 permissions:
   contents: write
@@ -30,6 +36,8 @@ jobs:
 
       - name: Spiele bei fussball.de abrufen
         run: python3 spieltag/abruf.py
+        env:
+          SPIELTAG_ROH: ${{ inputs.roh && '1' || '' }}
 
       - name: Aenderungen speichern
         run: |
