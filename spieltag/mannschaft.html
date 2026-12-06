@@ -18,8 +18,8 @@
 
   Höhe und Anzahl: Die Seite meldet ihre Höhe an die Homepage ({tsvSpiele: px}). Die Homepage
   meldet zurück, wie hoch die Tabelle daneben ist ({tsvPlatz: px}, 0 = Tabelle steht darunter).
-  Dann zeigt die Seite so viele Spiele, wie neben die Tabelle passen, sonst 3.
-  Ohne Skript auf der Homepage: 3 Spiele, feste Höhe des iframes.
+  Dann zeigt die Seite so viele Spiele, wie neben die Tabelle passen (mindestens 4), sonst 4 (Handy, Stefan 06.12.).
+  Ohne Skript auf der Homepage: 4 Spiele, feste Höhe des iframes (470 px).
 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700&amp;display=swap">
 <style>
@@ -173,16 +173,16 @@ a.sp:hover,a.sp:focus-visible{background:#fbeaec!important;outline:none}
           (daten.bis ? 'Bis zum ' + tt(ausIso(daten.bis)) + ausIso(daten.bis).getFullYear() + ' steht noch nichts im Spielplan. ' : '') +
           'Sobald neue Spiele feststehen, erscheinen sie hier.</div>';
     } else {
-      h = '<ul class="liste">' + liste.slice(0, platz ? 40 : 3).map(function(t){ return zeile(t, jetzt); }).join('') + '</ul>';
+      h = '<ul class="liste">' + liste.slice(0, platz ? 40 : 4).map(function(t){ return zeile(t, jetzt); }).join('') + '</ul>';
     }
     var st = daten.stand ? ausIso(daten.stand) : null;
     h += '<div class="fuss"><span>' + (st ? 'Stand: ' + tt(st) + st.getFullYear() : '') + '</span>' +
          (widgetName ? '<button type="button" data-alle>Alle Spiele und Ergebnisse ›</button>' : '') + '</div>';
     inhalt.innerHTML = h;
-    // Neben der Tabelle: so viele Spiele, wie in ihre Höhe passen (mindestens 3)
+    // Neben der Tabelle: so viele Spiele, wie in ihre Höhe passen (mindestens 4)
     if (platz) {
       var seite = document.getElementById('seite'), li = inhalt.querySelectorAll('.liste li');
-      for (var i = li.length - 1; i >= 3 && seite.getBoundingClientRect().height > platz; i--) li[i].remove();
+      for (var i = li.length - 1; i >= 4 && seite.getBoundingClientRect().height > platz; i--) li[i].remove();
     }
   }
 
