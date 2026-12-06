@@ -1,0 +1,47 @@
+{
+ "mannschaft": "A-Jugend U19",
+ "stand": "2026-12-06",
+ "bis": "2027-03-28",
+ "termine": [
+  {
+   "datum": "2026-12-13",
+   "zeit": "14:30",
+   "art": "A-Junioren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "TSV Ganderkesee I",
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "SG DHI Harpstedt",
+     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JFV Delmenhorst II",
+     "logo": "02B0SQBA5K000000VS5489B5VVH98KVI"
+    },
+    {
+     "name": "JSG Stenum/Bookholzberg U19 I",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TV Jahn Delmenhorst I",
+     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Harpstedt"
+   },
+   "ort": "Halle, Sporthalle Harpstedt, Schwarzer-Berg-Weg, 27243 Harpstedt",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/jsg-grossenkneten-tsv-ganderkesee-i/-/spiel/032O9PG1H0000000VS5489BUVT7T9F23",
+   "turnier": true,
+   "spiele": 5,
+   "bis": "17:18"
+  }
+ ],
+ "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
+}

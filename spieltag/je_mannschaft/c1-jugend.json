@@ -1,0 +1,47 @@
+{
+ "mannschaft": "1. C-Jugend U15",
+ "stand": "2026-12-06",
+ "bis": "2027-03-28",
+ "termine": [
+  {
+   "datum": "2026-12-06",
+   "zeit": "15:00",
+   "art": "C-Junioren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "JSG Delmenhorst U15 II",
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Wittekind-Wildeshausen III",
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JSG Stenum/Bookholzberg U15 VII",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TV Jahn Delmenhorst I",
+     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "SV Atlas Delmenhorst",
+     "logo": "01DBP4HPIG000000VV0AG811VS3T747R"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim in Huntlosen"
+   },
+   "ort": "Halle, Huntlosen, Sporthalle Marschkamp, Marschkamp 1, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/jsg-grossenkneten-i-jsg-delmenhorst-u15-ii/-/spiel/032K45V1AG000000VS5489BTVSIO88SN",
+   "turnier": true,
+   "spiele": 5,
+   "bis": "17:48"
+  }
+ ],
+ "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
+}

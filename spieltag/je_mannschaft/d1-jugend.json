@@ -1,0 +1,43 @@
+{
+ "mannschaft": "1. D-Jugend U13",
+ "stand": "2026-12-06",
+ "bis": "2027-03-28",
+ "termine": [
+  {
+   "datum": "2026-12-12",
+   "zeit": "15:00",
+   "art": "D-Junioren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "SV GW Kleinenkneten",
+     "logo": "00ES8GN80K000067VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TUS Hasbergen U13",
+     "logo": "00ES8GN7U4000047VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TV Munderloh U13",
+     "logo": "00ES8GN80K00006HVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TSV Ganderkesee U13 II",
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim in Huntlosen"
+   },
+   "ort": "Halle, Huntlosen, Sporthalle Marschkamp, Marschkamp 1, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/sv-gw-kleinenkneten-jsg-grossenkneten-u13-3/-/spiel/032PS7AILK000000VS5489BTVSIO88SN",
+   "turnier": true,
+   "spiele": 4,
+   "bis": "17:33"
+  }
+ ],
+ "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
+}

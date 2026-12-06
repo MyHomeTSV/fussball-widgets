@@ -1,0 +1,160 @@
+{
+ "mannschaft": "1. Herren",
+ "stand": "2026-12-06",
+ "bis": "2027-03-28",
+ "termine": [
+  {
+   "datum": "2027-01-31",
+   "zeit": "13:00",
+   "art": "Herren",
+   "wettbewerb": "Bezirksfreundschaftsspiele",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "SV Hansa Friesoythe",
+    "logo": "00ES8GN7U400002QVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-sv-hansa-friesoythe/-/spiel/032EI8TCM8000000VS5489BTVU989P58",
+   "turnier": false
+  },
+  {
+   "datum": "2027-02-07",
+   "zeit": "15:00",
+   "art": "Herren",
+   "wettbewerb": "Bezirksfreundschaftsspiele",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "SV Molbergen",
+    "logo": "00ES8GN7U400003AVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-sv-molbergen/-/spiel/032EI94PR0000000VS5489BTVU989P58",
+   "turnier": false
+  },
+  {
+   "datum": "2027-02-12",
+   "zeit": "19:30",
+   "art": "Herren",
+   "wettbewerb": "Bezirksfreundschaftsspiele",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "SV DJK Elsten",
+    "logo": "00ES8GN7U400002IVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-sv-djk-elsten/-/spiel/032EI9BTUS000000VS5489BTVU989P58",
+   "turnier": false
+  },
+  {
+   "datum": "2027-02-19",
+   "zeit": "19:30",
+   "art": "Herren",
+   "wettbewerb": "Bezirksfreundschaftsspiele",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "TuS Lutten",
+    "logo": "00ES8GN81S00002SVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-tus-lutten/-/spiel/032JG7HA3O000000VS5489BTVU989P58",
+   "turnier": false
+  },
+  {
+   "datum": "2027-02-26",
+   "zeit": "20:00",
+   "art": "Herren",
+   "wettbewerb": "Bezirksliga",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "SV Turabdin Delmenhorst",
+    "logo": "00ES8GN7U400004AVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-sv-turabdin-delmenhorst/-/spiel/0315G5PKP0000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-03-07",
+   "zeit": "15:00",
+   "art": "Herren",
+   "wettbewerb": "Bezirksliga",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "FC Hude",
+    "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Hude"
+   },
+   "ort": "Rasenplatz, Waldstadion Hude A Rasenplatz, Am Stadion 2, 27798 Hude",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/fc-hude-tsv-grossenkneten/-/spiel/0315G5PJM8000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-03-14",
+   "zeit": "15:00",
+   "art": "Herren",
+   "wettbewerb": "Bezirksliga",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "TuS „Frei-weg“ Petersfehn",
+    "logo": "00ES8GN7SS00009KVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-tus-%E2%80%9Efrei-weg%E2%80%9C-petersfehn/-/spiel/0315G5PJ44000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-03-21",
+   "zeit": "15:00",
+   "art": "Herren",
+   "wettbewerb": "Bezirksliga",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "1.FC Nordenham",
+    "logo": "00ES8GN81S00003SVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Nordenham"
+   },
+   "ort": "Kunstrasenplatz, Nordenham, Plaatweg, B-Platz (Kunstrasen/Flut), Plaatweg, 26954 Nordenham",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/1fc-nordenham-tsv-grossenkneten/-/spiel/0315G5PI6K000000VS5489BUVSBBVPEU",
+   "turnier": false
+  }
+ ],
+ "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
+}
