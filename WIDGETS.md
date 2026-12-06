@@ -68,7 +68,7 @@ Einbau auf einer Mannschaftsseite (Beispiel 1. Herren, Namen wie in `tabellen/ma
 <script>addEventListener("message",function(e){if(e.origin!=="https://myhometsv.github.io"||!e.data||!e.data.tsvTabelle)return;document.querySelectorAll("iframe.tm-tab-auto").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.ceil(e.data.tsvTabelle)+"px";});});</script>
 ```
 
-Die Überschrift „Tabelle <Staffel>“ bringt die Tabelle selbst mit, auf der Mannschaftsseite also keine eigene Überschrift „Tabelle“ darüber setzen. Das kleine Skript passt die Höhe an die Tabelle an (Handy und PC). Ohne Skript bleiben 820 px, das reicht für 16 Mannschaften.
+Über Spielen und Tabelle steht keine Überschrift: beide beginnen direkt mit dem schwarzen Balken (gleiche Höhe und gleicher Hintergrund wie bei fussball.de). Das kleine Skript passt die Höhe an die Tabelle an (Handy und PC). Ohne Skript bleiben 820 px, das reicht für 16 Mannschaften.
 Namen für `m=`: 1-herren, 2-herren, 3-herren, a-jugend, b-jugend, c1-jugend, c2-jugend, d1-jugend, d2-jugend.
 
 ## Logo-Laufband „Danke an alle, die uns unterstützen“
