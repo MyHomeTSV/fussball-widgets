@@ -114,6 +114,15 @@ body.einbettung .tt{box-shadow:none}   /* steht auf der Homepage schon in einem 
 .tt-fuss-d{padding:8px 14px;font-size:13px;color:#777}
 /* Schwarzer Balken wie der Kopf der fussball.de-Widgets: 52 px, rgb(25,25,30) mit Punktmuster (Stefan, 06.12.) */
 .vd th{height:52px;box-sizing:border-box;padding-top:0;padding-bottom:0;vertical-align:middle;background:rgb(25,25,30) url(muster.svg) repeat-x 0 calc(100% + 2px)/7px 203px}
+/* Schrift passend zu den fussball.de-Widgets daneben (Mannschaften dort 16 px), Stefan 06.12. */
+.tt.vd{font-size:16px}
+.vd th{font-size:15px;letter-spacing:.05em}
+.vd .logo{width:26px;height:26px;flex-basis:26px}
+.tt-fuss-d{font-size:14px}
+@container (max-width:520px){
+  .tt.vd{font-size:15px}
+  .vd th{font-size:13px;letter-spacing:.03em}
+}
 .tt-leer{padding:18px 14px;font-size:15px;color:#444}
 /* Testseite selbst am Handy: eine Spalte, kein Handy-Rahmen (man ist ja schon am Handy) */
 @media (max-width:900px){
