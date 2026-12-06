@@ -1,0 +1,43 @@
+{
+ "mannschaft": "1. E-Jugend U11",
+ "stand": "2026-12-06",
+ "bis": "2027-03-28",
+ "termine": [
+  {
+   "datum": "2026-12-13",
+   "zeit": "10:34",
+   "art": "E-Junioren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "FC Hude U11 V",
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "FC Huntlosen U11",
+     "logo": "00ES8GN80K00006FVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TV Jahn Delmenhorst U11 III",
+     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TUS Heidkrug U11 III",
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim in Huntlosen"
+   },
+   "ort": "Halle, Huntlosen, Sporthalle Marschkamp, Marschkamp 1, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-u11-i-fc-hude-u11-v/-/spiel/032SRHVAM4000000VS5489BTVV1E3JJR",
+   "turnier": true,
+   "spiele": 4,
+   "bis": "12:16"
+  }
+ ],
+ "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
+}

@@ -1,0 +1,59 @@
+{
+ "mannschaft": "F-Jugend U9",
+ "stand": "2026-12-06",
+ "bis": "2027-03-28",
+ "termine": [
+  {
+   "datum": "2027-01-24",
+   "zeit": "10:10",
+   "art": "F-Junioren",
+   "wettbewerb": "Kreisturnier",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "TSV Ganderkesee U9 I",
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "SG DHI Harpstedt U9 I",
+     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TV Dötlingen U9 III",
+     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TV Dötlingen U9 I",
+     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "FC Hude U9 II",
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TSV Ganderkesee U9 II",
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TV Dötlingen U9 II",
+     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TUS Hasbergen U9 I",
+     "logo": "00ES8GN7U4000047VV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heimspiel"
+   },
+   "ort": "",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-u9-i-tsv-ganderkesee-u9-i/-/spiel/032TLV00A4000000VS5489BTVV1E3JJR",
+   "turnier": true,
+   "spiele": 8,
+   "bis": "12:25"
+  }
+ ],
+ "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
+}

@@ -1,0 +1,63 @@
+{
+ "mannschaft": "G-Jugend U7 II",
+ "stand": "2026-12-06",
+ "bis": "2027-03-28",
+ "termine": [
+  {
+   "datum": "2027-01-23",
+   "zeit": "10:10",
+   "art": "G-Junioren",
+   "wettbewerb": "Kreisturnier",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "SV Achternmeer U7 I",
+     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "Bookholzberger TB U7 I",
+     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Wittekind-Wildeshausen U7 II",
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Stenum U7 III",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Stenum U 7 I",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "Ahlhorner SV U7 I",
+     "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JSG Delmenhorst U7 I",
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Wittekind-Wildeshausen U7 I",
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Stenum U7 II",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heimspiel"
+   },
+   "ort": "",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-u7-ii-sv-achternmeer-u7-i/-/spiel/032TLI9O2G000000VS5489BTVV1E3JJR",
+   "turnier": true,
+   "spiele": 9,
+   "bis": "12:34"
+  }
+ ],
+ "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
+}
