@@ -5,13 +5,63 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
 body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;background:#ddd url(https://tsv-grossenkneten.de/files/tsv/bg-full-page.jpg) center top/cover fixed}
-.kopf{background:#e3001b;color:#fff;height:60px;display:flex;align-items:center;justify-content:flex-end;gap:22px;padding:0 6%;font-weight:700;font-size:13px;text-transform:uppercase}
-.hinweis{background:#1f1f1f;color:#fff;font-size:14px;padding:8px 16px;text-align:center}
+.hinweis{max-width:1140px;margin:0 auto 30px;background:#1f1f1f;color:#fff;font-size:14px;padding:8px 16px;text-align:center}
 #main{max-width:1140px;margin:30px auto;padding:0 15px}
+body{padding-top:60px}
+#navbarHeader{position:fixed;top:0;left:0;right:0;z-index:1030;height:60px;background:#e2001a;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:height .3s}
+#navbarHeader .in{max-width:1170px;margin:0 auto;height:100%;position:relative;display:flex;align-items:center;justify-content:flex-end;gap:22px;padding:0 15px;color:#fff;font:700 12px Arial,sans-serif;text-transform:uppercase}
+#navbarHeader img{position:absolute;left:20px;top:15px;width:125px;height:125px;transition:all .3s}
+#navbarHeader.small{height:40px}#navbarHeader.small img{width:30px;height:30px;top:5px}
+#navbarHeader .burger{display:none}
+@media (max-width:991px){#navbarHeader.small{height:60px}#navbarHeader img,#navbarHeader.small img{width:44px;height:44px;top:8px;left:15px}#navbarHeader .pt{display:none}#navbarHeader .burger{display:block}}
 </style></head><body>
-<div class="hinweis">Vorschau außerhalb der Homepage. Kopf und Hintergrund sind nur angedeutet, der Inhalt ist der Code für Contao.</div>
-<div class="kopf"><span>Home</span><span>Aktuelles</span><span>TSV-Fanshop</span><span>Sportangebot</span><span>Das ist der TSV</span><span>Service</span><span>Mein TSV</span></div>
+<nav id="navbarHeader"><div class="in"><img src="https://tsv-grossenkneten.de/files/tsv-design/img/logo-tsv.png" alt="TSV Großenkneten" loading="lazy" decoding="async"><span class="pt">Home</span><span class="pt">Aktuelles</span><span class="pt">TSV-Fanshop</span><span class="pt">Sportangebot</span><span class="pt">Das ist der TSV</span><span class="pt">Service</span><span class="pt">Mein TSV</span><svg class="burger" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div></nav><script>addEventListener('scroll',function(){document.getElementById('navbarHeader').classList.toggle('small',scrollY>200)},{passive:true});</script>
 <div id="main">
+<style>
+.fl{position:sticky;top:60px;z-index:1020;margin:0 0 22px;font-family:'Roboto Condensed',Arial,sans-serif;font-size:16px;line-height:1.3;text-transform:none;color:#262626}
+body:has(#navbarHeader.small) .fl{top:40px}
+.fl *{box-sizing:border-box}
+.fl-cb{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.fl-bar{position:relative;display:flex;align-items:center;gap:18px;min-height:52px;padding:0 20px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:padding-left .3s}
+.fl .fl-t{color:#e3001b;font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.fl-nav{display:flex;align-items:center;gap:18px;min-width:0}
+.fl .fl-l{display:flex;align-items:center;gap:4px;color:#262626;text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap;cursor:pointer;margin:0;padding:15px 0 12px;border-bottom:3px solid transparent}
+.fl .fl-l:hover{color:#e3001b}
+.fl .fl-l.akt,.fl-cb:checked~.fl-bar .fl-m{color:#e3001b;border-bottom-color:#e3001b}
+.fl-pf{transition:transform .2s}.fl-cb:checked~.fl-bar .fl-pf{transform:rotate(180deg)}
+.fl .fl-hilfe{display:inline-flex;align-items:center;gap:8px;background:#e3001b;color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:9px 18px;border-radius:50px;box-shadow:0 0 0 4px rgba(227,0,27,.18),0 3px 8px rgba(0,0,0,.25);white-space:nowrap}
+.fl-hilfe i{font-size:17px;line-height:1}
+.fl-wo,.fl .fl-menu,.fl-links,.fl-hilfe2{display:none}
+.fl .fl-bg{display:none;position:fixed;inset:0;z-index:-1;margin:0;background:rgba(20,20,20,.45);cursor:default}
+.fl-cb:checked~.fl-bg{display:block}
+.fl-panel{display:none;position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 130px);overflow:auto;background:#fff;border-top:4px solid #e3001b;box-shadow:0 14px 34px rgba(0,0,0,.3);padding:20px 24px 16px}
+.fl-cb:checked~.fl-panel{display:block}
+.fl-gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.fl-h{color:#e3001b;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+.fl-ts{display:flex;flex-wrap:wrap;gap:6px}
+.fl .fl-ts a{background:#f5f3f1;color:#262626;text-decoration:none;font-weight:700;font-size:15px;padding:7px 11px}
+.fl .fl-ts a:hover,.fl .fl-ts a.akt{background:#e3001b;color:#fff}
+.fl-unten{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid #ece9e5;font-size:15px}
+.fl .fl-unten a{color:#b20a1e;font-weight:700;text-decoration:none}
+@media (min-width:992px){body:has(#navbarHeader:not(.small)) .fl-bar{padding-left:160px}}
+@media (max-width:1199px){
+.fl-nav,.fl .fl-bar>.fl-t{display:none}
+.fl-bar{gap:10px;min-height:50px;padding:0 10px 0 14px}
+.fl-wo{display:block;line-height:1.1;min-width:0}.fl-wo b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl .fl-wo .fl-t{font-size:12px;letter-spacing:.1em}
+.fl .fl-menu{display:flex;align-items:center;gap:6px;margin:0 0 0 auto;background:#e3001b;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;cursor:pointer}
+.fl-cb:checked~.fl-bar .fl-menu{background:#262626}
+.fl-panel{padding:8px 14px 18px;max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px)}
+.fl-links{display:block;margin-bottom:12px}
+.fl .fl-links a{display:flex;justify-content:space-between;align-items:center;padding:11px 2px;border-bottom:1px solid #ece9e5;color:#262626;text-decoration:none;font-weight:700;font-size:17px}
+.fl .fl-links a.akt{color:#e3001b}
+.fl-gr{grid-template-columns:minmax(0,1fr);gap:14px}
+.fl-unten{display:none}
+.fl-hilfe2{display:block;text-align:center;margin-top:18px}
+}
+@media (max-width:991px){.fl{top:60px!important}}
+</style>
+<div class="fl" id="fussball-leiste"><input type="checkbox" class="fl-cb" id="fl-cb" aria-hidden="true" tabindex="-1"><div class="fl-bar"><a class="fl-t" href="fussballseite.html">Fußball</a><div class="fl-wo"><a class="fl-t" href="fussballseite.html">Fußball</a><b>2. D-Jugend (U12)</b></div><nav class="fl-nav" aria-label="Fußball"><a class="fl-l" href="fussballseite.html">Start</a><label class="fl-l fl-m akt" for="fl-cb" role="button" tabindex="0">Mannschaften <svg class="fl-pf" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></label><a class="fl-l" href="fussballseite.html#spieltag">Spieltag</a><a class="fl-l" href="fussballseite.html#mitmachen">Mitmachen</a><a class="fl-l" href="fussballseite.html#partner">Unterstützer werden</a><a class="fl-l" href="https://tsv-grossenkneten.de/kinderschutzkonzeptfussball">Kinderschutz</a></nav><label class="fl-menu" for="fl-cb" role="button" tabindex="0">Menü <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></label></div><label class="fl-bg" for="fl-cb" aria-label="Menü schließen"></label><div class="fl-panel"><nav class="fl-links" aria-label="Fußball-Bereiche"><a href="fussballseite.html">Fußball-Startseite<span aria-hidden="true">›</span></a><a href="fussballseite.html#spieltag">Spieltag<span aria-hidden="true">›</span></a><a href="fussballseite.html#mitmachen">Mitmachen<span aria-hidden="true">›</span></a><a href="fussballseite.html#partner">Unterstützer werden<span aria-hidden="true">›</span></a><a href="https://tsv-grossenkneten.de/kinderschutzkonzeptfussball">Kinderschutz<span aria-hidden="true">›</span></a></nav><div class="fl-gr"><div><p class="fl-h">Herren</p><div class="fl-ts"><a href="erste-herren.html">1. Herren</a><a href="zweite-herren.html">2. Herren</a><a href="dritte-herren.html">3. Herren</a><a href="ue32.html">Ü32</a><a href="ue48.html">Ü48</a></div></div><div><p class="fl-h">Jugend A–D</p><div class="fl-ts"><a href="a-jugend.html">A-Jugend</a><a href="b-jugend.html">B-Jugend</a><a href="c-jugend.html">1. C-Jugend</a><a href="c-jugend-2.html">2. C-Jugend</a><a href="d-jugend.html">1. D-Jugend</a><a class="akt" href="d-jugend-2.html">2. D-Jugend</a></div></div><div><p class="fl-h">Kinderfußball</p><div class="fl-ts"><a href="e-jugend.html">1. E-Jugend</a><a href="e-jugend-2.html">2. E-Jugend</a><a href="f-jugend.html">F-Jugend</a><a href="g-jugend.html">G-Jugend</a><a href="bambini.html">Bambini</a></div></div></div><div class="fl-unten"><a href="fussballseite.html">← Zur Fußball-Startseite</a><a href="fussballseite.html#teams">Alle Teams mit Fotos →</a></div><div class="fl-hilfe2"><a class="fl-hilfe" href="https://forms.office.com/e/Y8W7WWFFii" target="_blank" rel="noopener"><i class="fa fa-comment"></i> HILFE · ANONYM MELDEN</a></div></div></div>
 <style>
 .tm{font-family:'Roboto Condensed',Arial,sans-serif;color:#262626;font-size:17px;line-height:1.5;text-transform:none;margin:0 0 24px}
 .tm *{box-sizing:border-box}
@@ -223,7 +273,6 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 }
 </style>
 <div class="tm">
-<div class="tm-crumb"><a href="fussballseite.html">Fußball</a> › Jugend › <strong>2. D-Jugend (U12)</strong></div>
 <div class="tm-box">
 <div class="tm-fotobox"><img class="tm-fotobg" src="https://myhometsv.github.io/fussball-widgets/vorschau/bilder/2026_U13II.jpg" srcset="https://myhometsv.github.io/fussball-widgets/vorschau/bilder/2026_U13II-m.jpg 800w, https://myhometsv.github.io/fussball-widgets/vorschau/bilder/2026_U13II.jpg 1600w" sizes="(max-width: 820px) 100vw, 1200px" alt="" aria-hidden="true"><img class="tm-foto" src="https://myhometsv.github.io/fussball-widgets/vorschau/bilder/2026_U13II.jpg" srcset="https://myhometsv.github.io/fussball-widgets/vorschau/bilder/2026_U13II-m.jpg 800w, https://myhometsv.github.io/fussball-widgets/vorschau/bilder/2026_U13II.jpg 1600w" sizes="(max-width: 820px) 100vw, 1200px" fetchpriority="high" alt="Mannschaftsfoto 2. D-Jugend (U12)"><div class="tm-fotonote">Foto: Saison 2026/27</div><label class="tm-fotohw" for="pop-hinweis" role="button" tabindex="0">Nicht auf dem Foto sein? Sag Bescheid.</label><a class="tm-nav tm-nav-l" href="d-jugend.html" aria-label="Vorherige Mannschaft: 1. D-Jugend"><span class="tm-nav-p"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tm-nav-n">1. D-Jugend</span></a><a class="tm-nav tm-nav-r" href="e-jugend.html" aria-label="Nächste Mannschaft: 1. E-Jugend"><span class="tm-nav-p"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tm-nav-n">1. E-Jugend</span></a></div>
 <div class="tm-band"><div class="tm-band-l"><div class="tm-kicker">Fußball · Jugend · JSG Großenkneten</div><h1>2. D-Jugend (U12)</h1><div class="tm-satz">Der jüngere D-Jahrgang sammelt Spielpraxis.</div></div><div class="tm-band-r"><div class="tm-plogos"><label class="tm-plogo tm-nwf-k" for="pop-nwf" role="button" tabindex="0" title="Alle Nachwuchsförderer ansehen" aria-label="Alle Nachwuchsförderer ansehen"><img src="bilder/nachwuchsfoerderer.png" alt="Danke an unsere Nachwuchsförderer" loading="lazy" decoding="async"><b class="tm-nwf-plus" aria-hidden="true">+</b></label></div></div></div>
@@ -339,4 +388,4 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:14px;bac
 <div style="font-size:15px;font-weight:700;margin-top:14px">Dazu kommen, unabhängig von der Stufe:</div>
 <div class="tm-leg"><div class="tm-leg-z"><span class="tm-liz t-ks" title="TSV Kinderschutz-Pass"><b><i class="fa fa-shield"></i></b>TSV Kinderschutz-Pass</span><div>Unser eigener Pass: Hat jeder Trainer, Co-Trainer und Betreuer, der den Kinderschutz-Pass der Fußballabteilung gemacht hat.</div></div><div class="tm-leg-z"><span class="tm-liz t-kitz" title="NFV Kindertrainer"><b><i class="fa fa-child"></i></b>NFV Kindertrainer</span><div>Kindertrainer-Zertifikat für Trainer von Bambini bis E-Jugend, 20 Lerneinheiten. Vom DFB entwickelt, erworben beim NFV.</div></div><div class="tm-leg-z"><span class="tm-liz t-tw" title="DFB Torwart-Basiskurs"><b><i class="fa fa-hand-paper-o"></i></b>DFB Torwart-Basiskurs</span><div>Grundausbildung für Torwarttrainer, 40 Lerneinheiten.</div></div></div>
 </div></div></div></div>
-</div></body></html>
+</div><div class="hinweis">Vorschau außerhalb der Homepage. Das rote Band oben und der Hintergrund sind nur nachgebaut, der Inhalt ist der Code für Contao.</div></body></html>
