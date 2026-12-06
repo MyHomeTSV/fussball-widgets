@@ -141,6 +141,38 @@ class Zuordnung(unittest.TestCase):
         self.assertEqual(e["c2-jugend"]["termine"], [])
 
 
+class OhneTabelle(unittest.TestCase):
+    """E-, F-, G-Jugend und Ue32 haben keine Tabelle: Zuordnung nur ueber den Namen."""
+
+    def liste(self):
+        l = dict(LISTE)
+        for k, n in REGELN["mannschaftsseiten"].items():
+            if not k.startswith("_"):
+                l[k] = {"name": n, "team_id": ""}
+        return l
+
+    def test_namen_ohne_nummer(self):
+        jetzt = dt.datetime(2026, 12, 7, 10, 0, tzinfo=Z)
+        k = termine(
+            spiel("2026-12-13", "10:00", "F-Junioren", "Hallenturnier", ("JSG Grossenkneten U8 II", TSV, "02UK7DR53C000000VS5489BRVS0D3BPJ"), fremd()),
+            spiel("2026-12-13", "12:00", "F-Junioren", "Hallenturnier", ("JSG Grossenkneten U8 I", TSV, "02UK7DT85K000000VS5489BRVS0D3BPJ"), fremd()),
+            spiel("2026-12-14", "19:00", "Herren Ü32", "Kreispokal", ("TSV Grossenkneten", TSV, "03127JIROC000000VS5489BRVV9R0K3A"), fremd()),
+            spiel("2026-12-12", "14:00", "Herren", "Bezirksliga", HERREN_1, fremd()),
+        )
+        e = abruf.je_mannschaft_bauen(jetzt, "2027-01-10", k, {}, self.liste())
+        self.assertEqual([t["zeit"] for t in e["f-jugend-u8-2"]["termine"]], ["10:00"])
+        self.assertEqual([t["zeit"] for t in e["f-jugend-u8-1"]["termine"]], ["12:00"])
+        self.assertEqual([t["datum"] for t in e["ue32"]["termine"]], ["2026-12-14"])
+        self.assertEqual([t["datum"] for t in e["1-herren"]["termine"]], ["2026-12-12"])  # Ue32 nicht bei der 1. Herren
+        self.assertEqual(e["g-jugend-u7-1"]["termine"], [])
+
+    def test_alle_seiten_haben_ein_widget(self):
+        with open(os.path.join(SPIELTAG, "..", "widgets.json"), encoding="utf-8") as f:
+            w = json.load(f)["widgets"]
+        for k in self.liste():
+            self.assertIn(k + "-spiele", w)
+
+
 class Zeitraum(unittest.TestCase):
     def test_vergangene_tage_fallen_weg_heute_bleibt(self):
         jetzt = dt.datetime(2026, 12, 9, 20, 0, tzinfo=Z)
@@ -290,6 +322,7 @@ class GanzerLauf(unittest.TestCase):
         self.assertEqual([t["datum"] for t in herren["termine"]], ["2027-01-31"])
         self.assertTrue(self.lesen("je/c1-jugend.json")["termine"][0]["turnier"])
         self.assertEqual(self.lesen("je/3-herren.json")["termine"], [])
+        self.assertEqual(self.lesen("je/g-jugend-u7-1.json")["termine"], [])  # Seite ohne Tabelle bekommt auch eine Datei
         self.lauf(dt.datetime(2026, 12, 7, 11, 41, tzinfo=Z), h)
         self.assertEqual(len(h.aufrufe), 3)  # weitere Wochen nur einmal am Tag
         self.assertFalse(self.lesen("status.json")["stoerung"])
