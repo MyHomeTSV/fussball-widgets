@@ -10,6 +10,7 @@
    "mannschaft": "2. D-Jugend U13",
    "reihenfolge": 15,
    "fd_name": "JSG Grossenkneten U12",
+   "team_id": "03257DBQ7C000000VS5489BSVTGFBIDF",
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": [
     {
@@ -52,6 +53,7 @@
    "mannschaft": "E-Jugend U10",
    "reihenfolge": 18,
    "fd_name": "TSV Großenkneten U10",
+   "team_id": "02UGNGE22C000000VS5489BRVU8PIU17",
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": [
     {
@@ -94,6 +96,7 @@
    "mannschaft": "1. C-Jugend U15",
    "reihenfolge": 12,
    "fd_name": "JSG Grossenkneten I",
+   "team_id": "02N731F97C000000VS5489B2VUET0P3R",
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": [
     {
@@ -136,6 +139,7 @@
    "mannschaft": "E-Jugend U10 II",
    "reihenfolge": 18,
    "fd_name": "TSV Großenkneten U10 II",
+   "team_id": "0323MHLVL0000000VS5489BRVSFQFD2E",
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": [
     {
@@ -170,6 +174,7 @@
    "mannschaft": "2. D-Jugend U13",
    "reihenfolge": 15,
    "fd_name": "JSG Grossenkneten U13 2",
+   "team_id": "0323MMKUD0000000VS5489BRVSFQFD2E",
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": [
     {
@@ -212,6 +217,7 @@
    "mannschaft": "1. D-Jugend U13",
    "reihenfolge": 14,
    "fd_name": "JSG Grossenkneten U13",
+   "team_id": "03257DBQ7C000000VS5489BSVTGFBIDF",
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": [
     {
@@ -250,6 +256,7 @@
    "mannschaft": "1. E-Jugend U11",
    "reihenfolge": 16,
    "fd_name": "TSV Großenkneten U11 I",
+   "team_id": "02QSPK7C94000000VS5489B2VUEKSRPC",
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": [
     {
@@ -288,6 +295,7 @@
    "mannschaft": "A-Jugend U19",
    "reihenfolge": 10,
    "fd_name": "JSG Großenkneten",
+   "team_id": "02UGNDRN6S000000VS5489BRVU8PIU17",
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": [
     {

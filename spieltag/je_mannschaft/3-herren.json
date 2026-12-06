@@ -1,0 +1,65 @@
+{
+ "mannschaft": "3. Herren",
+ "stand": "2026-12-06",
+ "bis": "2027-03-28",
+ "termine": [
+  {
+   "datum": "2027-03-07",
+   "zeit": "11:00",
+   "art": "Herren",
+   "wettbewerb": "2.Kreisklasse",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "TuS Heidkrug II",
+    "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Delmenhorst"
+   },
+   "ort": "Rasenplatz, Platz B - Nebenplatz -, Bürgerkampweg, 27751 Delmenhorst",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tus-heidkrug-ii-tsv-grossenkneten-iii/-/spiel/0317D05B0K000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-03-13",
+   "zeit": "18:30",
+   "art": "Herren",
+   "wettbewerb": "2.Kreisklasse",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "KSV Hicretspor Delmenh. II",
+    "logo": "00ES8GN7U4000044VV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-iii-ksv-hicretspor-delmenhorst-ii/-/spiel/0317D05AEO000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-03-19",
+   "zeit": "19:30",
+   "art": "Herren",
+   "wettbewerb": "2.Kreisklasse",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "SF Wüsting II",
+    "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Hude"
+   },
+   "ort": "Rasenplatz, Wüsting Platz 2 Flut, An der Schule, 27798 Hude",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/sf-wuesting-ii-tsv-grossenkneten-iii/-/spiel/0317D05A2C000000VS5489BUVSBBVPEU",
+   "turnier": false
+  }
+ ],
+ "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
+}

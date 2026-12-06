@@ -1,0 +1,160 @@
+{
+ "mannschaft": "2. Herren",
+ "stand": "2026-12-06",
+ "bis": "2027-03-28",
+ "termine": [
+  {
+   "datum": "2027-02-06",
+   "zeit": "12:30",
+   "art": "Herren",
+   "wettbewerb": "Kreisfreundschaftsspiele",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "SG TuS Frisia Goldenstedt II / Fortuna Einen",
+    "logo": "00ES8GN81S00002LVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-ii-sg-tus-frisia-goldenstedt-ii-fortuna-einen/-/spiel/032P02E4GO000000VS5489BUVT7T9F23",
+   "turnier": false
+  },
+  {
+   "datum": "2027-02-09",
+   "zeit": "20:00",
+   "art": "Herren",
+   "wettbewerb": "Kreisfreundschaftsspiele",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "SV Bethen II",
+    "logo": "00ES8GN7U4000028VV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-ii-sv-bethen-ii/-/spiel/032M09TM48000000VS5489BUVT7T9F23",
+   "turnier": false
+  },
+  {
+   "datum": "2027-02-13",
+   "zeit": "11:00",
+   "art": "Herren",
+   "wettbewerb": "Kreisfreundschaftsspiele",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "TV Metjendorf",
+    "logo": "00ES8GN7SS00009HVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-ii-tv-metjendorf/-/spiel/032LN48754000000VS5489BUVT7T9F23",
+   "turnier": false
+  },
+  {
+   "datum": "2027-02-20",
+   "zeit": "12:30",
+   "art": "Herren",
+   "wettbewerb": "Kreisfreundschaftsspiele",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "SV BW Ramsloh",
+    "logo": "00ES8GN7U400003GVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-ii-sv-bw-ramsloh/-/spiel/032LN54FFC000000VS5489BUVT7T9F23",
+   "turnier": false
+  },
+  {
+   "datum": "2027-02-27",
+   "zeit": "12:00",
+   "art": "Herren",
+   "wettbewerb": "Kreisfreundschaftsspiele",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "F.C. Azadi Ahlhorn",
+    "logo": "02TD96IS80000000VS5489C1VT9V90TO"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-ii-fc-azadi-ahlhorn/-/spiel/032LN4TRKS000000VS5489BUVT7T9F23",
+   "turnier": false
+  },
+  {
+   "datum": "2027-03-05",
+   "zeit": "20:00",
+   "art": "Herren",
+   "wettbewerb": "1.Kreisklasse",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "FC Huntlosen",
+    "logo": "00ES8GN80K00006FVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-ii-fc-huntlosen/-/spiel/0317CT6HN8000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-03-12",
+   "zeit": "19:15",
+   "art": "Herren",
+   "wettbewerb": "1.Kreisklasse",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "Bookholzberger TB",
+    "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Ganderkesee"
+   },
+   "ort": "Rasenplatz, Huder Straße Flut, Huder Str., 27777 Ganderkesee",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/bookholzberger-tb-tsv-grossenkneten-ii/-/spiel/0317CT6GS8000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-03-19",
+   "zeit": "20:00",
+   "art": "Herren",
+   "wettbewerb": "1.Kreisklasse",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "Delmenhorster BV",
+    "logo": "00ES8GN7U4000042VV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-ii-delmenhorster-bv/-/spiel/0317CT6GMC000000VS5489BUVSBBVPEU",
+   "turnier": false
+  }
+ ],
+ "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
+}
