@@ -1,171 +1,7 @@
 {
- "von": "2026-11-30",
- "bis": "2027-01-03",
+ "von": "2026-12-07",
+ "bis": "2027-01-10",
  "termine": [
-  {
-   "datum": "2026-12-05",
-   "zeit": "09:44",
-   "art": "D-Junioren",
-   "wettbewerb": "Hallen-Kreisturnier",
-   "mannschaft": "2. D-Jugend U13",
-   "reihenfolge": 15,
-   "fd_name": "JSG Grossenkneten U12",
-   "team_id": "03257DBQ7C000000VS5489BSVTGFBIDF",
-   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
-   "gegner": [
-    {
-     "name": "JSG Delmenhorst U12 III",
-     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
-    },
-    {
-     "name": "JSG Stenum/Bookholzberg/Falkenburg U12 IV",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
-    },
-    {
-     "name": "TV Jahn Delmenhorst U12 II",
-     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I"
-    },
-    {
-     "name": "JSG Stenum/Bookholzberg/Falkenburg U12 VI",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
-    },
-    {
-     "name": "VFL Wittekind-Wildeshausen U12 II",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
-    }
-   ],
-   "ort_kennzeichen": {
-    "heim": false,
-    "text": "Auswärts in Wildeshausen"
-   },
-   "ort": "Halle, Sporthalle Gymnasium Wildeshausen, Humboldtstr. 3, 27793 Wildeshausen",
-   "status": "",
-   "link": "https://www.fussball.de/spiel/jsg-grossenkneten-u13-3-jsg-delmenhorst-u12-iii/-/spiel/032PKPTHGK000000VS5489BUVT7T9F23",
-   "turnier": true,
-   "spiele": 5,
-   "bis": "12:46"
-  },
-  {
-   "datum": "2026-12-06",
-   "zeit": "10:00",
-   "art": "E-Junioren",
-   "wettbewerb": "Hallen-Kreisturnier",
-   "mannschaft": "E-Jugend U10",
-   "reihenfolge": 18,
-   "fd_name": "TSV Großenkneten U10",
-   "team_id": "02UGNGE22C000000VS5489BRVU8PIU17",
-   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
-   "gegner": [
-    {
-     "name": "TUS Heidkrug U10 III",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
-    },
-    {
-     "name": "TUS Heidkrug U10 II",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
-    },
-    {
-     "name": "VfL Stenum U10 IV",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
-    },
-    {
-     "name": "VFL Wittekind-Wildeshausen U10 I",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
-    },
-    {
-     "name": "JSG Delmenhorst U10 I",
-     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
-    }
-   ],
-   "ort_kennzeichen": {
-    "heim": true,
-    "text": "Heim in Huntlosen"
-   },
-   "ort": "Halle, Huntlosen, Sporthalle Marschkamp, Marschkamp 1, 26197 Großenkneten",
-   "status": "",
-   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-u10-tus-heidkrug-u10-iii/-/spiel/032Q6P6TBO000000VS5489BUVT7T9F23",
-   "turnier": true,
-   "spiele": 5,
-   "bis": "12:48"
-  },
-  {
-   "datum": "2026-12-06",
-   "zeit": "15:00",
-   "art": "C-Junioren",
-   "wettbewerb": "Hallen-Kreisturnier",
-   "mannschaft": "1. C-Jugend U15",
-   "reihenfolge": 12,
-   "fd_name": "JSG Grossenkneten I",
-   "team_id": "02N731F97C000000VS5489B2VUET0P3R",
-   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
-   "gegner": [
-    {
-     "name": "JSG Delmenhorst U15 II",
-     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
-    },
-    {
-     "name": "VFL Wittekind-Wildeshausen III",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
-    },
-    {
-     "name": "JSG Stenum/Bookholzberg U15 VII",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
-    },
-    {
-     "name": "TV Jahn Delmenhorst I",
-     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I"
-    },
-    {
-     "name": "SV Atlas Delmenhorst",
-     "logo": "01DBP4HPIG000000VV0AG811VS3T747R"
-    }
-   ],
-   "ort_kennzeichen": {
-    "heim": true,
-    "text": "Heim in Huntlosen"
-   },
-   "ort": "Halle, Huntlosen, Sporthalle Marschkamp, Marschkamp 1, 26197 Großenkneten",
-   "status": "",
-   "link": "https://www.fussball.de/spiel/jsg-grossenkneten-i-jsg-delmenhorst-u15-ii/-/spiel/032K45V1AG000000VS5489BTVSIO88SN",
-   "turnier": true,
-   "spiele": 5,
-   "bis": "17:48"
-  },
-  {
-   "datum": "2026-12-06",
-   "zeit": "15:13",
-   "art": "E-Junioren",
-   "wettbewerb": "Hallen-Kreisturnier",
-   "mannschaft": "E-Jugend U10 II",
-   "reihenfolge": 18,
-   "fd_name": "TSV Großenkneten U10 II",
-   "team_id": "0323MHLVL0000000VS5489BRVSFQFD2E",
-   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
-   "gegner": [
-    {
-     "name": "VfL Stenum U10 III",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
-    },
-    {
-     "name": "TV Dötlingen U10 2",
-     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I"
-    },
-    {
-     "name": "SF Wüsting-Altmoorhausen U 10 II",
-     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I"
-    }
-   ],
-   "ort_kennzeichen": {
-    "heim": false,
-    "text": "Auswärts in Hude"
-   },
-   "ort": "Halle, Sportarena Wüsting, An der Schule 25, 27798 Hude",
-   "status": "",
-   "link": "https://www.fussball.de/spiel/vfl-stenum-u10-iii-tsv-grossenkneten-u10-ii/-/spiel/032T5ENI78000000VS5489BTVV1E3JJR",
-   "turnier": true,
-   "spiele": 6,
-   "bis": "17:23"
-  },
   {
    "datum": "2026-12-12",
    "zeit": "10:14",
@@ -329,6 +165,92 @@
    "turnier": true,
    "spiele": 5,
    "bis": "17:18"
+  },
+  {
+   "datum": "2026-12-13",
+   "zeit": "15:17",
+   "art": "C-Junioren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "mannschaft": "C-Jugend U15",
+   "reihenfolge": 60,
+   "fd_name": "JSG Grossenkneten IV",
+   "team_id": "0323MLNU9C000000VS5489BRVSFQFD2E",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "SV Atlas Delmenhorst II",
+     "logo": "01DBP4HPIG000000VV0AG811VS3T747R"
+    },
+    {
+     "name": "SG DHI Harpstedt 2",
+     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Wittekind-Wildeshausen III",
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JSG Wardenburg II",
+     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim in Huntlosen"
+   },
+   "ort": "Halle, Huntlosen, Sporthalle Marschkamp, Marschkamp 1, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/sv-atlas-delmenhorst-ii-jsg-grossenkneten-iv/-/spiel/032U5D31AC000000VS5489BTVV1E3JJR",
+   "turnier": true,
+   "spiele": 4,
+   "bis": "17:33"
+  },
+  {
+   "datum": "2027-01-09",
+   "zeit": "16:11",
+   "art": "Herren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "mannschaft": "1. Herren",
+   "reihenfolge": 1,
+   "fd_name": "TSV Grossenkneten",
+   "team_id": "032S679CV0000000VS5489BSVS0SSQFQ",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "VFL Wittekind-Wildeshausen",
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "Harpstedter TB",
+     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TSV Ganderkesee",
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TV Jahn Delmenhorst",
+     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "SV Hicretspor Delmenhorst",
+     "logo": "00ES8GN7U4000044VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "Delmenhorster TB",
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Wildeshausen"
+   },
+   "ort": "Halle, Sporthalle Wallschule Wildeshausen, Im Hagen 4, 27793 Wildeshausen",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-vfl-wittekind-wildeshausen/-/spiel/032S68JTB8000000VS5489BTVSC8UI28",
+   "turnier": true,
+   "spiele": 6,
+   "bis": "19:00"
   }
  ]
 }
