@@ -173,6 +173,55 @@ class OhneTabelle(unittest.TestCase):
             self.assertIn(k + "-spiele", w)
 
 
+class OhneRegel(unittest.TestCase):
+    """Eintraege ohne Regel: Meldung nur bei Meisterschaft, Mannschaftsseite nur bei eindeutiger Altersklasse."""
+
+    def bauen(self, *spiele):
+        unbekannt = set()
+        t = abruf.termine_bauen(abruf.spiele_lesen(seite(*spiele)), REGELN["regeln"], REGELN.get("art_namen", {}), ORTE, unbekannt)
+        return t, unbekannt
+
+    def test_hallenturnier_still(self):
+        c4 = ("JSG Grossenkneten IV", TSV, "0323MLNU9C000000VS5489BRVSFQFD2E")
+        t, u = self.bauen(spiel("2026-12-13", "15:17", "C-Junioren", "Hallen-Kreisturnier", c4, fremd()))
+        self.assertEqual(u, {"still: C-Junioren | JSG Grossenkneten IV"})
+        self.assertEqual(t[0]["mannschaft"], REGELN["art_namen"]["C-Junioren"])
+
+    def test_meisterschaft_wird_gemeldet(self):
+        neu = ("JSG Grossenkneten IV", TSV, "0323MLNU9C000000VS5489BRVSFQFD2E")
+        _, u = self.bauen(spiel("2027-03-06", "11:00", "C-Junioren", "C-Junioren 2. Kreisklasse", neu, fremd()))
+        self.assertEqual(u, {"C-Junioren | JSG Grossenkneten IV"})
+
+    def test_status_trennt_still_und_melden(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(abruf, "STATUS", os.path.join(tmp, "s.json")):
+            abruf.status_schreiben(dt.datetime(2026, 12, 7, 6, 41, tzinfo=Z),
+                                   unbekannt={"still: C-Junioren | X IV", "B-Junioren | Y"})
+            with open(abruf.STATUS, encoding="utf-8") as f:
+                st = json.load(f)
+        self.assertEqual(st["unbekannt"], ["B-Junioren | Y"])
+        self.assertEqual(st["ohne_zuordnung_still"], ["C-Junioren | X IV"])
+
+    def liste(self):
+        l = dict(LISTE)
+        for k, n in REGELN["mannschaftsseiten"].items():
+            if not k.startswith("_"):
+                l[k] = {"name": n, "team_id": ""}
+        return l
+
+    def test_eindeutige_altersklasse_auf_die_seite(self):
+        """B-Jugend hat eine Seite: unbekannter Hallen-Eintrag kommt dorthin. C hat zwei: nur Startseite."""
+        jetzt = dt.datetime(2026, 12, 7, 10, 0, tzinfo=Z)
+        b_halle = ("JSG Grossenkneten U17 Halle", TSV, "02ZZB000000000000S5489BRVU8PIU17")
+        c4 = ("JSG Grossenkneten IV", TSV, "0323MLNU9C000000VS5489BRVSFQFD2E")
+        t, _ = self.bauen(
+            spiel("2026-12-12", "10:00", "B-Junioren", "Hallen-Kreisturnier", b_halle, fremd()),
+            spiel("2026-12-13", "15:17", "C-Junioren", "Hallen-Kreisturnier", c4, fremd()))
+        e = abruf.je_mannschaft_bauen(jetzt, "2027-01-10", t, {}, self.liste(), REGELN["regeln"])
+        self.assertEqual([x["datum"] for x in e["b-jugend"]["termine"]], ["2026-12-12"])
+        self.assertEqual(e["c1-jugend"]["termine"], [])
+        self.assertEqual(e["c2-jugend"]["termine"], [])
+
+
 class Zeitraum(unittest.TestCase):
     def test_vergangene_tage_fallen_weg_heute_bleibt(self):
         jetzt = dt.datetime(2026, 12, 9, 20, 0, tzinfo=Z)

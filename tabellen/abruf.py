@@ -93,6 +93,7 @@ class Pause(Exception):
 
 
 STOERUNG_AB_STUNDEN = 24     # so lange darf eine Mannschaft haken, bevor es als Stoerung gemeldet wird (T6)
+UEBERGANGEN_TAGE = 28        # still uebergangene neue Mannschaft (keine Meisterschaft) nach 4 Wochen neu pruefen
 PAUSE_HOECHSTENS_TAGE = 100   # laenger 'Pause' ist verdaechtig (Sommerpause dauert gut 2 Monate) -> Meldung (T6)
 NACHHOLEN_AB_TAGEN = 6      # abends zusaetzlich holen, wenn seit so vielen Tagen nicht bestaetigt (T7)
 
@@ -594,8 +595,31 @@ def main():
         try:
             verein = vereinsmannschaften(liste["verein_id"])
             bekannt = {m["team_id"] for m in mannschaften.values()} | set(liste.get("ignorieren", {}))
-            neu = [f"neue Mannschaft bei fussball.de: {t}" for tid, t in verein.items()
-                   if RELEVANT.match(t) and tid not in bekannt]
+            neu = []
+            # Neue Mannschaft nur melden, wenn sie eine Meisterschaft spielt. Hallen-, Turnier- und
+            # Pokal-Eintraege (fussball.de legt dafuer eigene "Mannschaften" an) still uebergehen;
+            # nach UEBERGANGEN_TAGE noch einmal pruefen (neue Mannschaft vor Saisonbeginn).
+            uebergangen = dict(status.get("uebergangen") or {})
+            for tid, t in verein.items():
+                if not RELEVANT.match(t) or tid in bekannt:
+                    continue
+                alt = uebergangen.get(tid)
+                if alt and (heute - dt.date.fromisoformat(alt["geprueft"])).days < UEBERGANGEN_TAGE:
+                    continue
+                time.sleep(PAUSE)
+                try:
+                    wettbewerbe, _ = wettbewerbe_holen(tid)
+                except Exception as fehler:
+                    neu.append(f"neue Mannschaft bei fussball.de: {t} (nicht pruefbar: {str(fehler)[:60]})")
+                    continue
+                if any(w["art"] == "Meisterschaft" for w in wettbewerbe):
+                    uebergangen.pop(tid, None)
+                    neu.append(f"neue Mannschaft bei fussball.de: {t}")
+                else:
+                    uebergangen[tid] = {"name": t, "geprueft": heute.isoformat(),
+                                        "wettbewerbe": [w["name"] for w in wettbewerbe][:3]}
+                    print("  uebergangen (keine Meisterschaft):", t)
+            status["uebergangen"] = {k: v for k, v in uebergangen.items() if k in verein and k not in bekannt}
             weg = [f"{m['name']} steht nicht mehr in der Mannschaftsliste des Vereins (abgemeldet oder neue Nummer?)"
                    for m in mannschaften.values() if m["team_id"] not in verein]
             hinweise = sorted(neu + weg)
