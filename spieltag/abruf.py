@@ -244,7 +244,12 @@ def ist_unser(m):
     return m["verein_id"] == VEREIN_ID or "grossenkneten" in vergleich(m["name"])
 
 
-def mannschaft_zuordnen(art, name, regeln, art_namen, unbekannt):
+# Wettbewerbe ohne Meisterschaft: fuer sie legt fussball.de oft eigene "Mannschaften" an (Halle, Turnier).
+# Findet sich dafuer keine Regel, wird das still behandelt (keine Hinweis-Mail), siehe unbekannt_melden().
+NEBENBEI = re.compile(r"turnier|futsal|halle|festival|spielfest|freundschaft|testspiel|pokal|cup", re.I)
+
+
+def mannschaft_zuordnen(art, name, regeln, art_namen, unbekannt, wettbewerb=""):
     v = vergleich(name)
     for r in regeln:
         if r.get("art") and r["art"] != art:
@@ -252,7 +257,12 @@ def mannschaft_zuordnen(art, name, regeln, art_namen, unbekannt):
         if r.get("muster") and not re.search(r["muster"], v):
             continue
         return {"name": r["name"], "reihenfolge": r.get("reihenfolge", 50)}
-    unbekannt.add(f"{art} | {name}")
+    # Nur melden, wenn die Mannschaft eine Meisterschaft spielt (neue Mannschaft, Umbenennung zur Saison).
+    # Hallen-, Turnier-, Freundschafts- und Pokaleintraege: still unter der Altersklasse zeigen.
+    if NEBENBEI.search(wettbewerb or ""):
+        unbekannt.add(f"still: {art} | {name}")
+    else:
+        unbekannt.add(f"{art} | {name}")
     return {"name": art_namen.get(art) or art or name, "reihenfolge": 60}
 
 
@@ -302,10 +312,10 @@ def termine_bauen(spiele, regeln, art_namen, orte, unbekannt):
             continue
         unser = s["heim"] if wir_heim else s["gast"]
         gegner = s["gast"] if wir_heim else s["heim"]
-        mannschaft = mannschaft_zuordnen(s["art"], unser["name"], regeln, art_namen, unbekannt)
+        mannschaft = mannschaft_zuordnen(s["art"], unser["name"], regeln, art_namen, unbekannt, s["wettbewerb"])
         gegner_info = {"name": gegner["name"], "logo": gegner["verein_id"]}
         if wir_heim and wir_gast:  # zwei eigene Mannschaften gegeneinander
-            m2 = mannschaft_zuordnen(s["art"], s["gast"]["name"], regeln, art_namen, unbekannt)
+            m2 = mannschaft_zuordnen(s["art"], s["gast"]["name"], regeln, art_namen, unbekannt, s["wettbewerb"])
             gegner_info = {"name": m2["name"], "logo": s["gast"]["verein_id"]}
         einzel.append({
             "datum": s["datum"], "zeit": s["zeit"], "art": s["art"], "wettbewerb": s["wettbewerb"],
@@ -439,7 +449,7 @@ def weiter_holen(jetzt, ab, regeln_datei, orte, unbekannt, holen=None, erzwingen
         return neu
 
 
-def je_mannschaft_bauen(jetzt, kalender_bis, kalender, weiter, liste):
+def je_mannschaft_bauen(jetzt, kalender_bis, kalender, weiter, liste, regeln=None):
     """Naechste Spiele je Mannschaft. Zuordnung zuerst ueber die Mannschaftsnummer (bleibt ueber Saisons
     gleich), sonst ueber den Namen aus den Regeln (fuer Hallen- und Zusatzeintraege mit eigener Nummer).
     Innerhalb des Kalender-Zeitraums zaehlen die frischen Termine (Absagen!), danach der Tagesstand."""
@@ -448,13 +458,27 @@ def je_mannschaft_bauen(jetzt, kalender_bis, kalender, weiter, liste):
     alle += [t for t in (weiter.get("termine") or []) if kalender_bis < t["datum"]]
     alle.sort(key=lambda t: (t["datum"], t["zeit"] or "99:99", t.get("reihenfolge", 50)))
     unsere_ids = {m["team_id"] for m in liste.values() if m.get("team_id")}
+    # Ohne Regel zugeordnete Eintraege (Name = Altersklasse, z. B. Hallen-Zusatzeintrag): auf die Seite der
+    # Altersklasse, aber nur, wenn es dort genau eine Mannschaftsseite gibt (sonst nur Startseite).
+    regel_namen = {r["name"] for r in (regeln or [])}
+    name_art = {}
+    for r in (regeln or []):
+        name_art.setdefault(r["name"], r.get("art"))
+    art_seiten = {}
+    for k, m in liste.items():
+        a = name_art.get(m["name"])
+        if a:
+            art_seiten.setdefault(a, []).append(k)
+    eindeutig = {a: ks[0] for a, ks in art_seiten.items() if len(ks) == 1}
     bis = max(kalender_bis, weiter.get("bis") or "") if weiter.get("termine") is not None else kalender_bis
     ergebnis = {}
     for schluessel, m in liste.items():
         eigene = []
         for t in alle:
             tid = t.get("team_id") or ""
-            if (tid and tid == m.get("team_id")) or (tid not in unsere_ids and t["mannschaft"] == m["name"]):
+            ohne_regel = regeln is not None and t["mannschaft"] not in regel_namen and tid not in unsere_ids
+            if ((tid and tid == m.get("team_id")) or (tid not in unsere_ids and t["mannschaft"] == m["name"])
+                    or (ohne_regel and eindeutig.get(t.get("art")) == schluessel)):
                 e = {k: v for k, v in t.items() if k not in ("reihenfolge", "fd_name", "team_id", "mannschaft")}
                 eigene.append(e)
         ergebnis[schluessel] = {
@@ -500,7 +524,9 @@ def status_schreiben(jetzt, fehler=None, unbekannt=None):
             "letzter_erfolg": jetzt.date().isoformat(),
             "fehler_seit": "",
             "fehler": "",
-            "unbekannt": sorted(unbekannt or []),
+            "unbekannt": sorted(u for u in (unbekannt or []) if not u.startswith("still: ")),
+            "ohne_zuordnung_still": sorted({u[7:] for u in (unbekannt or []) if u.startswith("still: ")}
+                                           - {u for u in (unbekannt or []) if not u.startswith("still: ")}),
         }
     else:
         seit = alt.get("fehler_seit") or jetzt.isoformat(timespec="minutes")
@@ -514,10 +540,13 @@ def status_schreiben(jetzt, fehler=None, unbekannt=None):
             "fehler_seit": seit,
             "fehler": str(fehler)[:300],
             "unbekannt": alt.get("unbekannt", []),
+            "ohne_zuordnung_still": alt.get("ohne_zuordnung_still", []),
         }
     daten["_hinweis"] = ("stoerung = true: fussball.de liefert seit mindestens 4 Stunden keine lesbaren Daten. "
                          "Die Seite zeigt dann das normale fussball.de-Widget, der Flow in Office 365 meldet es "
-                         "an das Sammelpostfach. unbekannt = Mannschaften ohne Regel in mannschaften.json.")
+                         "an das Sammelpostfach. unbekannt = Mannschaften ohne Regel in mannschaften.json, die eine Meisterschaft "
+                         "spielen (Hinweis-Mail). ohne_zuordnung_still = ohne Regel, aber nur Halle/Turnier/Freundschaft/Pokal: "
+                         "keine Mail, Startseite zeigt sie unter der Altersklasse, Mannschaftsseite nur bei eindeutiger Altersklasse.")
     if daten != alt:
         with open(STATUS, "w", encoding="utf-8") as f:
             json.dump(daten, f, ensure_ascii=False, indent=2)
@@ -579,7 +608,8 @@ def main(jetzt=None, holen=None):
     json_schreiben(SPIELE, ausgabe)
     json_schreiben(WEITER, weiter)
     if liste:
-        je_mannschaft_schreiben(je_mannschaft_bauen(jetzt, bis.isoformat(), termine, weiter, liste))
+        je_mannschaft_schreiben(je_mannschaft_bauen(jetzt, bis.isoformat(), termine, weiter, liste,
+                                                    regeln_datei["regeln"]))
     status_schreiben(jetzt, unbekannt=unbekannt)
     print(len(spiele), "Spiele gelesen,", len(termine), "Termine gespeichert.",
           ("Unbekannte Mannschaften: " + ", ".join(sorted(unbekannt))) if unbekannt else "")

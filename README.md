@@ -45,3 +45,15 @@ In Contao als iframe (Höhe 268px, am Handy 292px):
 - `spieltag/orte.json`: unsere Spielorte (Am Esch, Hauptstraße, Huntlosen). Alles andere gilt als auswärts.
 - Störung: Liefert fussball.de mindestens 4 Stunden nichts Lesbares (frühestens beim zweiten Fehlversuch in Folge), steht in `spieltag/status.json` `"stoerung": true`, die Seite zeigt dann das normale fussball.de-Widget (`?w=verein-spiele`). Der Commit heißt dann „STOERUNG Spieltag-Kalender: …“. Ein Flow in Office 365 liest diese Commits und schreibt an abteilungsleiter-fussball@ (Vorlage `spieltag-stoerung`, Steckbrief im SharePoint unter 05_Vorlagen/E-Mail/eingang).
 - Von Hand aktualisieren: Actions > „Spieltag-Kalender holen“ > Run workflow.
+
+## Meldungen per Mail (seit 07.12.2026)
+
+Mails an abteilungsleiter-fussball@ kommen nur, wenn wirklich jemand entscheiden muss:
+- Störung eines Abrufs bzw. wieder in Ordnung,
+- eine unbekannte Mannschaft spielt eine **Meisterschaft** (neue Mannschaft oder Umbenennung zur Saison),
+- eine bekannte Mannschaft fehlt in der Vereinsliste, eine Tabelle pausiert ungewöhnlich lange.
+
+Still (ohne Mail) behandelt werden Hallen-, Turnier-, Freundschafts- und Pokaleinträge, für die fussball.de eigene
+„Mannschaften“ anlegt: Die Startseite zeigt sie unter der Altersklasse (z. B. „C-Jugend U15“), die Mannschaftsseite nur,
+wenn es in der Altersklasse genau eine Seite gibt. Sie stehen in `spieltag/status.json` unter `ohne_zuordnung_still`
+bzw. in `tabellen/status.json` unter `uebergangen` (dort nach 4 Wochen neu geprüft).

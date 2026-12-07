@@ -371,20 +371,51 @@ class GanzerLauf(unittest.TestCase):
         self.assertEqual(sorted(self.geholt), ["T1", "T2"])
         self.assertEqual(sorted(self.status()["letzter_lauf"]["nachgeholt"]), ["erste", "zweite"])
 
+    def verein_lauf(self, verein, wettbewerbe, heute=None):
+        """Montagslauf mit eigener Vereinsliste; wettbewerbe = {team_id: [art, ...]} der neuen Mannschaften."""
+        def tabelle(team_id, roh_speichern=None):
+            return "S-G", zeilen_mit(team_id, 4), wettbewerb("S-G"), ""
+        def wb(tid):
+            self.gefragt.append(tid)
+            return [{"name": f"Wettbewerb {a}", "art": a, "staffel_id": "", "saison": "2627", "adresse": ""}
+                    for a in wettbewerbe.get(tid, [])], ""
+        self.gefragt = []
+        patches = [mock.patch.object(abruf, "vereinsmannschaften", lambda v: verein),
+                   mock.patch.object(abruf, "wettbewerbe_holen", wb),
+                   mock.patch.object(abruf, "richtige_tabelle", tabelle),
+                   mock.patch.object(abruf, "logos_holen", lambda z, s: None),
+                   mock.patch.object(abruf.time, "sleep", lambda s: None),
+                   mock.patch.object(sys, "argv", ["abruf.py", "--modus", "alle"])]
+        if heute:
+            class Uhr(dt.datetime):
+                @classmethod
+                def now(cls, tz=None):
+                    return dt.datetime.combine(heute, dt.time(22, 47), tzinfo=tz)
+            patches.append(mock.patch.object(abruf.dt, "datetime", Uhr))
+        with contextlib.ExitStack() as st:
+            for p in patches:
+                st.enter_context(p)
+            st.enter_context(contextlib.redirect_stdout(io.StringIO()))
+            abruf.main()
+        return " ".join(self.status()["hinweise"])
+
     def test_neue_und_verschwundene_mannschaft(self):
-        with mock.patch.object(abruf, "vereinsmannschaften",
-                               lambda v: {"T1": "C-Junioren - Erste", "T9": "C-Junioren - Dritte"}):
-            def tabelle(team_id, roh_speichern=None):
-                return "S-G", zeilen_mit(team_id, 4), wettbewerb("S-G"), ""
-            with mock.patch.object(abruf, "richtige_tabelle", tabelle), \
-                 mock.patch.object(abruf, "logos_holen", lambda z, s: None), \
-                 mock.patch.object(abruf.time, "sleep", lambda s: None), \
-                 mock.patch.object(sys, "argv", ["abruf.py", "--modus", "alle"]), \
-                 contextlib.redirect_stdout(io.StringIO()):
-                abruf.main()
-        h = " ".join(self.status()["hinweise"])
+        h = self.verein_lauf({"T1": "C-Junioren - Erste", "T9": "C-Junioren - Dritte"}, {"T9": ["Meisterschaft"]})
         self.assertIn("neue Mannschaft", h); self.assertIn("Dritte", h)
         self.assertIn("Zweite steht nicht mehr", h)
+
+    def test_hallen_eintrag_wird_still_uebergangen(self):
+        """Hallen-Zusatzeintrag (nur Hallenmeisterschaft/Turnier): keine Meldung, nach 4 Wochen neu pruefen."""
+        verein = {"T1": "C-Junioren - Erste", "T2": "C-Junioren - Zweite", "TH": "Herren - Grossenkneten (Halle)"}
+        h = self.verein_lauf(verein, {"TH": ["Hallenmeisterschaft", ""]}, heute=dt.date(2026, 12, 7))
+        self.assertEqual(h, "")
+        self.assertIn("TH", self.status()["uebergangen"])
+        self.verein_lauf(verein, {"TH": ["Hallenmeisterschaft"]}, heute=dt.date(2026, 12, 14))
+        self.assertEqual(self.gefragt, [])  # eine Woche spaeter nicht erneut abgefragt
+        h = self.verein_lauf(verein, {"TH": ["Meisterschaft"]}, heute=dt.date(2027, 1, 11))
+        self.assertEqual(self.gefragt, ["TH"])  # nach 4 Wochen erneut, jetzt mit Meisterschaft -> Meldung
+        self.assertIn("neue Mannschaft", h)
+        self.assertNotIn("TH", self.status()["uebergangen"])
 
 
 if __name__ == "__main__":
