@@ -1,0 +1,59 @@
+name: Kinderschutz-Pass Chips
+
+on:
+  repository_dispatch:
+    types: [kinderschutz-paesse]   # Signal vom Flow in Office 365 (täglich, mit allen Pässen)
+  schedule:
+    - cron: "23 2 * * *"           # täglich ca. 3:23 Uhr (Sommer 4:23): abgelaufene Pässe fallen raus
+  workflow_dispatch:                # von Hand starten: Actions > Kinderschutz-Pass Chips > Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kinderschutz
+  cancel-in-progress: false
+
+jobs:
+  abgleich:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Die Mailadressen aus dem Signal werden NICHT als Umgebungsvariable übergeben
+      # (die stünden sonst im öffentlichen Protokoll). Das Skript liest die Ereignis-Datei selbst.
+      - name: Paesse abgleichen und chips.css bauen
+        run: python3 kinderschutz/abgleich.py
+
+      - name: Aenderungen speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          letzte=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - letzte )) -gt $((25*24*3600)) ]; then
+            date -u +"%Y-%m-%d" > kinderschutz/stand.txt
+          fi
+          git add kinderschutz
+          if git diff --cached --quiet; then
+            echo "Nichts Neues."
+            exit 0
+          fi
+          # Commit-Text als Signal fuer den Stoerungs-Flow in Office 365 (Feed:
+          # https://github.com/MyHomeTSV/fussball-widgets/commits/main/kinderschutz/status.json.atom)
+          neu=$(jq -r '.stoerung' kinderschutz/status.json)
+          alt=$(git show HEAD:kinderschutz/status.json 2>/dev/null | jq -r '.stoerung' || echo "false")
+          if [ "$neu" = "true" ] && [ "$alt" != "true" ]; then
+            text="STOERUNG Kinderschutz-Pass: $(jq -r '.fehler' kinderschutz/status.json | head -c 200)"
+          elif [ "$neu" != "true" ] && [ "$alt" = "true" ]; then
+            text="WIEDER OK Kinderschutz-Pass: Abgleich mit der Pass-Liste klappt wieder"
+          else
+            text="Kinderschutz-Pass aktualisiert ($(jq -r '.gueltige_paesse' kinderschutz/status.json) gueltige Paesse)"
+          fi
+          git commit -m "$text"
+          for versuch in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep 10
+          done
+          exit 1
