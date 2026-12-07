@@ -8,7 +8,8 @@
     "Die eigene Zeile in der Tabelle wird über die Mannschaftsnummer erkannt, nicht über den Namen (Namen wechseln bei fussball.de, z. B. 'U13' / 'U13 I', 'ß' / 'ss').",
     "altersklasse: wird mit der Spielklasse der Staffel bei fussball.de verglichen (Jugend z. B. 'C-Junioren Kreisliga', Herren nur 'Bezirksliga' ohne Zusatz). Passt sie nicht, gilt die Tabelle als falsch (Schutz vor Pokal-, Hallen- oder Altherren-Staffeln).",
     "rueckfall: Name des offiziellen fussball.de-Widgets in widgets.json, das die Seite zeigt, wenn die eigene Tabelle fehlt oder zu alt ist.",
-    "Mannschaften ohne Tabelle (E-Jugend abwärts, Ü32 nur Pokal) stehen hier nicht.",
+    "Mannschaften ohne Tabelle (F-Jugend abwärts, Ü32 nur Pokal) stehen hier nicht. Die E-Jugend (U11 I und II) spielt seit 2026/27 in der Kreisklasse mit Tabelle (Stefan 07.12.); ein fussball.de-Tabellen-Widget gibt es für sie nicht, deshalb rueckfall leer = Knopf zu fussball.de.",
+    "rueckfall leer: kein fussball.de-Widget, die Seite zeigt notfalls einen Knopf zu fussball.de.",
     "ignorieren: weitere Mannschaften des Vereins bei fussball.de ohne eigene Tabelle (Halle/Futsal, Ue32/Ue40, Zusatzmeldungen). Taucht eine Mannschaft auf, die weder oben noch hier steht, kommt montags eine Meldung (HINWEIS) ans Sammelpostfach."
   ],
   "verein_id": "00ES8GN80K000068VV0AG08LVUPGND5I",
@@ -66,6 +67,18 @@
       "team_id": "0166BDIH7G000000VV0AG80NVUJG11OK",
       "altersklasse": "D-Junioren",
       "rueckfall": "d2-jugend-tabelle"
+    },
+    "e1-jugend": {
+      "name": "1. E-Jugend U11",
+      "team_id": "02ELE0DF2O000000VS5489B1VUG7DPRH",
+      "altersklasse": "E-Junioren",
+      "rueckfall": ""
+    },
+    "e2-jugend": {
+      "name": "2. E-Jugend U11",
+      "team_id": "02ELE0RSHS000000VS5489B1VUG7DPRH",
+      "altersklasse": "E-Junioren",
+      "rueckfall": ""
     }
   },
   "ignorieren": {
