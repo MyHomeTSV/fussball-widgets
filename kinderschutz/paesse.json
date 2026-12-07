@@ -1,9 +1,9 @@
 {
- "letztes_signal": "2026-12-07",
+ "letztes_signal": null,
  "paesse": {
   "316efbda0317": "2027-12-06",
   "726aadc16566": "2027-12-03",
   "ead0e832ae12": "2027-12-07"
  },
- "_hinweis": "Startbestand von Hand (07.12.2026), bis der Flow das erste Signal schickt."
+ "_hinweis": "Startbestand (Test-Signal von Hand am 07.12.2026). Bis der Flow das erste echte Signal schickt, keine Störungsmeldung."
 }
