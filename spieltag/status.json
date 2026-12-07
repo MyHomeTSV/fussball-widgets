@@ -3,8 +3,9 @@
   "letzter_erfolg": "2026-12-07",
   "fehler_seit": "",
   "fehler": "",
-  "unbekannt": [
+  "unbekannt": [],
+  "ohne_zuordnung_still": [
     "C-Junioren | JSG Grossenkneten IV"
   ],
-  "_hinweis": "stoerung = true: fussball.de liefert seit mindestens 4 Stunden keine lesbaren Daten. Die Seite zeigt dann das normale fussball.de-Widget, der Flow in Office 365 meldet es an das Sammelpostfach. unbekannt = Mannschaften ohne Regel in mannschaften.json."
+  "_hinweis": "stoerung = true: fussball.de liefert seit mindestens 4 Stunden keine lesbaren Daten. Die Seite zeigt dann das normale fussball.de-Widget, der Flow in Office 365 meldet es an das Sammelpostfach. unbekannt = Mannschaften ohne Regel in mannschaften.json, die eine Meisterschaft spielen (Hinweis-Mail). ohne_zuordnung_still = ohne Regel, aber nur Halle/Turnier/Freundschaft/Pokal: keine Mail, Startseite zeigt sie unter der Altersklasse, Mannschaftsseite nur bei eindeutiger Altersklasse."
 }
