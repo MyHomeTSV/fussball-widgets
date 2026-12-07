@@ -47,11 +47,16 @@ jobs:
           if [ "$neu" = "true" ] && [ "$alt" != "true" ]; then
             text="STOERUNG Kinderschutz-Pass: $(jq -r '.fehler' kinderschutz/status.json | head -c 200)"
           elif [ "$neu" != "true" ] && [ "$alt" = "true" ]; then
-            text="WIEDER OK Kinderschutz-Pass: Abgleich mit der Pass-Liste klappt wieder"
+            text="WIEDER OK Kinderschutz-Pass: Der Abgleich mit der Pass-Liste klappt wieder."
           elif [ "$(jq -r '.ohne_karte // 0' kinderschutz/status.json)" -gt "$(git show HEAD:kinderschutz/status.json 2>/dev/null | jq -r '.ohne_karte // 0' || echo 0)" ]; then
-            text="HINWEIS Kinderschutz-Pass: $(jq -r '.ohne_karte' kinderschutz/status.json) gueltige(r) Pass/Paesse ohne passende Karte auf den Fussballseiten"
+            n=$(jq -r '.ohne_karte' kinderschutz/status.json)
+            if [ "$n" = "1" ]; then
+              text="HINWEIS Kinderschutz-Pass: 1 gültiger Pass ohne passende Karte auf den Fußballseiten."
+            else
+              text="HINWEIS Kinderschutz-Pass: $n gültige Pässe ohne passende Karte auf den Fußballseiten."
+            fi
           else
-            text="Kinderschutz-Pass aktualisiert ($(jq -r '.gueltige_paesse' kinderschutz/status.json) gueltige Paesse)"
+            text="Kinderschutz-Pass aktualisiert ($(jq -r '.gueltige_paesse' kinderschutz/status.json) gültige Pässe)"
           fi
           git commit -m "$text"
           for versuch in 1 2 3; do
