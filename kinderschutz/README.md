@@ -32,6 +32,8 @@ Die Schlüssel-Regel (`SALZ` hier, `KS_SALZ` in bauen.py) muss an beiden Stellen
 
 - Signal mit weniger als der Hälfte der bisher gültigen Pässe (ab 4 Pässen): alter Stand bleibt, Störung.
 - Länger als 3 Tage kein Signal: Störung. Abgelaufene Chips verschwinden trotzdem.
+- Mail: Vorlage `kinderschutz-stoerung` (SharePoint 00_Organisatorisches/05_Vorlagen/E-Mail, freigegeben 07.12.2026) über den Flow
+  „Fußballseite: Störungen melden“ an abteilungsleiter-fussball@.
 - Meldung über den Commit-Text (`STOERUNG …` / `WIEDER OK …`) im Feed
   `https://github.com/MyHomeTSV/fussball-widgets/commits/main/kinderschutz/status.json.atom`,
   wie beim Spieltag-Kalender.
