@@ -7,7 +7,9 @@ Auf den Mannschaftsseiten bekommt jede Trainerkarte mit TSV-Mailadresse einen ve
 
 1. **Quelle** ist die Pass-Liste im SharePoint der Fußballabteilung:
    `General/14_Kinderschutz/03_Kinderschutz-Pass/Pässe/Kinderschutz-Pässe Liste.xlsx`.
-2. **Flow in Office 365** (Power Automate, täglich nachts): liest die Liste und schickt GitHub über den
+2. **Flow in Office 365** „Kinderschutz-Pass: Homepage-Abgleich“ (Power Automate, eingerichtet 07.12.2026, täglich 02:30 UTC,
+   Umgebung Default, Excel-Verbindung stefan.meyer@, GitHub-Verbindung MyHomeTSV): liest die Tabelle `Paesse`, wählt Name,
+   E-Mail, Gültig bis und Bereich aus (Aktion „Auswählen“) und schickt GitHub über den
    Baustein „GitHub – Create a repository dispatch event“ ein Signal.
    - Owner `MyHomeTSV`, Repository `fussball-widgets`, Event Name `kinderschutz-paesse`
    - Event Payload: `{"paesse": [ {"name": "...", "mail": "...", "bis": "03.12.2027", "bereich": "Fußballabteilung"}, ... ]}`
@@ -40,7 +42,11 @@ Alle Trainerkarten der Mannschaftsseiten und die Vorstandskarten der Fußball-St
 zählt der volle Name aus den Daten (auf der Karte steht nur das Kürzel). Zusätze, die nicht angezeigt werden:
 `"ks_namen"` (weitere Schreibweisen) und `"ks_mail"` (z. B. private Mail aus dem Pass).
 
-## Startbestand
+## Startbestand (erledigt)
+
+Seit dem ersten Lauf des Flows am 07.12.2026 kommt der Bestand aus der Liste.
+
+### Früher
 
 Bis der Flow läuft, steht in `paesse.json` ein Startbestand von Hand (Stand 07.12.2026: 3 Pässe, Laufzeit je ein Jahr).
 Solange noch nie ein Signal kam, wird keine Störung gemeldet.
