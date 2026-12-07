@@ -1,0 +1,43 @@
+name: Tabellen E-Jugend einmalig aufnehmen
+
+# Einmaliger Lauf (07.12.2026): nimmt die 1. und 2. E-Jugend in den Tabellen-Abruf auf.
+# Uebernimmt tabellen/mannschaften.neu.json als mannschaften.json, holt beide Tabellen mit Originalantworten
+# (tabellen/test/roh, fuer die Tests) und speichert alles. Die Datei wird danach wieder geloescht.
+
+on:
+  push:
+    paths:
+      - ".github/workflows/tabellen-e-jugend-einmalig.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tabellen
+  cancel-in-progress: false
+
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Liste uebernehmen und E-Jugend holen
+        run: |
+          mv tabellen/mannschaften.neu.json tabellen/mannschaften.json
+          python3 tabellen/abruf.py --nur e1-jugend --roh
+          sleep 5
+          python3 tabellen/abruf.py --nur e2-jugend --roh
+          ls -la tabellen/daten tabellen/test/roh | grep -i "e[12]-jugend"
+      - name: Tests
+        run: python3 -m unittest discover -s tabellen/test -v 2>&1 | tail -5
+      - name: Speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A tabellen
+          git commit -m "Tabellen: 1. und 2. E-Jugend aufgenommen (Kreisklasse mit Tabelle), Testdaten"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
