@@ -142,12 +142,12 @@ class Zuordnung(unittest.TestCase):
 
 
 class OhneTabelle(unittest.TestCase):
-    """E-, F-, G-Jugend und Ue32 haben keine Tabelle: Zuordnung nur ueber den Namen."""
+    """Ue32 hat keine Tabelle: Zuordnung nur ueber den Namen. F und G: Sammelliste je Altersklasse."""
 
     def liste(self):
         l = dict(LISTE)
         for k, n in REGELN["mannschaftsseiten"].items():
-            if not k.startswith("_"):
+            if not k.startswith("_") and isinstance(n, str) and k not in l:
                 l[k] = {"name": n, "team_id": ""}
         return l
 
@@ -160,17 +160,44 @@ class OhneTabelle(unittest.TestCase):
             spiel("2026-12-12", "14:00", "Herren", "Bezirksliga", HERREN_1, fremd()),
         )
         e = abruf.je_mannschaft_bauen(jetzt, "2027-01-10", k, {}, self.liste())
-        self.assertEqual([t["zeit"] for t in e["f-jugend-u8-2"]["termine"]], ["10:00"])
-        self.assertEqual([t["zeit"] for t in e["f-jugend-u8-1"]["termine"]], ["12:00"])
+        a = abruf.altersklasse_bauen(jetzt, "2027-01-10", k, {}, self.art_liste())
+        f = a["f-jugend"]["termine"]
+        self.assertEqual([(t["zeit"], t["team"]) for t in f], [("10:00", "U8 II"), ("12:00", "U8 I")])
+        self.assertEqual(a["f-jugend"]["teams"], ["U8 I", "U8 II"])  # Reihenfolge der Regeln, nicht der Uhrzeit
         self.assertEqual([t["datum"] for t in e["ue32"]["termine"]], ["2026-12-14"])
         self.assertEqual([t["datum"] for t in e["1-herren"]["termine"]], ["2026-12-12"])  # Ue32 nicht bei der 1. Herren
-        self.assertEqual(e["g-jugend-u7-1"]["termine"], [])
+        self.assertEqual(a["g-jugend"]["termine"], [])
+        self.assertEqual(a["g-jugend"]["teams"], [])
+
+    def art_liste(self):
+        return {k: v for k, v in REGELN["mannschaftsseiten"].items() if isinstance(v, dict)}
+
+    def test_neue_mannschaft_ohne_regel_kommt_mit(self):
+        """Naechste Saison eine U8 III oder U9 II: kommt ohne Aenderung in die Liste, mit eigenem Kuerzel."""
+        jetzt = dt.datetime(2026, 12, 7, 10, 0, tzinfo=Z)
+        neu = ("TSV Grossenkneten U8 III", TSV, "02ZZF000000000000S5489BRVS0D3BPJ")
+        k = termine(
+            spiel("2026-12-13", "10:00", "F-Junioren", "Kreisturnier", neu, fremd()),
+            spiel("2026-12-13", "11:00", "E-Junioren", "Kreisturnier", ("TSV Grossenkneten U10", TSV, "02UGNGE22C000000VS5489BRVU8PIU17"), fremd()),
+        )
+        a = abruf.altersklasse_bauen(jetzt, "2027-01-10", k, {}, self.art_liste())
+        self.assertEqual([t["team"] for t in a["f-jugend"]["termine"]], ["U8 III"])
+        self.assertEqual(a["f-jugend"]["teams"], ["U8 III"])
+        self.assertNotIn("mannschaft", a["f-jugend"]["termine"][0])
+
+    def test_kurzname(self):
+        self.assertEqual(abruf.kurzname("TSV Grossenkneten U9 I"), "U9 I")
+        self.assertEqual(abruf.kurzname("JSG Großenkneten U 8 II"), "U8 II")
+        self.assertEqual(abruf.kurzname("TSV Grossenkneten", "G-Jugend"), "G-Jugend")
 
     def test_alle_seiten_haben_ein_widget(self):
         with open(os.path.join(SPIELTAG, "..", "widgets.json"), encoding="utf-8") as f:
             w = json.load(f)["widgets"]
         for k in self.liste():
             self.assertIn(k + "-spiele", w)
+        for k, v in self.art_liste().items():
+            for name in v.get("widgets", {}).values():
+                self.assertIn(name, w)
 
 
 class OhneRegel(unittest.TestCase):
@@ -204,7 +231,7 @@ class OhneRegel(unittest.TestCase):
     def liste(self):
         l = dict(LISTE)
         for k, n in REGELN["mannschaftsseiten"].items():
-            if not k.startswith("_"):
+            if not k.startswith("_") and isinstance(n, str) and k not in l:
                 l[k] = {"name": n, "team_id": ""}
         return l
 
@@ -371,7 +398,7 @@ class GanzerLauf(unittest.TestCase):
         self.assertEqual([t["datum"] for t in herren["termine"]], ["2027-01-31"])
         self.assertTrue(self.lesen("je/c1-jugend.json")["termine"][0]["turnier"])
         self.assertEqual(self.lesen("je/3-herren.json")["termine"], [])
-        self.assertEqual(self.lesen("je/g-jugend-u7-1.json")["termine"], [])  # Seite ohne Tabelle bekommt auch eine Datei
+        self.assertEqual(self.lesen("je/g-jugend.json")["termine"], [])  # Sammelliste bekommt auch eine Datei
         self.lauf(dt.datetime(2026, 12, 7, 11, 41, tzinfo=Z), h)
         self.assertEqual(len(h.aufrufe), 3)  # weitere Wochen nur einmal am Tag
         self.assertFalse(self.lesen("status.json")["stoerung"])

@@ -9,7 +9,8 @@ Schreibt:
   spieltag/spiele.json  - die Termine fuer die Seite (Startseite, diese Woche plus 4 weitere)
   spieltag/je_mannschaft/<name>.json - die naechsten Spiele je Mannschaft fuer die Mannschaftsseiten,
                           bis 16 Wochen voraus (Namen und Nummern aus tabellen/mannschaften.json,
-                          Mannschaften ohne Tabelle aus mannschaftsseiten in spieltag/mannschaften.json)
+                          Mannschaften ohne Tabelle aus mannschaftsseiten in spieltag/mannschaften.json;
+                          Eintraege mit art = Sammelliste je Altersklasse, z. B. f-jugend, seit 07.12.2026)
   spieltag/je_mannschaft/_weiter.json - Zwischenspeicher fuer die Wochen nach dem Kalender-Zeitraum,
                           einmal am Tag geholt
   spieltag/status.json  - ob der letzte Abruf geklappt hat (liest auch der Stoerungs-Flow in Office 365)
@@ -490,6 +491,43 @@ def je_mannschaft_bauen(jetzt, kalender_bis, kalender, weiter, liste, regeln=Non
     return ergebnis
 
 
+def kurzname(fd_name, ersatz=""):
+    """Mannschaft ohne Vereinsnamen, z. B. 'TSV Grossenkneten U8 I' -> 'U8 I' (fuer die Kennzeichnung in Sammellisten)."""
+    k = re.sub(r"(?i)^.*gro(ss|\u00df)enkneten\s*", "", fd_name or "").strip()
+    k = re.sub(r"(?i)\bu\s+(\d+)", r"U\1", k)
+    return k or ersatz
+
+
+def altersklasse_bauen(jetzt, kalender_bis, kalender, weiter, art_liste):
+    """Sammelliste je Altersklasse (Stefan 07.12.): F- und G-Jugend zeigen alle Spiele ihrer Altersklasse in einer
+    Liste, egal wie viele Mannschaften es gibt. Zuordnung nur ueber die Mannschaftsart bei fussball.de, jede Karte
+    bekommt das Kuerzel ihrer Mannschaft ('team'). Kommt eine Mannschaft dazu oder faellt eine weg, passt sich die
+    Liste von selbst an; 'teams' nennt die Mannschaften mit Spielen in der Reihenfolge der Regeln."""
+    heute = jetzt.date().isoformat()
+    alle = [t for t in kalender if t["datum"] >= heute]
+    alle += [t for t in (weiter.get("termine") or []) if kalender_bis < t["datum"]]
+    alle.sort(key=lambda t: (t["datum"], t["zeit"] or "99:99", t.get("reihenfolge", 50)))
+    bis = max(kalender_bis, weiter.get("bis") or "") if weiter.get("termine") is not None else kalender_bis
+    ergebnis = {}
+    for schluessel, m in art_liste.items():
+        eigene, rang = [], {}
+        for t in alle:
+            if t.get("art") != m["art"]:
+                continue
+            e = {k: v for k, v in t.items() if k not in ("reihenfolge", "fd_name", "team_id", "mannschaft")}
+            e["team"] = kurzname(t.get("fd_name"), t.get("mannschaft", ""))
+            rang.setdefault(e["team"], (t.get("reihenfolge", 50), e["team"]))
+            eigene.append(e)
+        ergebnis[schluessel] = {
+            "mannschaft": m.get("name") or m["art"],
+            "stand": heute,
+            "bis": bis,
+            "teams": sorted(rang, key=lambda n: rang[n]),
+            "termine": eigene,
+        }
+    return ergebnis
+
+
 def je_mannschaft_schreiben(daten):
     os.makedirs(JE, exist_ok=True)
     for schluessel, inhalt in daten.items():
@@ -591,8 +629,13 @@ def main(jetzt=None, holen=None):
     weiter = weiter_holen(jetzt, (bis + dt.timedelta(days=1)).isoformat(), regeln_datei, orte, unbekannt,
                           mit_speichern("weiter", holen) if roh else holen, erzwingen=roh)
     liste = dict((json_lesen(TABELLEN_LISTE) or {}).get("mannschaften") or {})
+    art_liste = {}
     for schluessel, name in (regeln_datei.get("mannschaftsseiten") or {}).items():
-        if not schluessel.startswith("_") and schluessel not in liste:
+        if schluessel.startswith("_"):
+            continue
+        if isinstance(name, dict):  # Sammelliste je Altersklasse (F, G)
+            art_liste[schluessel] = name
+        elif schluessel not in liste:
             liste[schluessel] = {"name": name, "team_id": ""}  # ohne Tabelle: Zuordnung ueber den Namen
 
     logos = logos_holen(termine + (weiter.get("termine") or []))
@@ -607,9 +650,10 @@ def main(jetzt=None, holen=None):
     }
     json_schreiben(SPIELE, ausgabe)
     json_schreiben(WEITER, weiter)
-    if liste:
-        je_mannschaft_schreiben(je_mannschaft_bauen(jetzt, bis.isoformat(), termine, weiter, liste,
-                                                    regeln_datei["regeln"]))
+    if liste or art_liste:
+        daten = je_mannschaft_bauen(jetzt, bis.isoformat(), termine, weiter, liste, regeln_datei["regeln"])
+        daten.update(altersklasse_bauen(jetzt, bis.isoformat(), termine, weiter, art_liste))
+        je_mannschaft_schreiben(daten)
     status_schreiben(jetzt, unbekannt=unbekannt)
     print(len(spiele), "Spiele gelesen,", len(termine), "Termine gespeichert.",
           ("Unbekannte Mannschaften: " + ", ".join(sorted(unbekannt))) if unbekannt else "")

@@ -76,8 +76,10 @@ Namen für `m=`: 1-herren, 2-herren, 3-herren, a-jugend, b-jugend, c1-jugend, c2
 Eigene Liste der nächsten Spiele je Mannschaft: `https://myhometsv.github.io/fussball-widgets/spieltag/mannschaft.html?m=<name>`.
 Daten: `spieltag/je_mannschaft/<name>.json`, holt der Spieltag-Abruf (bis 16 Wochen voraus, Tests in `spieltag/test/`).
 Namen: die 11 aus `tabellen/mannschaften.json` und für Seiten ohne Tabelle die aus `mannschaftsseiten` in `spieltag/mannschaften.json`
-(ue32, e1-jugend, e2-jugend, f-jugend-u9, f-jugend-u8-1, f-jugend-u8-2, g-jugend-u7-1, g-jugend-u7-2).
-Der Knopf „Alle Spiele“ zeigt das Widget `<name>-spiele` aus dieser Liste; ist der Abruf gestört oder älter als 3 Tage, erscheint es von selbst.
+(ue32, e1-jugend, e2-jugend) sowie die Sammellisten `f-jugend` und `g-jugend` (seit 07.12.2026: alle Spiele der Altersklasse
+in einer Liste mit Filter je Mannschaft, Kürzel aus dem fussball.de-Namen; neue oder wegfallende Mannschaften kommen von selbst).
+Der Knopf „Alle Spiele“ zeigt das Widget `<name>-spiele` aus dieser Liste, bei den Sammellisten das Widget der gefilterten
+Mannschaft (Zuordnung `widgets` in `spieltag/mannschaften.json`); ist der Abruf gestört oder älter als 3 Tage, erscheint es von selbst.
 Einbau, Skript und Höhen: `tabellen/UEBERGABE_mannschaftsseiten.md`.
 
 ## Logo-Laufband „Danke an alle, die uns unterstützen“

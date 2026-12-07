@@ -1,8 +1,72 @@
 {
- "mannschaft": "G-Jugend U7 II",
+ "mannschaft": "G-Jugend (U7)",
  "stand": "2026-12-07",
  "bis": "2027-03-29",
+ "teams": [
+  "U7 I",
+  "U7 II"
+ ],
  "termine": [
+  {
+   "datum": "2027-01-23",
+   "zeit": "10:01",
+   "art": "G-Junioren",
+   "wettbewerb": "Kreisturnier",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "VFL Stenum U 7 I",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "G-Jugend U7 II",
+     "logo": "00ES8GN80K000068VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JSG Delmenhorst U7 I",
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Wittekind-Wildeshausen U7 I",
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Stenum U7 II",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "SV Achternmeer U7 I",
+     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "Ahlhorner SV U7 I",
+     "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "Bookholzberger TB U7 I",
+     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Wittekind-Wildeshausen U7 II",
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Stenum U7 III",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heimspiel"
+   },
+   "ort": "",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/vfl-stenum-u-7-i-tsv-grossenkneten-u7-i/-/spiel/032TLI9O20000000VS5489BTVV1E3JJR",
+   "turnier": true,
+   "spiele": 10,
+   "bis": "12:34",
+   "team": "U7 I"
+  },
   {
    "datum": "2027-01-23",
    "zeit": "10:10",
@@ -56,7 +120,8 @@
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-u7-ii-sv-achternmeer-u7-i/-/spiel/032TLI9O2G000000VS5489BTVV1E3JJR",
    "turnier": true,
    "spiele": 9,
-   "bis": "12:34"
+   "bis": "12:34",
+   "team": "U7 II"
   }
  ],
  "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."

@@ -68,6 +68,13 @@ a.sp:hover,a.sp:focus-visible{background:#fbeaec!important;outline:none}
 .hinweis{align-self:flex-start;background:#19191e;color:#fff;font-size:12px;font-weight:700;border-radius:3px;padding:1px 6px}
 .sp.faellt .z1,.sp.faellt .geg,.sp.faellt .ort,.sp.faellt .dat{opacity:.45}
 
+/* Sammelliste F/G (Stefan 07.12.): Filter je Mannschaft und Kürzel auf der Karte */
+.filter{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;border-bottom:1px solid #ece9e5}
+.filter button{border:1px solid #d9d5d0;background:#fff;color:#262626;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;line-height:1.3}
+.filter button:hover,.filter button:focus-visible{border-color:#19191e;outline:none}
+.filter button.akt{background:#e3001b;border-color:#e3001b;color:#fff}
+.team{flex:0 0 auto;align-self:center;background:#19191e;color:#fff;font-size:12px;font-weight:700;border-radius:3px;padding:1px 6px;white-space:nowrap}
+
 /* leer (Pause), Fuß */
 .leer{padding:22px 16px;font-size:16px;line-height:1.4;color:#444}
 .leer b{display:block;font-size:17px;color:#262626;margin-bottom:4px}
@@ -107,6 +114,8 @@ a.sp:hover,a.sp:focus-visible{background:#fbeaec!important;outline:none}
 
   var inhalt = document.getElementById('inhalt'), titel = document.getElementById('titel'), knopf = document.getElementById('umschalter');
   var daten = null, widgetName = '', modus = 'naechste', platz = 0;
+  // Sammelliste je Altersklasse (F, G): Filter nach Mannschaft, 'Alle Spiele' je Mannschaft über ihr Widget
+  var filter = '', teamWidgets = {}, vorhanden = {};
 
   function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
   function iso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -133,7 +142,25 @@ a.sp:hover,a.sp:focus-visible{background:#fbeaec!important;outline:none}
     return jetzt < ende;
   }
 
-  function zeile(t, jetzt){
+  // Mannschaften mit kommenden Spielen, in der Reihenfolge aus den Daten
+  function teamsMitSpielen(liste){
+    var da = {}; liste.forEach(function(t){ if (t.team) da[t.team] = 1; });
+    var r = (daten.teams || []).filter(function(n){ return da[n]; });
+    Object.keys(da).forEach(function(n){ if (r.indexOf(n) < 0) r.push(n); });
+    return r;
+  }
+  // Widget für 'Alle Spiele': normale Seite ihr eigenes, Sammelliste das der gefilterten Mannschaft
+  function aktWidget(){
+    if (!daten || !daten.teams) return widgetName;
+    var n = filter && teamWidgets[filter];
+    return n && vorhanden[n] ? n : '';
+  }
+  function filterLeiste(namen){
+    return '<div class="filter" role="group" aria-label="Mannschaft wählen">' +
+      ['' ].concat(namen).map(function(n){ return '<button type="button" data-filter="' + esc(n) + '"' + (n === filter ? ' class="akt" aria-pressed="true"' : ' aria-pressed="false"') + '>' + (n ? esc(n) : 'Alle') + '</button>'; }).join('') + '</div>';
+  }
+
+  function zeile(t, jetzt, mitTeam){
     var d = ausIso(t.datum), heute = iso(jetzt), morgen = new Date(jetzt); morgen.setDate(morgen.getDate() + 1);
     var rel = t.datum === heute ? 'Heute' : t.datum === iso(morgen) ? 'Morgen' : '';
     var faellt = /^(Abgesagt|Verlegt)/.test(t.status || '');
@@ -141,7 +168,7 @@ a.sp:hover,a.sp:focus-visible{background:#fbeaec!important;outline:none}
     var liga = (t.wettbewerb || '') + (t.turnier && t.spiele > 1 ? ' · ' + t.spiele + ' Spiele' : '');
     var h = '<div class="dat"><span class="wt">' + WT[d.getDay()] + '</span><span class="tg">' + tt(d) + '</span>' + (rel ? '<span class="rel">' + rel + '</span>' : '') + '</div><div class="mitte">';
     if (t.status) h += '<span class="hinweis">' + esc(t.status) + '</span>';
-    h += '<div class="z1"><span class="zeit">' + zeit + '</span><span class="liga" title="' + esc(liga) + '">' + esc(liga) + '</span></div>';
+    h += '<div class="z1">' + (mitTeam && t.team ? '<span class="team">' + esc(t.team) + '</span>' : '') + '<span class="zeit">' + zeit + '</span><span class="liga" title="' + esc(liga) + '">' + esc(liga) + '</span></div>';
     if (t.turnier) {
       var g = t.gegner || [], max = 6;
       h += '<div class="geg"><span class="vs">gegen</span><span class="logos">';
@@ -164,20 +191,25 @@ a.sp:hover,a.sp:focus-visible{background:#fbeaec!important;outline:none}
     modus = 'naechste';
     titel.textContent = 'Nächste Spiele';
     knopf.textContent = 'Alle Spiele ›';
-    knopf.hidden = !widgetName;
     var jetzt = new Date();
-    var liste = (daten.termine || []).filter(function(t){ return kommend(t, jetzt); });
-    var h;
+    var alleKommend = (daten.termine || []).filter(function(t){ return kommend(t, jetzt); });
+    var teams = teamsMitSpielen(alleKommend);
+    if (filter && teams.indexOf(filter) < 0) filter = '';
+    var liste = filter ? alleKommend.filter(function(t){ return t.team === filter; }) : alleKommend;
+    var mitTeam = !filter && teams.length > 1;
+    var wn = aktWidget();
+    knopf.hidden = !wn;
+    var h = teams.length > 1 ? filterLeiste(teams) : '';
     if (!liste.length) {
-      h = '<div class="leer"><b>Gerade sind keine Spiele angesetzt.</b>' +
+      h += '<div class="leer"><b>Gerade sind keine Spiele angesetzt.</b>' +
           (daten.bis ? 'Bis zum ' + tt(ausIso(daten.bis)) + ausIso(daten.bis).getFullYear() + ' steht noch nichts im Spielplan. ' : '') +
           'Sobald neue Spiele feststehen, erscheinen sie hier.</div>';
     } else {
-      h = '<ul class="liste">' + liste.slice(0, platz ? 40 : 4).map(function(t){ return zeile(t, jetzt); }).join('') + '</ul>';
+      h += '<ul class="liste">' + liste.slice(0, platz ? 40 : 4).map(function(t){ return zeile(t, jetzt, mitTeam); }).join('') + '</ul>';
     }
     var st = daten.stand ? ausIso(daten.stand) : null;
     h += '<div class="fuss"><span>' + (st ? 'Stand: ' + tt(st) + st.getFullYear() : '') + '</span>' +
-         (widgetName ? '<button type="button" data-alle>Alle Spiele und Ergebnisse ›</button>' : '') + '</div>';
+         (wn ? '<button type="button" data-alle>Alle Spiele und Ergebnisse' + (filter ? ' ' + esc(filter) : '') + ' ›</button>' : '') + '</div>';
     inhalt.innerHTML = h;
     // Neben der Tabelle: so viele Spiele, wie in ihre Höhe passen (mindestens 4)
     if (platz) {
@@ -187,13 +219,21 @@ a.sp:hover,a.sp:focus-visible{background:#fbeaec!important;outline:none}
   }
 
   function alle(rueckfall){
-    modus = 'alle';
-    titel.textContent = rueckfall ? 'Spiele' : 'Alle Spiele';
+    modus = rueckfall ? 'rueckfall' : 'alle';
+    titel.textContent = rueckfall ? 'Spiele' : 'Alle Spiele' + (filter ? ' ' + filter : '');
     knopf.textContent = '‹ Nächste Spiele';
     knopf.hidden = !!rueckfall;
-    inhalt.innerHTML = (widgetName
+    var wn = aktWidget(), h = '';
+    // Rückfall bei der Sammelliste: Widgets der Mannschaften zum Umschalten, erst mal das erste
+    var wahl = Object.keys(teamWidgets).filter(function(n){ return vorhanden[teamWidgets[n]]; });
+    if (rueckfall && !widgetName && wahl.length) {
+      if (wahl.indexOf(filter) < 0) filter = wahl[0];
+      wn = teamWidgets[filter];
+      if (wahl.length > 1) h += filterLeiste(wahl).replace('<button type="button" data-filter="">Alle</button>', '');
+    }
+    inhalt.innerHTML = h + (wn
       ? '<div class="info">' + (rueckfall ? 'Direkt von fussball.de. ' : '') + 'Mit dem Pfeil links im Fenster kommst du zu den Ergebnissen.</div>' +
-        '<div id="widget"><iframe src="../?w=' + encodeURIComponent(widgetName) + '" title="Spiele (fussball.de)"></iframe></div>'
+        '<div id="widget"><iframe src="../?w=' + encodeURIComponent(wn) + '" title="Spiele (fussball.de)"></iframe></div>'
       : '<div class="leer">Die Spiele findest du bei <a href="https://www.fussball.de" target="_blank" rel="noopener">fussball.de</a>.</div>');
     widgetHoehe();
   }
@@ -208,7 +248,11 @@ a.sp:hover,a.sp:focus-visible{background:#fbeaec!important;outline:none}
   }
 
   knopf.onclick = function(){ if (modus === 'alle') naechste(); else alle(false); };
-  inhalt.addEventListener('click', function(e){ if (e.target.closest('[data-alle]')) alle(false); });
+  inhalt.addEventListener('click', function(e){
+    var f = e.target.closest('[data-filter]');
+    if (f) { filter = f.getAttribute('data-filter'); if (modus === 'rueckfall') alle(true); else naechste(); return; }
+    if (e.target.closest('[data-alle]')) alle(false);
+  });
 
   // Höhe an die Homepage melden, Platz neben der Tabelle empfangen
   function melden(){ try { parent.postMessage({tsvSpiele: Math.ceil(document.getElementById('seite').getBoundingClientRect().height)}, '*'); } catch (e) {} }
@@ -222,7 +266,10 @@ a.sp:hover,a.sp:focus-visible{background:#fbeaec!important;outline:none}
   });
 
   function json(url){ return fetch(url + '?' + Date.now(), {cache: 'no-store'}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }); }
-  var widgets = json('../widgets.json').then(function(w){ var n = M + '-spiele'; widgetName = (w.widgets && w.widgets[n]) ? n : ''; }).catch(function(){});
+  var widgets = Promise.all([
+    json('../widgets.json').then(function(w){ vorhanden = w.widgets || {}; var n = M + '-spiele'; widgetName = vorhanden[n] ? n : ''; }).catch(function(){}),
+    json('mannschaften.json').then(function(c){ var e = (c.mannschaftsseiten || {})[M]; if (e && typeof e === 'object') teamWidgets = e.widgets || {}; }).catch(function(){})
+  ]);
   Promise.all([json('status.json'), json('je_mannschaft/' + M + '.json'), widgets]).then(function(e){
     var status = e[0]; daten = e[1];
     var alter = status.letzter_erfolg ? (new Date() - ausIso(status.letzter_erfolg)) / 86400000 : 99;
