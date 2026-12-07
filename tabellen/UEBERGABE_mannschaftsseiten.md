@@ -29,8 +29,8 @@ diesen Stand erzeugt.
 - E-Jugend (seit 07.12.2026): spielt in der Kreisklasse mit Tabelle, Aufbau wie D-Jugend; die Spielform steht als eigener
   Kasten „Spielform“ darunter (Bild mit drei Kacheln, ohne „Ohne Tabelle“).
 - Seiten ohne Tabelle (F-, G-Jugend, Ü32) behalten ihren Aufbau mit Überschrift „Spiele“ und Nachbarkasten
-  (Spielform bzw. Hinweis); nur das Spiele-Widget ist durch „Nächste Spiele“ ersetzt. F- und G-Jugend: je Mannschaft ein
-  Reiter wie bisher. Bambini und Ü48 haben keine Spiele und bleiben unverändert.
+  (Spielform bzw. Hinweis); nur das Spiele-Widget ist durch „Nächste Spiele“ ersetzt. F- und G-Jugend: seit 07.12.2026 eine
+  gemeinsame Liste je Altersklasse mit Filterknöpfen statt Reitern (`f-jugend`, `g-jugend`). Bambini und Ü48 haben keine Spiele und bleiben unverändert.
 
 ## Seiten
 | Seite | Spiele `mannschaft.html?m=` | Tabelle `tabellen/?m=` | Ersatzhöhe Tabelle |
@@ -46,8 +46,8 @@ diesen Stand erzeugt.
 | d-jugend-2.html | `d2-jugend` | `d2-jugend` | 460 px |
 | e-jugend.html | `e1-jugend` | `e1-jugend` | 460 px |
 | e-jugend-2.html | `e2-jugend` | `e2-jugend` | 420 px |
-| f-jugend.html | `f-jugend-u9`, `f-jugend-u8-1`, `f-jugend-u8-2` (Reiter) | – | – |
-| g-jugend.html | `g-jugend-u7-1`, `g-jugend-u7-2` (Reiter) | – | – |
+| f-jugend.html | `f-jugend` (Sammelliste mit Filter, seit 07.12.) | – | – |
+| g-jugend.html | `g-jugend` (Sammelliste mit Filter, seit 07.12.) | – | – |
 | ue32.html | `ue32` | – | – |
 
 Ersatzhöhe Spiele überall 470 px. Ersatzhöhe = Höhe ohne Skript; mit dem Skript passen sich die Höhen selbst an.
@@ -96,6 +96,6 @@ Dieselben Blöcke und dasselbe CSS kommen später so in die Contao-Elemente der 
 1. Generator/Vorlage anpassen, Seiten neu bauen.
 2. `git diff vorschau/` – die Blöcke „Spiele und Tabelle“/„Spiele“, das Skript und das CSS dürfen sich gegenüber diesem Stand
    nicht ändern.
-3. Eine Seite mit Tabelle und eine ohne (z. B. F-Jugend mit Reitern) am PC und in `vorschau/handy.html` ansehen.
+3. Eine Seite mit Tabelle und eine ohne (z. B. F-Jugend mit Filter) am PC und in `vorschau/handy.html` ansehen.
 
 Ausführlich: `WIDGETS.md`, Abschnitte „Eigene Tabellen“ und „Nächste Spiele“.

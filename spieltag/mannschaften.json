@@ -143,13 +143,13 @@
   },
   "mannschaftsseiten": {
     "_hinweis": "Mannschaftsseiten ohne eigene Tabelle (die mit Tabelle stehen in tabellen/mannschaften.json). Schluessel = Dateiname in je_mannschaft/ und Widget <schluessel>-spiele, Wert = name aus den Regeln oben. Zuordnung nur ueber den Namen.",
+    "_hinweis_altersklasse": "Wert mit art (F- und G-Jugend, Stefan 07.12.): eine gemeinsame Liste aller Spiele dieser Mannschaftsart bei fussball.de, egal wie viele Mannschaften es gibt. Jede Karte traegt das Kuerzel ihrer Mannschaft (aus dem fussball.de-Namen, z. B. U8 I), die Seite zeigt Filterknoepfe. widgets = fussball.de-Spiele-Widget je Kuerzel fuer 'Alle Spiele und Ergebnisse' (fehlt eins, fehlt nur dieser Knopf).",
     "ue32": "Ü32",
     "e1-jugend": "1. E-Jugend U11",
     "e2-jugend": "2. E-Jugend U11",
-    "f-jugend-u9": "F-Jugend U9",
-    "f-jugend-u8-1": "F-Jugend U8 I",
-    "f-jugend-u8-2": "F-Jugend U8 II",
-    "g-jugend-u7-1": "G-Jugend U7 I",
-    "g-jugend-u7-2": "G-Jugend U7 II"
+    "f-jugend": {"art": "F-Junioren", "name": "F-Jugend (U8 und U9)",
+                 "widgets": {"U9 I": "f-jugend-u9-spiele", "U8 I": "f-jugend-u8-1-spiele", "U8 II": "f-jugend-u8-2-spiele"}},
+    "g-jugend": {"art": "G-Junioren", "name": "G-Jugend (U7)",
+                 "widgets": {"U7 I": "g-jugend-u7-1-spiele", "U7 II": "g-jugend-u7-2-spiele"}}
   }
 }

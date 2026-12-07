@@ -1,0 +1,181 @@
+{
+ "mannschaft": "F-Jugend (U8 und U9)",
+ "stand": "2026-12-07",
+ "bis": "2027-03-29",
+ "teams": [
+  "U9 I",
+  "U8 I",
+  "U8 II"
+ ],
+ "termine": [
+  {
+   "datum": "2027-01-17",
+   "zeit": "10:01",
+   "art": "F-Junioren",
+   "wettbewerb": "Kreisturnier",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "SF Wüsting-Altmoorhausen U8 I",
+     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "FC Hude U 8 II",
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VfR Wardenburg U8 I",
+     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TuS Heidkrug U8 II",
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "Bookholzberger TB U8 I",
+     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "SV Achternmeer U8 I",
+     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "FC Hude U8 I",
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TuS Heidkrug U8 III",
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TuS Heidkrug U8 I",
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "F-Jugend U8 I",
+     "logo": "00ES8GN80K000068VV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heimspiel"
+   },
+   "ort": "",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-u8-ii-sf-wuesting-altmoorhausen-u8-i/-/spiel/032TL6S60G000000VS5489BTVV1E3JJR",
+   "turnier": true,
+   "spiele": 10,
+   "bis": "12:34",
+   "team": "U8 II"
+  },
+  {
+   "datum": "2027-01-17",
+   "zeit": "10:10",
+   "art": "F-Junioren",
+   "wettbewerb": "Kreisturnier",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "SV Achternmeer U8 I",
+     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "FC Hude U8 I",
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TuS Heidkrug U8 III",
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TuS Heidkrug U8 I",
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "Bookholzberger TB U8 I",
+     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "SF Wüsting-Altmoorhausen U8 I",
+     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "FC Hude U 8 II",
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VfR Wardenburg U8 I",
+     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TuS Heidkrug U8 II",
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heimspiel"
+   },
+   "ort": "",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/sv-achternmeer-u8-i-tsv-grossenkneten-u8-i/-/spiel/032TL6S610000000VS5489BTVV1E3JJR",
+   "turnier": true,
+   "spiele": 9,
+   "bis": "12:16",
+   "team": "U8 I"
+  },
+  {
+   "datum": "2027-01-24",
+   "zeit": "10:10",
+   "art": "F-Junioren",
+   "wettbewerb": "Kreisturnier",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "TSV Ganderkesee U9 I",
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "SG DHI Harpstedt U9 I",
+     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TV Dötlingen U9 III",
+     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TV Dötlingen U9 I",
+     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "FC Hude U9 II",
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TSV Ganderkesee U9 II",
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TV Dötlingen U9 II",
+     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TUS Hasbergen U9 I",
+     "logo": "00ES8GN7U4000047VV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heimspiel"
+   },
+   "ort": "",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-u9-i-tsv-ganderkesee-u9-i/-/spiel/032TLV00A4000000VS5489BTVV1E3JJR",
+   "turnier": true,
+   "spiele": 8,
+   "bis": "12:25",
+   "team": "U9 I"
+  }
+ ],
+ "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
+}
