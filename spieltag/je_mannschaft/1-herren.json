@@ -1,8 +1,51 @@
 {
  "mannschaft": "1. Herren",
- "stand": "2026-12-06",
- "bis": "2027-03-28",
+ "stand": "2026-12-07",
+ "bis": "2027-03-29",
  "termine": [
+  {
+   "datum": "2027-01-09",
+   "zeit": "16:11",
+   "art": "Herren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "VFL Wittekind-Wildeshausen",
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "Harpstedter TB",
+     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TSV Ganderkesee",
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "TV Jahn Delmenhorst",
+     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "SV Hicretspor Delmenhorst",
+     "logo": "00ES8GN7U4000044VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "Delmenhorster TB",
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Wildeshausen"
+   },
+   "ort": "Halle, Sporthalle Wallschule Wildeshausen, Im Hagen 4, 27793 Wildeshausen",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-vfl-wittekind-wildeshausen/-/spiel/032S68JTB8000000VS5489BTVSC8UI28",
+   "turnier": true,
+   "spiele": 6,
+   "bis": "19:00"
+  },
   {
    "datum": "2027-01-31",
    "zeit": "13:00",
