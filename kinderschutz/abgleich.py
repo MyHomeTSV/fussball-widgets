@@ -4,10 +4,12 @@
 Ablauf
 ------
 1. Ein Flow in Office 365 liest jeden Tag die Pass-Liste (SharePoint, 14_Kinderschutz) und schickt
-   GitHub ein Signal (repository_dispatch, Typ "kinderschutz-paesse") mit allen Pässen der
-   Fußballabteilung: E-Mail und "Gültig bis".
-2. Dieses Skript macht aus jeder E-Mail einen unkenntlichen Schlüssel (Prüfsumme, siehe schluessel()).
-   Die E-Mail-Adressen werden NIRGENDS gespeichert oder ausgegeben, nur die Schlüssel.
+   GitHub ein Signal (repository_dispatch, Typ "kinderschutz-paesse") mit allen Pässen:
+   Name, E-Mail, "Gültig bis" und Bereich.
+2. Dieses Skript macht aus Name und E-Mail jedes Passes unkenntliche Schlüssel (Prüfsummen, siehe
+   schluessel()). Namen und Mailadressen werden NIRGENDS gespeichert oder ausgegeben, nur die Schlüssel.
+   Erkannt wird am Namen (Reihenfolge, Groß/klein, Umlaute egal) ODER an der Mail – so klappt es auch,
+   wenn jemand im Pass eine private Adresse angegeben hat.
 3. Es baut chips.css: Für jeden gültigen Pass wird der versteckte Chip auf der Trainerkarte sichtbar.
    Die Seiten binden chips.css per @import ein (kein JavaScript, das filtert Contao heraus).
 4. Läuft zusätzlich jeden Tag ohne Signal: Abgelaufene Pässe fallen dann trotzdem raus.
@@ -27,13 +29,16 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import sys
+import unicodedata
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ORDNER = Path(__file__).resolve().parent
 DATEN = ORDNER / "paesse.json"      # nur Schlüssel und Ablaufdatum, keine Namen, keine Mails
 STATUS = ORDNER / "status.json"
+VORSCHAU = ORDNER.parent / "vorschau"    # dort stehen alle Fußballseiten mit ihren Karten-Schlüsseln
 CSS = ORDNER / "chips.css"
 
 SALZ = "TSV-Grossenkneten-Kinderschutz-Pass:"
@@ -41,10 +46,32 @@ MAX_TAGE_OHNE_FLOW = 3
 BEREICH = "fußballabteilung"
 
 
-def schluessel(mail: str) -> str:
-    """Unkenntlicher, fester Schlüssel aus der TSV-Mailadresse (gleiche Regel wie in bauen.py)."""
-    roh = (SALZ + mail.strip().lower()).encode("utf-8")
-    return hashlib.sha256(roh).hexdigest()[:12]
+def _hash(text: str) -> str:
+    return hashlib.sha256((SALZ + text).encode("utf-8")).hexdigest()[:12]
+
+
+def _norm(text: str) -> str:
+    t = text.lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        t = t.replace(a, b)
+    t = "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c))
+    t = re.sub(r"[^a-z0-9]+", " ", t)
+    return " ".join(sorted(t.split()))
+
+
+def namen(name: str) -> list:
+    """Namensformen: "Pascal (Cally) Grüner" -> "gruener pascal" und "cally gruener" (wie in bauen.py)."""
+    grund = re.sub(r"\(.*?\)", " ", name).split()
+    formen = [" ".join(grund)] + [" ".join([sp] + grund[1:]) for sp in re.findall(r"\((.*?)\)", name) if grund]
+    return [f for f in (_norm(x) for x in formen) if len(f.split()) >= 2]
+
+
+def schluessel(name: str, mail: str) -> list:
+    """Unkenntliche, feste Schlüssel aus Name und Mail (gleiche Regel wie in bauen.py)."""
+    keys = {_hash("n:" + f) for f in namen(name or "")}
+    if "@" in (mail or ""):
+        keys.add(_hash("m:" + mail.strip().lower()))
+    return sorted(keys)
 
 
 def datum(text) -> dt.date | None:
@@ -96,38 +123,51 @@ def signal_lesen():
 
 
 def auswerten(paesse):
-    """Macht aus den Zeilen des Flows {schluessel: gueltig_bis}. Unlesbare Zeilen werden gezählt."""
-    ergebnis, unlesbar = {}, 0
+    """Macht aus den Zeilen des Flows [{"k": [Schlüssel], "bis": Datum}]. Unlesbare Zeilen werden gezählt."""
+    ergebnis, unlesbar = [], 0
     for z in paesse:
         if not isinstance(z, dict):
             unlesbar += 1
             continue
+        name = str(z.get("name") or z.get("Name") or "").strip()
         mail = str(z.get("mail") or z.get("E-Mail") or "").strip()
         bereich = str(z.get("bereich") or z.get("Bereich") or BEREICH).strip().lower()
         bis = datum(z.get("bis") or z.get("Gültig bis"))
         if bereich != BEREICH:
             continue  # Pässe außerhalb der Fußballabteilung zeigen wir nicht auf den Fußballseiten
-        if "@" not in mail or bis is None:
+        keys = schluessel(name, mail)
+        if not keys or bis is None:
             unlesbar += 1
             continue
-        k = schluessel(mail)
-        alt = ergebnis.get(k)
-        if alt is None or bis > alt:  # bei zwei Pässen gilt der längere
-            ergebnis[k] = bis
-    return {k: v.isoformat() for k, v in sorted(ergebnis.items())}, unlesbar
+        ergebnis.append({"k": keys, "bis": bis.isoformat()})
+    ergebnis.sort(key=lambda x: x["k"])
+    return ergebnis, unlesbar
 
 
-def gueltige(paesse: dict, stichtag: dt.date) -> int:
-    return sum(1 for bis in paesse.values() if dt.date.fromisoformat(bis) >= stichtag)
+def karten_schluessel() -> set:
+    """Alle Schlüssel, die auf den Fußballseiten (Vorschau) an einer Karte stehen."""
+    keys = set()
+    for f in VORSCHAU.glob("*.html"):
+        keys |= set(re.findall(r"\bks-([0-9a-f]{12})\b", f.read_text(encoding="utf-8", errors="ignore")))
+    return keys
 
 
-def css_bauen(paesse: dict, stichtag: dt.date) -> tuple[str, int]:
-    gueltig = sorted(k for k, bis in paesse.items() if dt.date.fromisoformat(bis) >= stichtag)
+def ist_gueltig(pass_: dict, stichtag: dt.date) -> bool:
+    return dt.date.fromisoformat(pass_["bis"]) >= stichtag
+
+
+def gueltige(paesse: list, stichtag: dt.date) -> int:
+    return sum(1 for x in paesse if ist_gueltig(x, stichtag))
+
+
+def css_bauen(paesse: list, stichtag: dt.date) -> tuple[str, int]:
+    gueltig = [x for x in paesse if ist_gueltig(x, stichtag)]
+    keys = sorted({k for x in gueltig for k in x["k"]})
     zeilen = [
         "/* Kinderschutz-Pass: sichtbare Chips. Automatisch erzeugt, nicht von Hand ändern. */",
         f"/* Stand {stichtag.strftime('%d.%m.%Y')}, gültige Pässe: {len(gueltig)} */",
     ]
-    for k in gueltig:
+    for k in keys:
         zeilen.append(f".tm-liz.ks-auto.ks-{k}{{display:inline-flex}}")
         zeilen.append(f".tm-lizen.ks-nur.ks-hat-{k}{{display:flex}}")
     return "\n".join(zeilen) + "\n", len(gueltig)
@@ -135,7 +175,9 @@ def css_bauen(paesse: dict, stichtag: dt.date) -> tuple[str, int]:
 
 def main():
     tag = heute()
-    daten = lade(DATEN, {"letztes_signal": None, "paesse": {}})
+    daten = lade(DATEN, {"letztes_signal": None, "paesse": []})
+    if isinstance(daten.get("paesse"), dict):  # altes Format (nur Mail-Schlüssel) verwerfen
+        daten["paesse"] = []
     status_alt = lade(STATUS, {})
     fehler = []
 
@@ -147,7 +189,7 @@ def main():
 
     if signal is not None:
         neu, unlesbar = auswerten(signal)
-        vorher = gueltige(daten.get("paesse") or {}, tag)
+        vorher = gueltige(daten.get("paesse") or [], tag)
         neu_gueltig = gueltige(neu, tag)
         if vorher >= 4 and neu_gueltig < vorher / 2:
             fehler.append(f"Signal mit nur {neu_gueltig} statt bisher {vorher} gültigen Pässen, alter Stand bleibt. Liste prüfen.")
@@ -167,9 +209,11 @@ def main():
 
     # Seit über 60 Tagen abgelaufene Pässe vergessen, damit die Datei nicht wächst
     grenze = tag - dt.timedelta(days=60)
-    daten["paesse"] = {k: v for k, v in (daten.get("paesse") or {}).items() if dt.date.fromisoformat(v) >= grenze}
+    daten["paesse"] = [x for x in (daten.get("paesse") or []) if dt.date.fromisoformat(x["bis"]) >= grenze]
 
-    css, anzahl = css_bauen(daten.get("paesse") or {}, tag)
+    css, anzahl = css_bauen(daten.get("paesse") or [], tag)
+    karten = karten_schluessel()
+    ohne_karte = sum(1 for x in daten["paesse"] if ist_gueltig(x, tag) and not set(x["k"]) & karten)
     DATEN.write_text(json.dumps(daten, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     CSS.write_text(css, encoding="utf-8")
 
@@ -179,6 +223,9 @@ def main():
         "letztes_signal": letztes,
         "gueltige_paesse": anzahl,
         "unlesbare_zeilen": daten.get("unlesbare_zeilen", 0),
+        # Hinweis, keine Störung: gültiger Pass, zu dem keine Karte passt (Tippfehler, zweiter Vorname,
+        # Spitzname, Person steht auf keiner Seite). Lösung: "ks_namen" oder "ks_mail" in mannschaften.json.
+        "ohne_karte": ohne_karte,
     }
     # Datum nur bei Änderung des Inhalts mitschreiben, damit nicht jeder Lauf einen Commit erzeugt
     if {k: v for k, v in status_alt.items() if k != "stand"} != status:

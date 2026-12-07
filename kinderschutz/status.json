@@ -1,8 +1,9 @@
 {
  "stoerung": false,
  "fehler": "",
- "letztes_signal": null,
+ "letztes_signal": "2026-12-07",
  "gueltige_paesse": 3,
  "unlesbare_zeilen": 0,
+ "ohne_karte": 0,
  "stand": "2026-12-07"
 }
