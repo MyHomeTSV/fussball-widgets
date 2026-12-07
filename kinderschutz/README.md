@@ -10,13 +10,19 @@ Auf den Mannschaftsseiten bekommt jede Trainerkarte mit TSV-Mailadresse einen ve
 2. **Flow in Office 365** (Power Automate, täglich nachts): liest die Liste und schickt GitHub über den
    Baustein „GitHub – Create a repository dispatch event“ ein Signal.
    - Owner `MyHomeTSV`, Repository `fussball-widgets`, Event Name `kinderschutz-paesse`
-   - Event Payload: `{"paesse": [ {"mail": "...", "bis": "03.12.2027", "bereich": "Fußballabteilung"}, ... ]}`
+   - Event Payload: `{"paesse": [ {"name": "...", "mail": "...", "bis": "03.12.2027", "bereich": "Fußballabteilung"}, ... ]}`
 3. **GitHub** (`.github/workflows/kinderschutz.yml`, `abgleich.py`):
-   - macht aus jeder Mail einen unkenntlichen Schlüssel (Prüfsumme). Mailadressen werden nirgends gespeichert.
+   - macht aus Name und Mail unkenntliche Schlüssel (Prüfsummen). Namen und Mails werden nirgends gespeichert.
+   - Erkannt wird am Namen (Reihenfolge, Groß/klein, Umlaute egal, Spitzname in Klammern zählt) ODER an der
+     Mail. Eine private Mail im Pass ist also kein Problem, solange der Name passt.
    - schreibt `paesse.json` (nur Schlüssel und Ablaufdatum), `chips.css` und `status.json`.
    - läuft zusätzlich jeden Tag ohne Signal, damit abgelaufene Pässe von selbst verschwinden.
-4. **Seiten** binden `chips.css` per `@import` im Element 01 ein (kein JavaScript, das filtert Contao heraus).
-   Code dafür: `bauen.py` der Mannschaftsseiten (`KS_SALZ`, `ks_schluessel`, `lizenzen`).
+4. **Hinweis „ohne_karte“** in `status.json`: gültige Pässe, zu denen keine Karte auf den Fußballseiten passt
+   (Tippfehler, zweiter Vorname, anderer Spitzname, steht auf keiner Seite). Keine Störung, sondern Routine:
+   in `mannschaften.json` bei der Person `"ks_namen": ["…"]` oder `"ks_mail": "…"` ergänzen und neu bauen.
+5. **Seiten** binden `chips.css` per `@import` im Element 01 ein (kein JavaScript, das filtert Contao heraus).
+   Code dafür: `bauen.py` der Mannschaftsseiten (`KS_SALZ`, `ks_namen`, `ks_schluessel`, `ks_chip`, `lizenzen`),
+   auf der Fußball-Startseite bekommen die Vorstandskarten den Chip über `ks_chip` (bauen_start.py).
 
 Die Schlüssel-Regel (`SALZ` hier, `KS_SALZ` in bauen.py) muss an beiden Stellen gleich bleiben.
 
@@ -30,11 +36,11 @@ Die Schlüssel-Regel (`SALZ` hier, `KS_SALZ` in bauen.py) muss an beiden Stellen
 
 ## Wer bekommt einen Chip?
 
-Nur Karten mit TSV-Mailadresse. Hat ein Trainer keine Mail auf der Karte, kann in `mannschaften.json`
-das Feld `"ks_mail"` gesetzt werden (wird nicht angezeigt). Es muss die Mailadresse sein, mit der die
-Person den Pass gemacht hat.
+Alle Trainerkarten der Mannschaftsseiten und die Vorstandskarten der Fußball-Startseite. Bei Trainern unter 18
+zählt der volle Name aus den Daten (auf der Karte steht nur das Kürzel). Zusätze, die nicht angezeigt werden:
+`"ks_namen"` (weitere Schreibweisen) und `"ks_mail"` (z. B. private Mail aus dem Pass).
 
 ## Startbestand
 
-Bis der Flow läuft, steht in `paesse.json` ein Startbestand von Hand (Stand 07.12.2026: 3 Pässe).
+Bis der Flow läuft, steht in `paesse.json` ein Startbestand von Hand (Stand 07.12.2026: 3 Pässe, Laufzeit je ein Jahr).
 Solange noch nie ein Signal kam, wird keine Störung gemeldet.

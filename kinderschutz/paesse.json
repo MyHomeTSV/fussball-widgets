@@ -1,5 +1,5 @@
 {
- "letztes_signal": "2026-12-07",
+ "letztes_signal": null,
  "paesse": [
   {
    "k": [
@@ -10,8 +10,8 @@
   },
   {
    "k": [
-    "2e8a31361e08",
-    "57864af4cc2e"
+    "57864af4cc2e",
+    "594081212160"
    ],
    "bis": "2027-12-03"
   },
@@ -22,5 +22,6 @@
    ],
    "bis": "2027-12-06"
   }
- ]
+ ],
+ "_hinweis": "Startbestand vom 07.12.2026 (3 Pässe). Bis der Flow das erste echte Signal schickt, keine Störungsmeldung."
 }
