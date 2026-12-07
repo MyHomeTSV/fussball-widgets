@@ -69,13 +69,13 @@ Einbau auf einer Mannschaftsseite (Beispiel 1. Herren, Namen wie in `tabellen/ma
 Dazu einmal pro Seite das Skript aus `tabellen/UEBERGABE_mannschaftsseiten.md` (Abschnitt 4), es passt die Höhen an.
 
 Über Spielen und Tabelle steht keine Überschrift: beide beginnen direkt mit dem schwarzen Balken (gleiche Höhe und gleicher Hintergrund wie bei fussball.de). Das kleine Skript passt die Höhe an die Tabelle an (Handy und PC). Ohne Skript bleiben 820 px, das reicht für 16 Mannschaften.
-Namen für `m=`: 1-herren, 2-herren, 3-herren, a-jugend, b-jugend, c1-jugend, c2-jugend, d1-jugend, d2-jugend.
+Namen für `m=`: 1-herren, 2-herren, 3-herren, a-jugend, b-jugend, c1-jugend, c2-jugend, d1-jugend, d2-jugend, e1-jugend, e2-jugend (E-Jugend seit 07.12.2026, ohne fussball.de-Tabellen-Widget: Rückfall ist der Knopf zu fussball.de).
 
 ## Nächste Spiele (statt Spiele-Widgets auf den Mannschaftsseiten, ab 06.12.2026)
 
 Eigene Liste der nächsten Spiele je Mannschaft: `https://myhometsv.github.io/fussball-widgets/spieltag/mannschaft.html?m=<name>`.
 Daten: `spieltag/je_mannschaft/<name>.json`, holt der Spieltag-Abruf (bis 16 Wochen voraus, Tests in `spieltag/test/`).
-Namen: die 9 aus `tabellen/mannschaften.json` und für Seiten ohne Tabelle die aus `mannschaftsseiten` in `spieltag/mannschaften.json`
+Namen: die 11 aus `tabellen/mannschaften.json` und für Seiten ohne Tabelle die aus `mannschaftsseiten` in `spieltag/mannschaften.json`
 (ue32, e1-jugend, e2-jugend, f-jugend-u9, f-jugend-u8-1, f-jugend-u8-2, g-jugend-u7-1, g-jugend-u7-2).
 Der Knopf „Alle Spiele“ zeigt das Widget `<name>-spiele` aus dieser Liste; ist der Abruf gestört oder älter als 3 Tage, erscheint es von selbst.
 Einbau, Skript und Höhen: `tabellen/UEBERGABE_mannschaftsseiten.md`.

@@ -5,7 +5,7 @@ Gebaut im Chat „Tabellen fussball.de“, abgestimmt mit Stefan am 05./06.12.20
 
 ## Kurz
 Auf **allen Mannschaftsseiten mit Spielen** (15 Seiten, auch E-, F-, G-Jugend und Ü32) steht statt des fussball.de-Spiele-Widgets
-die eigene Liste **„Nächste Spiele“** von GitHub (`spieltag/mannschaft.html?m=…`). Auf den 9 Seiten mit Tabelle steht daneben
+die eigene Liste **„Nächste Spiele“** von GitHub (`spieltag/mannschaft.html?m=…`). Auf den 11 Seiten mit Tabelle steht daneben
 die **eigene Tabelle** (`tabellen/?m=…&v=d`). Die Daten holt GitHub selbst bei fussball.de; Widgets müssen nicht mehr pro
 Saison oder Runde angelegt werden.
 
@@ -26,7 +26,9 @@ diesen Stand erzeugt.
   Aufstieg grün / Relegation orange / Abstieg rot; unten Stand und Legende.
 - Aussehen nur an einer Stelle ändern: Spiele in `spieltag/mannschaft.html`, Tabelle in `tabellen/index.html`
   (je eine Datei für alle Seiten). Auf den Mannschaftsseiten steht nur der Einbau unten.
-- Seiten ohne Tabelle (E-, F-, G-Jugend, Ü32) behalten ihren Aufbau mit Überschrift „Spiele“ und Nachbarkasten
+- E-Jugend (seit 07.12.2026): spielt in der Kreisklasse mit Tabelle, Aufbau wie D-Jugend; die Spielform steht als eigener
+  Kasten „Spielform“ darunter (Bild mit drei Kacheln, ohne „Ohne Tabelle“).
+- Seiten ohne Tabelle (F-, G-Jugend, Ü32) behalten ihren Aufbau mit Überschrift „Spiele“ und Nachbarkasten
   (Spielform bzw. Hinweis); nur das Spiele-Widget ist durch „Nächste Spiele“ ersetzt. F- und G-Jugend: je Mannschaft ein
   Reiter wie bisher. Bambini und Ü48 haben keine Spiele und bleiben unverändert.
 
@@ -42,8 +44,8 @@ diesen Stand erzeugt.
 | c-jugend-2.html | `c2-jugend` | `c2-jugend` | 420 px |
 | d-jugend.html | `d1-jugend` | `d1-jugend` | 420 px |
 | d-jugend-2.html | `d2-jugend` | `d2-jugend` | 460 px |
-| e-jugend.html | `e1-jugend` | – | – |
-| e-jugend-2.html | `e2-jugend` | – | – |
+| e-jugend.html | `e1-jugend` | `e1-jugend` | 460 px |
+| e-jugend-2.html | `e2-jugend` | `e2-jugend` | 420 px |
 | f-jugend.html | `f-jugend-u9`, `f-jugend-u8-1`, `f-jugend-u8-2` (Reiter) | – | – |
 | g-jugend.html | `g-jugend-u7-1`, `g-jugend-u7-2` (Reiter) | – | – |
 | ue32.html | `ue32` | – | – |
@@ -65,7 +67,7 @@ Die alten Regeln `.tm-spiele…` und `.tm-wisch…` werden nicht mehr gebraucht.
 <div class="tm-box tm-in"><div class="tm-w"><div><iframe class="tm-sp-auto" src="https://myhometsv.github.io/fussball-widgets/spieltag/mannschaft.html?m=1-herren" style="height:470px" loading="lazy" title="Nächste Spiele 1. Herren"></iframe></div><div><iframe class="tm-tab-auto" src="https://myhometsv.github.io/fussball-widgets/tabellen/?m=1-herren&amp;v=d" style="height:820px" loading="lazy" title="Tabelle 1. Herren"></iframe><script>/* Eigene Tabelle und nächste Spiele (GitHub MyHomeTSV/fussball-widgets): Höhen passen sich an, neben der Tabelle bzw. dem Nachbarkasten stehen so viele Spiele, wie daneben passen. Ohne Skript bleiben die festen Höhen. */(function(){if(window.tsvSpieleSkript)return;window.tsvSpieleSkript=1;var Q="https://myhometsv.github.io";function platz(){document.querySelectorAll("iframe.tm-sp-auto").forEach(function(s){if(!s.contentWindow||!s.offsetParent)return;var sp=s.closest(".tm-w>div"),n=0;if(sp){var o=sp.getBoundingClientRect().top,v=s.getBoundingClientRect().top-o;[].forEach.call(sp.parentNode.children,function(d){if(d!==sp&&Math.abs(d.getBoundingClientRect().top-o)<5){var u=0;[].forEach.call(d.children,function(c){u=Math.max(u,c.getBoundingClientRect().bottom-o);});n=Math.max(n,u-v);}});}s.contentWindow.postMessage({tsvPlatz:Math.max(0,Math.round(n))},Q);});}addEventListener("message",function(e){if(e.origin!==Q||!e.data)return;var h=e.data.tsvTabelle||e.data.tsvSpiele;if(!h)return;var k=e.data.tsvTabelle?"iframe.tm-tab-auto":"iframe.tm-sp-auto";document.querySelectorAll(k).forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.ceil(h)+"px";});platz();});addEventListener("resize",platz);document.addEventListener("change",function(){setTimeout(platz,50);});if(window.ResizeObserver){var r=new ResizeObserver(platz);document.querySelectorAll(".tm-w>div").forEach(function(d){r.observe(d);});}})();</script></div></div></div>
 ```
 
-## 3. Seiten ohne Tabelle (Beispiel 1. E-Jugend)
+## 3. Seiten ohne Tabelle (Beispiel F-Jugend; bis 07.12. auch E-Jugend)
 Statt des bisherigen `<iframe src="…/?w=e1-jugend-spiele" …>` steht:
 ```html
 <iframe class="tm-sp-auto" src="https://myhometsv.github.io/fussball-widgets/spieltag/mannschaft.html?m=e1-jugend" style="height:470px" loading="lazy" title="Nächste Spiele 1. E-Jugend (U11)"></iframe>
