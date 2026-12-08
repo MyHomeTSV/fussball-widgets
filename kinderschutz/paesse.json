@@ -1,10 +1,17 @@
 {
- "letztes_signal": "2026-12-07",
+ "letztes_signal": "2026-12-08",
  "paesse": [
   {
    "k": [
     "07b8f1773426",
     "512acf28a565"
+   ],
+   "bis": "2027-12-07"
+  },
+  {
+   "k": [
+    "515ea2304042",
+    "c9e0f373a879"
    ],
    "bis": "2027-12-07"
   },
@@ -17,10 +24,24 @@
   },
   {
    "k": [
+    "86959c745890",
+    "b79cd98d95f4"
+   ],
+   "bis": "2027-12-07"
+  },
+  {
+   "k": [
     "b11ea47c5f2c",
     "c453a3bf7824"
    ],
    "bis": "2027-12-06"
+  },
+  {
+   "k": [
+    "c95b66616801",
+    "db6f204c3e96"
+   ],
+   "bis": "2027-12-07"
   }
  ],
  "_hinweis": "Startbestand vom 07.12.2026 (3 Pässe). Bis der Flow das erste echte Signal schickt, keine Störungsmeldung."
