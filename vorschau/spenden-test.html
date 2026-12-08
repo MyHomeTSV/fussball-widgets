@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Testseite Spenden – TSV Großenkneten Fußball</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700,400italic,700italic,300">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:17px;line-height:1.5;color:#262626;background:#efedea}
+a{color:#b20a1e}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 48px}
+.top{background:#e3001b;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px}
+.top img{width:56px;height:56px;background:#fff;border-radius:50%;padding:2px}
+.top h1{margin:0;font-size:26px;line-height:1.1}
+.top p{margin:2px 0 0;font-size:15px;opacity:.9}
+.hinweis{background:#1f1f1f;color:#fff;padding:14px 16px;margin:18px 0;font-size:15px}
+.hinweis b{color:#ff8a95}
+.hinweis code{background:#333;padding:1px 6px;font-size:15px}
+h2{font-size:24px;margin:34px 0 4px;line-height:1.2}
+h2 span{display:inline-block;background:#e3001b;color:#fff;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.unter{color:#555;margin:0 0 14px;font-size:16px}
+.box{background:#fff;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.bewertung{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;font-size:15px}
+.bewertung div{background:#f5f3f1;padding:10px 12px}
+.bewertung b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.plus b{color:#1d7a33}.minus b{color:#b20a1e}
+.bewertung ul{margin:0;padding-left:18px}
+
+/* Variante 1: Kachel im Stil der Fussballseite */
+.kachel{display:flex;flex-direction:column;gap:10px;padding:18px;background:#1f1f1f;color:#fff;max-width:470px}
+.kopf{display:flex;align-items:center;gap:12px}
+.badge{flex:none;background:#fff;border-radius:12px;padding:6px;box-shadow:0 2px 6px rgba(0,0,0,.25);line-height:0}
+.badge i{width:62px;height:62px;display:flex;align-items:center;justify-content:center;font-size:34px;color:#e3001b}
+.k-k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ff8a95}
+.k-t{font-weight:700;font-size:22px;line-height:1.15}
+.k-c{font-size:18px;font-weight:700;font-style:italic;color:#ff8a95;line-height:1.25}
+.k-plus{list-style:none;margin:0;padding:0;font-size:15px}
+.k-plus li{display:flex;gap:8px;align-items:baseline;margin:3px 0}
+.k-plus i{color:#ff8a95;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#e3001b;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:13px 22px;border-radius:999px;border:0;cursor:pointer}
+.btn:hover{background:#b20a1e}
+.btn-w{background:#fff;color:#e3001b}
+.btn-w:hover{background:#f5f3f1}
+.zahlarten{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:#ccc;align-items:center}
+.zahlarten span{border:1px solid #555;padding:1px 7px;border-radius:4px}
+.k-ueber{font-size:14px;color:#ccc}
+.k-ueber a{color:#fff}
+
+/* Variante 2: Banner fuer Startseite/Mannschaftsseiten */
+.banner{display:flex;align-items:center;gap:16px;background:#e3001b;color:#fff;padding:16px 18px;flex-wrap:wrap}
+.banner .b-t{font-weight:700;font-size:22px;line-height:1.15}
+.banner .b-d{font-size:15px;opacity:.95}
+.banner .b-text{flex:1 1 240px}
+
+/* Variante 4: QR */
+.qr{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.qr img{width:170px;height:170px;border:1px solid #ddd}
+.qr-plakat{background:#fff;border:3px solid #e3001b;padding:14px;text-align:center;width:230px}
+.qr-plakat .t{font-weight:700;font-size:20px;color:#b20a1e;line-height:1.1;margin-bottom:6px}
+.qr-plakat .d{font-size:13px;color:#555;margin-top:4px}
+
+/* Variante 5: Formular-Attrappe */
+.attrappe{border:2px dashed #c9c3bc;background:#fafafa;padding:16px;max-width:470px;position:relative}
+.attrappe .stempel{position:absolute;top:10px;right:-6px;background:#1f1f1f;color:#fff;font-size:12px;font-weight:700;padding:4px 9px;transform:rotate(4deg);letter-spacing:.06em}
+.betraege{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.betraege span{border:2px solid #e3001b;color:#b20a1e;font-weight:700;padding:6px 14px;border-radius:999px}
+.betraege span.an{background:#e3001b;color:#fff}
+.feld{border:1px solid #ccc;background:#fff;padding:9px 12px;color:#999;margin-bottom:8px;font-size:15px}
+.wallet{background:#000;color:#fff;text-align:center;padding:10px;border-radius:6px;font-weight:700;margin-bottom:8px}
+
+.vergleich{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+.vergleich th,.vergleich td{border-bottom:1px solid #e5e1dc;padding:9px 10px;text-align:left;vertical-align:top}
+.vergleich th{background:#1f1f1f;color:#fff;font-size:14px}
+.ja{color:#1d7a33;font-weight:700}.nein{color:#b20a1e;font-weight:700}
+.tab-scroll{overflow-x:auto}
+footer{font-size:13px;color:#777;margin-top:34px}
+@media(max-width:700px){.bewertung{grid-template-columns:1fr}.top h1{font-size:21px}h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<img src="bilder/tsv-wappen-175.png" alt="TSV-Wappen">
+<div><h1>Testseite: Einfach spenden</h1><p>Fußballabteilung TSV von 1908 Großenkneten e.V. – nur zum Ausprobieren</p></div>
+</div></div>
+
+<div class="wrap">
+
+<div class="hinweis">
+<b>Testmodus:</b> Hier fließt kein echtes Geld. Diese Seite ist nirgends verlinkt.<br>
+Zum Ausprobieren als Karte <code>4242 4242 4242 4242</code> eingeben, dazu ein beliebiges Datum in der Zukunft (z. B. <code>12/30</code>), eine beliebige Prüfnummer (z. B. <code>123</code>) und einen beliebigen Namen.
+Apple Pay und Google Pay erscheinen nur auf Geräten, auf denen sie eingerichtet sind.
+</div>
+
+<h2><span>Weg 1</span>Eigene Kachel im TSV-Design + Stripe-Bezahlseite</h2>
+<p class="unter">So könnte die fünfte Kachel „Einfach spenden“ in „Unterstützer werden“ aussehen. Der Knopf öffnet die Bezahlseite von Stripe.</p>
+<div class="kachel">
+<div class="kopf"><span class="badge"><i class="fa fa-heart" aria-hidden="true"></i></span><div><div class="k-k">Für alle</div><div class="k-t">Einfach spenden</div></div></div>
+<div class="k-c">Jeder Euro kommt bei unseren Mannschaften an.</div>
+<ul class="k-plus">
+<li><i class="fa fa-check"></i>Betrag frei wählbar, ab 5 €</li>
+<li><i class="fa fa-check"></i>In einer Minute erledigt, auch am Handy</li>
+<li><i class="fa fa-check"></i>Spendenbescheinigung auf Wunsch</li>
+</ul>
+<a class="btn" href="https://donate.stripe.com/test_4gM4gB0mKdjQ7Ez78M0Ba00" target="_blank" rel="noopener"><i class="fa fa-heart"></i>Jetzt spenden</a>
+<div class="zahlarten"><span>Apple Pay</span><span>Google Pay</span><span>Karte</span><span>Amazon Pay</span></div>
+<div class="k-ueber">Lieber überweisen? <a href="#" onclick="return false">Bankverbindung anzeigen</a></div>
+</div>
+<div class="bewertung">
+<div class="plus"><b>Vorteile</b><ul><li>Sieht aus wie der Rest der Fußballseite</li><li>Kein fremdes Skript auf unserer Seite</li><li>Läuft mit Contao 3.5 ohne Technik</li><li>Apple/Google Pay ohne Domain-Einrichtung</li></ul></div>
+<div class="minus"><b>Nachteile</b><ul><li>Spender wechselt kurz auf eine Stripe-Seite</li><li>Stripe-Seite nur über Farbe/Logo anpassbar</li></ul></div>
+</div>
+
+<h2><span>Weg 2</span>Spenden-Banner für Startseite und Mannschaftsseiten</h2>
+<p class="unter">Derselbe Link, nur als schmaler Streifen. Kann überall auf der Homepage stehen.</p>
+<div class="banner">
+<div class="b-text"><div class="b-t">Unterstütze unsere Fußballabteilung</div><div class="b-d">Mit Apple Pay, Google Pay oder Karte – in einer Minute.</div></div>
+<a class="btn btn-w" href="https://donate.stripe.com/test_4gM4gB0mKdjQ7Ez78M0Ba00" target="_blank" rel="noopener"><i class="fa fa-heart"></i>Spenden</a>
+</div>
+
+<h2><span>Weg 3</span>Fertiger Stripe-Kaufknopf (Buy Button)</h2>
+<p class="unter">Den Kasten liefert Stripe. Wir können nur Knopffarbe, Schrift und Ecken einstellen, der Rest kommt von Stripe.</p>
+<div class="box">
+<script async src="https://js.stripe.com/v3/buy-button.js"></script>
+<stripe-buy-button buy-button-id="buy_btn_1UkPiIPCa624LYcFponsnent" publishable-key="pk_test_51TdCAPPCa624LYcFB6AS3PVipqgDLu8rlO63ak6WJ2I4FgtbKc1R0CUtwWFWqEQfx67ZOmbQdhlNRCpLMpl6pWDH00KZDRqtH7"></stripe-buy-button>
+</div>
+<div class="bewertung">
+<div class="plus"><b>Vorteile</b><ul><li>Fertig, kein eigenes Design nötig</li><li>Zeigt Betrag und Zahlarten schon auf unserer Seite</li></ul></div>
+<div class="minus"><b>Nachteile</b><ul><li>Sieht nach Stripe aus, nicht nach TSV</li><li>Lädt Code von Stripe auf unsere Seite (Datenschutzerklärung ergänzen)</li><li>Ergebnis ist dieselbe Bezahlseite wie bei Weg 1</li></ul></div>
+</div>
+
+<h2><span>Weg 4</span>QR-Code für Plakate, Banden und Instagram</h2>
+<p class="unter">Gehört zu Weg 1, nur zum Abscannen mit dem Handy. Diesen Code hier abscannen öffnet die Test-Bezahlseite.</p>
+<div class="qr">
+<div class="qr-plakat"><div class="t">Spende für unsere Fußballabteilung</div><img src="bilder/spende-test-qr.png" alt="QR-Code zur Test-Spendenseite"><div class="d">Handykamera drauf – fertig</div></div>
+<div class="unter" style="max-width:420px">Für das Vereinsheim, die Hütte, Flyer oder eine Instagram-Story. Den echten Code gibt es, sobald das Konto freigeschaltet ist.</div>
+</div>
+
+<h2><span>Weg 5</span>Zahlformular direkt auf unserer Seite (Embedded Checkout / Elements)</h2>
+<p class="unter">Hier nur als Bild. Ein echtes Formular lässt sich auf dieser Testseite nicht zeigen: Es braucht ein Programm auf einem Server, das bei jeder Spende mit dem geheimen Stripe-Schlüssel eine Zahlung anlegt. Das geht weder auf GitHub noch sinnvoll in Contao 3.5.</p>
+<div class="attrappe">
+<div class="stempel">NUR ZEICHNUNG</div>
+<div style="font-weight:700;font-size:20px;margin-bottom:4px">Spende für die Fußballabteilung</div>
+<div class="betraege"><span>10 €</span><span class="an">20 €</span><span>50 €</span><span>Anderer Betrag</span></div>
+<div class="wallet">Apple Pay / Google Pay</div>
+<div class="feld">E-Mail</div>
+<div class="feld">Kartennummer · MM/JJ · Prüfnummer</div>
+<div class="feld">Vor- und Nachname</div>
+<span class="btn" style="width:100%">20 € spenden</span>
+</div>
+<div class="bewertung">
+<div class="plus"><b>Vorteile</b><ul><li>Spender bleibt auf unserer Seite</li><li>Betrags-Knöpfe und Design ganz nach unserem Wunsch</li></ul></div>
+<div class="minus"><b>Nachteile</b><ul><li>Braucht eigene Server-Programmierung mit geheimem Schlüssel</li><li>Apple/Google Pay nur nach Domain-Freigabe von tsv-grossenkneten.de</li><li>Muss jemand dauerhaft pflegen, Fehler kosten Spenden</li></ul></div>
+</div>
+
+<h2>Vergleich auf einen Blick</h2>
+<div class="tab-scroll">
+<table class="vergleich">
+<tr><th>Weg</th><th>Kosten extra</th><th>TSV-Design</th><th>Technik in Contao</th><th>Apple/Google Pay</th></tr>
+<tr><td>1 Kachel + Link</td><td class="ja">keine</td><td class="ja">ja</td><td class="ja">nur ein Link</td><td class="ja">ja, sofort</td></tr>
+<tr><td>2 Banner + Link</td><td class="ja">keine</td><td class="ja">ja</td><td class="ja">nur ein Link</td><td class="ja">ja, sofort</td></tr>
+<tr><td>3 Stripe-Kaufknopf</td><td class="ja">keine</td><td>teilweise</td><td>Code-Schnipsel</td><td class="ja">ja, sofort</td></tr>
+<tr><td>4 QR-Code</td><td class="ja">keine</td><td class="ja">ja</td><td class="ja">keine</td><td class="ja">ja, sofort</td></tr>
+<tr><td>5 Formular auf der Seite</td><td class="ja">keine</td><td class="ja">ja</td><td class="nein">Server-Programm nötig</td><td>erst nach Domain-Freigabe</td></tr>
+</table>
+</div>
+<p class="unter" style="margin-top:10px">Bei allen Wegen fallen nur die Gebühren pro Spende an. Weg 1, 2 und 4 nutzen denselben Link und lassen sich kombinieren.</p>
+
+<footer>Testseite, Stand 08.12.2026. Spendenlink im Stripe-Testmodus. Nicht verlinken.</footer>
+</div>
+</body>
+</html>
