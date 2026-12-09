@@ -206,6 +206,131 @@
    "bis": "17:33"
   },
   {
+   "datum": "2026-12-19",
+   "zeit": "09:00",
+   "art": "C-Junioren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "mannschaft": "C-Jugend U15",
+   "reihenfolge": 60,
+   "fd_name": "JSG Grossenkneten III",
+   "team_id": "02UGNFHGAK000000VS5489BRVU8PIU17",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "TUS Hasbergen",
+     "logo": "00ES8GN7U4000047VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "SG DHI Harpstedt",
+     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JSG Delmenhorst U15 II",
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JSG Wardenburg U15 III",
+     "logo": "00ES8GN80K00006KVV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Harpstedt"
+   },
+   "ort": "Halle, Sporthalle Harpstedt, Schwarzer-Berg-Weg, 27243 Harpstedt",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/jsg-grossenkneten-iii-tus-hasbergen/-/spiel/032V2JEPS8000000VS5489BTVVR6862L",
+   "turnier": true,
+   "spiele": 4,
+   "bis": "10:59"
+  },
+  {
+   "datum": "2026-12-19",
+   "zeit": "10:14",
+   "art": "C-Junioren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "mannschaft": "1. C-Jugend U15",
+   "reihenfolge": 12,
+   "fd_name": "JSG Grossenkneten I",
+   "team_id": "02N731F97C000000VS5489B2VUET0P3R",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "SV Atlas Delmenhorst",
+     "logo": "01DBP4HPIG000000VV0AG811VS3T747R"
+    },
+    {
+     "name": "JFV Delmenhorst U15 II",
+     "logo": "02B0SQBA5K000000VS5489B5VVH98KVI"
+    },
+    {
+     "name": "TUS Heidkrug U15",
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JSG Stenum/Bookholzberg U15 II",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Wittekind-Wildeshausen I",
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Wildeshausen"
+   },
+   "ort": "Halle, Sporthalle Gymnasium Wildeshausen, Humboldtstr. 3, 27793 Wildeshausen",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/sv-atlas-delmenhorst-jsg-grossenkneten-i/-/spiel/032V2EELQK000000VS5489BTVVR6862L",
+   "turnier": true,
+   "spiele": 5,
+   "bis": "12:48"
+  },
+  {
+   "datum": "2026-12-19",
+   "zeit": "15:14",
+   "art": "C-Junioren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "mannschaft": "2. C-Jugend U15",
+   "reihenfolge": 13,
+   "fd_name": "JSG Grossenkneten II",
+   "team_id": "02N731SKHG000000VS5489B2VUET0P3R",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "JSG Hude/Wüsting III",
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JSG Stenum/Bookholzberg U15 IV",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JSG Delmenhorst U15 IV",
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JSG Stenum/Bookholzberg U15 I",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Wittekind-Wildeshausen II",
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Wildeshausen"
+   },
+   "ort": "Halle, Sporthalle Gymnasium Wildeshausen, Humboldtstr. 3, 27793 Wildeshausen",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/jsg-grossenkneten-ii-jsg-hude-wuesting-iii/-/spiel/032V2GDLNK000000VS5489BTVVR6862L",
+   "turnier": true,
+   "spiele": 5,
+   "bis": "18:16"
+  },
+  {
    "datum": "2027-01-09",
    "zeit": "16:11",
    "art": "Herren",

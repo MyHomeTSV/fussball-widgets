@@ -1,10 +1,11 @@
 {
   "stoerung": false,
-  "letzter_erfolg": "2026-12-08",
+  "letzter_erfolg": "2026-12-09",
   "fehler_seit": "",
   "fehler": "",
   "unbekannt": [],
   "ohne_zuordnung_still": [
+    "C-Junioren | JSG Grossenkneten III",
     "C-Junioren | JSG Grossenkneten IV"
   ],
   "_hinweis": "stoerung = true: fussball.de liefert seit mindestens 4 Stunden keine lesbaren Daten. Die Seite zeigt dann das normale fussball.de-Widget, der Flow in Office 365 meldet es an das Sammelpostfach. unbekannt = Mannschaften ohne Regel in mannschaften.json, die eine Meisterschaft spielen (Hinweis-Mail). ohne_zuordnung_still = ohne Regel, aber nur Halle/Turnier/Freundschaft/Pokal: keine Mail, Startseite zeigt sie unter der Altersklasse, Mannschaftsseite nur bei eindeutiger Altersklasse."

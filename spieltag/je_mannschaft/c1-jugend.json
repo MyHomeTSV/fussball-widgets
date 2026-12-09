@@ -1,7 +1,47 @@
 {
  "mannschaft": "1. C-Jugend U15",
- "stand": "2026-12-08",
- "bis": "2027-03-30",
- "termine": [],
+ "stand": "2026-12-09",
+ "bis": "2027-03-31",
+ "termine": [
+  {
+   "datum": "2026-12-19",
+   "zeit": "10:14",
+   "art": "C-Junioren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "SV Atlas Delmenhorst",
+     "logo": "01DBP4HPIG000000VV0AG811VS3T747R"
+    },
+    {
+     "name": "JFV Delmenhorst U15 II",
+     "logo": "02B0SQBA5K000000VS5489B5VVH98KVI"
+    },
+    {
+     "name": "TUS Heidkrug U15",
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JSG Stenum/Bookholzberg U15 II",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Wittekind-Wildeshausen I",
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Wildeshausen"
+   },
+   "ort": "Halle, Sporthalle Gymnasium Wildeshausen, Humboldtstr. 3, 27793 Wildeshausen",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/sv-atlas-delmenhorst-jsg-grossenkneten-i/-/spiel/032V2EELQK000000VS5489BTVVR6862L",
+   "turnier": true,
+   "spiele": 5,
+   "bis": "12:48"
+  }
+ ],
  "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
 }

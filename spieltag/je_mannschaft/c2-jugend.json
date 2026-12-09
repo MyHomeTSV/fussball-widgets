@@ -1,7 +1,47 @@
 {
  "mannschaft": "2. C-Jugend U15",
- "stand": "2026-12-08",
- "bis": "2027-03-30",
- "termine": [],
+ "stand": "2026-12-09",
+ "bis": "2027-03-31",
+ "termine": [
+  {
+   "datum": "2026-12-19",
+   "zeit": "15:14",
+   "art": "C-Junioren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "JSG Hude/Wüsting III",
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JSG Stenum/Bookholzberg U15 IV",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JSG Delmenhorst U15 IV",
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+    },
+    {
+     "name": "JSG Stenum/Bookholzberg U15 I",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+    },
+    {
+     "name": "VFL Wittekind-Wildeshausen II",
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Wildeshausen"
+   },
+   "ort": "Halle, Sporthalle Gymnasium Wildeshausen, Humboldtstr. 3, 27793 Wildeshausen",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/jsg-grossenkneten-ii-jsg-hude-wuesting-iii/-/spiel/032V2GDLNK000000VS5489BTVVR6862L",
+   "turnier": true,
+   "spiele": 5,
+   "bis": "18:16"
+  }
+ ],
  "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
 }
