@@ -205,7 +205,7 @@
             if (daten.termine.some(function (t) { return t.datum >= a && t.datum <= b && (filter === 'alle' || (filter === 'herren') === istHerren(t)); })) naechste = i;
           }
           spur.innerHTML = '<div class="leer"><div>In dieser Woche stehen keine Spiele' + (filter === 'alle' ? '' : ' dieser Mannschaften') + ' an.</div>' +
-            (naechste > 0 ? '<button type="button" data-woche="' + naechste + '">Zu den nächsten Spielen (' + tt(wochen[naechste]) + ')</button>' : '<div style="font-size:15px">Alle Spiele findest du bei <a href="https://bit.ly/3x7iLoI" target="_blank" rel="noopener" style="color:inherit;font-weight:700">fussball.de</a>.</div>') + '</div>';
+            (naechste > 0 ? '<button type="button" data-woche="' + naechste + '">Zu den nächsten Spielen (' + tt(wochen[naechste]) + ')</button>' : '<div style="font-size:15px">Alle Spiele findest du bei <a href="https://www.fussball.de/verein/tsv-grossenkneten-niedersachsen/-/id/00ES8GN80K000068VV0AG08LVUPGND5I" target="_blank" rel="noopener" style="color:inherit;font-weight:700">fussball.de</a>.</div>') + '</div>';
           return;
         }
 
