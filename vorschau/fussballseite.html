@@ -529,6 +529,20 @@ html{scroll-padding-top:104px}
 .fs-draht{grid-template-columns:repeat(2,1fr)}.fs-h img,.fs-h .tm-ini{width:90px;height:112px}
 .fs-rest{grid-template-columns:1fr}
 }
+/* Handy (Stefan 09.12.: Elemente nicht mittig, Knoepfe ragten aus den schmalen Karten; Variante A gewaehlt):
+   zwei Karten nebeneinander, alles mittig, WhatsApp und E-Mail untereinander, Knoepfe etwas kleiner */
+@media (max-width:600px){
+.fs-h{padding:10px;align-items:center;text-align:center}
+.fs-h.fs-h-frei{padding:10px}
+.fs-ks{justify-items:center}
+.tm .fs-h .tm-acts .tm-pill{font-size:13px;padding-left:6px;padding-right:6px;gap:4px}
+.tm .fs-h .tm-acts label.tm-pill{white-space:normal;height:auto;min-height:34px;padding-top:5px;padding-bottom:5px;line-height:1.2}
+.fs-h .fs-h-zwei{flex-direction:column;height:auto}
+.tm .fs-h .fs-h-zwei>*{height:30px;flex:none}
+.fs-h .fs-h-leer{height:66px}
+.fs-h-frei .fs-h-leer,.fs-h-frei .fs-ks{display:none}
+.fs-h .fs-ks .tm-liz{font-size:10px;padding-right:6px;gap:4px}
+}
 </style>
 <div class="tm fs-start">
 <div class="tm-box">
