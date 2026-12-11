@@ -15,8 +15,8 @@
   -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700">
   <style>
-    html, body { margin: 0; padding: 0; background: transparent; font-family: 'Roboto Condensed', Arial, sans-serif; color: #262626; }
-    #band { overflow: hidden; padding: 4px 0; }  /* Band genau so hoch wie die Karten (Stefan 11.12.: unten zu viel Weiß) */
+    html, body { margin: 0; padding: 0; overflow: hidden; background: transparent; font-family: 'Roboto Condensed', Arial, sans-serif; color: #262626; }
+    #band { overflow: hidden; padding: 4px 0 2px; }  /* Band genau so hoch wie die Karten (Stefan 11.12.: unten zu viel Weiß) */
     #spur { display: flex; gap: 14px; width: max-content; animation: lauf var(--dauer, 60s) linear infinite; }
     #band:hover #spur, #band:focus-within #spur { animation-play-state: paused; }
     @keyframes lauf { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 7px)); } }
