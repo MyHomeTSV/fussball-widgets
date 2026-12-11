@@ -1,0 +1,40 @@
+<style>
+/* Werde Teil des Teams (Stefan 11.12.2026, Konzept A). Einheitliches Kasten-Design: Karten beige und eckig, Spielen als rote Aktionsflaeche,
+   Mosaik-Kopf als schwarze Aktionsflaeche, Knoepfe rund. Gleicher Aufbau wie "Unterstuetzer werden" (am Handy Bild links, Text rechts). */
+.mm .mm-kk{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b20a1e}
+.mm .mm-t{font-size:23px;font-weight:700;line-height:1.15}
+.mm .mm-d{font-size:15.5px;line-height:1.45}
+.mm .mm-f{display:flex;gap:8px;font-size:14.5px;line-height:1.4;color:#444}.mm .mm-f i{color:#e2001a;margin-top:3px;width:14px;flex:none}
+.mm .mm-chip{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;background:#ffd200;color:#262626;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.mm .mm-btn{margin-top:0;font-size:15px;padding:10px 18px}
+.mm .mm-link{color:#b20a1e;font-weight:700;font-size:15px;cursor:pointer;margin:0 0 0 10px;white-space:nowrap}
+.mm .mm-hero{position:relative;min-height:250px;display:flex;align-items:center;background:#1f1f1f url('files/tsv/content/fussball/startseite/2026_mm-mosaik.jpg') right center/auto 112% no-repeat;color:#fff;margin:0 0 14px;overflow:hidden}
+.mm .mm-hero:before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,#1f1f1f 0%,#1f1f1f 42%,rgba(31,31,31,.55) 62%,rgba(31,31,31,0) 85%)}
+.mm .mm-ht{position:relative;padding:26px 28px;max-width:560px}
+.mm .mm-ht .mm-kk{color:#ff8a95}
+.mm .mm-h1{font-size:30px;font-weight:700;line-height:1.12;margin:4px 0 10px}
+.mm .mm-hd{font-size:16px;color:#ddd}
+.mm .mm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mm .mm-k{display:flex;flex-direction:column;background:#f5f3f1}
+.mm .mm-b{aspect-ratio:16/10;background:#ddd center/cover no-repeat}
+.mm .mm-i{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}
+.mm .mm-fuss{margin-top:auto;padding-top:6px}
+.mm .mm-rot{background:#e2001a linear-gradient(#e2001a,#b20a1e);color:#fff}.mm .mm-rot .mm-kk{color:#ffd2d7}.mm .mm-rot .mm-f,.mm .mm-rot .mm-f i{color:#fff}
+@media (max-width:1000px){.mm .mm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+.mm .mm-hero{min-height:0;background-position:right -150px center;background-size:auto 140%}
+.mm .mm-hero:before{background:linear-gradient(90deg,#1f1f1f 45%,rgba(31,31,31,.7))}
+.mm .mm-ht{padding:20px 18px}.mm .mm-h1{font-size:23px}.mm .mm-hd{font-size:15px}
+.mm .mm-grid{display:flex;flex-direction:column;gap:12px}
+.mm .mm-k{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:12px;padding:12px}
+.mm .mm-b{aspect-ratio:1/1;align-self:start}.mm .mm-i{padding:0;gap:6px}
+.mm .mm-t{font-size:19px}.mm .mm-d{font-size:14.5px}.mm .mm-f{font-size:13.5px}
+.mm .mm-chip{font-size:11px;white-space:normal;letter-spacing:.04em}.mm .mm-link{margin-left:6px}
+}
+</style><div class="tm mm" id="mitmachen"><h2 class="tm-h2">Werde Teil des Teams</h2>
+<div class="tm-box tm-in">
+<div class="mm-hero"><div class="mm-ht"><div class="mm-kk">Fußball beim TSV</div>
+<div class="mm-h1">Jedes Bild in unserem Wappen ist einer von uns. Fehlt nur noch deins.</div>
+<div class="mm-hd">Spieler, Trainer, Helfer, Handwerker: In unserer Fußballabteilung zählt jeder Beitrag.</div></div></div>
+<div class="mm-grid"><div class="mm-k mm-rot"><div class="mm-b" style="background-image:url('files/tsv/content/fussball/startseite/2026_mm-spielen.jpg')"></div><div class="mm-i"><div class="mm-kk">Auf dem Platz</div><div class="mm-t">Spielen</div><div class="mm-d">Von der Ballschule bis zur Ü32: 16 Mannschaften für jedes Alter. Komm einfach zum Probetraining.</div><div class="mm-f"><i class="fa fa-clock-o"></i><span>Einfach mal mittrainieren, ohne Verpflichtung.</span></div><div class="mm-f"><i class="fa fa-star"></i><span>Aus der eigenen Jugend bis in die Bezirksliga.</span></div><div class="mm-fuss"><label class="tm-btnw" for="pop-probetraining" role="button" tabindex="0">Probetraining anfragen</label></div></div></div><div class="mm-k"><div class="mm-b" style="background-image:url('files/tsv/content/fussball/startseite/2026_mm-tsv-luftbild.jpg')"></div><div class="mm-i"><div class="mm-kk">An der Seitenlinie</div><div class="mm-t">Trainer werden</div><span class="mm-chip"><i class="fa fa-graduation-cap"></i> Lizenz zahlt der Verein</span><div class="mm-d">Gib weiter, was du kannst, allein oder im Trainergespann. Einstieg auch als Co- oder Helfertrainer.</div><div class="mm-f"><i class="fa fa-clock-o"></i><span>Ein bis zwei Trainings pro Woche, dazu die Spiele.</span></div><div class="mm-f"><i class="fa fa-star"></i><span>Ausbildung, Fortbildungen und Lizenz zahlt der Verein.</span></div><div class="mm-fuss"><label class="tm-btn mm-btn" for="pop-trainer" role="button" tabindex="0">Trainer werden</label></div></div></div><div class="mm-k"><div class="mm-b" style="background-image:url('files/tsv/content/fussball/startseite/2026_mm-huettenteam2.jpg')"></div><div class="mm-i"><div class="mm-kk">Am Spieltag und mit Werkzeug</div><div class="mm-t">Mit anpacken</div><div class="mm-d">Hütte am Spieltag, Wintercup und Feste. Oder als Handwerker für Platz, Tore, Hütte und bald den Neubau.</div><div class="mm-f"><i class="fa fa-clock-o"></i><span>Schon ein Nachmittag hilft.</span></div><div class="mm-f"><i class="fa fa-star"></i><span>Seit 1908 selbst angepackt.</span></div><div class="mm-fuss"><label class="tm-btn mm-btn" for="pop-helfer" role="button" tabindex="0">Helfen</label> <label class="mm-link" for="pop-handwerker" role="button" tabindex="0">Als Handwerker <i class="fa fa-angle-right"></i></label></div></div></div><div class="mm-k"><div class="mm-b" style="background-image:url('files/tsv/content/fussball/startseite/2026_mm-ehrenamt2.jpg')"></div><div class="mm-i"><div class="mm-kk">Hinter den Kulissen</div><div class="mm-t">Mitgestalten</div><div class="mm-d">Organisation, Social Media, Fotos, Vorstand oder deine eigene Idee.</div><div class="mm-f"><i class="fa fa-clock-o"></i><span>So viel du magst.</span></div><div class="mm-f"><i class="fa fa-star"></i><span>Du gestaltest mit, wie Fußball in Großenkneten aussieht.</span></div><div class="mm-fuss"><label class="tm-btn mm-btn" for="pop-ehrenamt" role="button" tabindex="0">Mitgestalten</label></div></div></div></div>
+</div></div>
