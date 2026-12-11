@@ -152,6 +152,14 @@
       }
       function istHerren(t) { return /^Herren/.test(t.art || ''); }
 
+      // Kurze Art des Spiels vor den Gegnern (ersetzt die fruehere Liga-Zeile)
+      function art(t) {
+        var w = t.wettbewerb || '';
+        if (t.turnier) return /halle/i.test(w) ? 'Hallenturnier' : 'Turnier';
+        if (/pokal/i.test(w)) return 'Pokal gegen';
+        if (/freundschaft|test/i.test(w)) return 'Test gegen';
+        return 'gegen';
+      }
       function karte(t, heute) {
         var faellt = /^(Abgesagt|Verlegt)/.test(t.status || '');
         var vorbei = t.datum < iso(heute) && !faellt;
@@ -161,21 +169,22 @@
         var h = '';
         if (t.status) h += '<span class="hinweis-k">' + esc(t.status) + '</span>';
         h += '<div class="zeile1"><span class="zeit">' + zeit + '</span></div>';
-        h += '<div class="liga" title="' + esc(liga) + '">' + esc(liga) + (t.turnier && t.spiele > 1 ? ' · ' + t.spiele + ' Spiele' : '') + '</div>';
+        // Stefan 11.12.2026: keine eigene Zeile mehr fuer Liga/Wettbewerb (wurde zu eng und abgeschnitten).
+        // Die Art steht jetzt kurz vor den Gegnern (gegen, Pokal gegen, Test gegen, Turnier, Hallenturnier), alles Weitere im Tooltip.
         h += '<div class="wir">' + logo(t.logo, 'TSV Großenkneten') + '<span>' + esc(t.mannschaft) + '</span></div>';
         if (t.turnier) {
           var g = t.gegner || [], max = 5;
-          h += '<div class="gegen"><span class="vs">gegen</span><span class="turnier-logos">';
+          h += '<div class="gegen"><span class="vs">' + art(t) + '</span><span class="turnier-logos">';
           g.slice(0, max).forEach(function (x) { h += '<span title="' + esc(x.name) + '">' + logo(x.logo, x.name, true) + '</span>'; });
           if (g.length > max) h += '<span class="mehr">+' + (g.length - max) + '</span>';
           h += '</span></div>';
         } else {
-          h += '<div class="gegen"><span class="vs">gegen</span>' + logo(t.gegner.logo, t.gegner.name) + '<span class="name">' + esc(t.gegner.name) + '</span></div>';
+          h += '<div class="gegen"><span class="vs">' + art(t) + '</span>' + logo(t.gegner.logo, t.gegner.name) + '<span class="name">' + esc(t.gegner.name) + '</span></div>';
         }
         var ok = t.ort_kennzeichen || {};
         var teile = (t.ort || '').split(', '), platz = teile.length > 2 ? teile.slice(1, -1).join(', ') : '';
         h += '<div class="ort">' + (platz ? '<div class="platz">' + esc(platz) + '</div>' : '') + '<span class="marke ' + (ok.heim ? 'heim' : 'aus') + '" title="' + esc(t.ort || ok.text) + '">' + (ok.heim ? ICON_HEIM : ICON_AUS) + '<span>' + esc(ok.text) + '</span></span></div>';
-        var titel = esc(t.mannschaft + ' – ' + (t.turnier ? (t.wettbewerb || 'Turnier') : 'gegen ' + t.gegner.name) + (t.ort ? ', ' + t.ort : ''));
+        var titel = esc(t.mannschaft + ' – ' + (t.turnier ? (t.wettbewerb || 'Turnier') + (t.spiele > 1 ? ' (' + t.spiele + ' Spiele)' : '') : (liga ? liga + ', ' : '') + 'gegen ' + t.gegner.name) + (t.ort ? ', ' + t.ort : ''));
         if (/^https:\/\/www\.fussball\.de\//.test(t.link || '')) {
           return '<a class="' + cls + '" href="' + esc(t.link) + '" target="_blank" rel="noopener" title="' + titel + ' (bei fussball.de)">' + h + '</a>';
         }
