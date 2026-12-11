@@ -85,7 +85,7 @@ Einbau, Skript und Höhen: `tabellen/UEBERGABE_mannschaftsseiten.md`.
 ## Logo-Laufband „Danke an alle, die uns unterstützen“
 
 Band mit den Firmen, die Mannschaften ausgestattet haben (Trikots, Jacken, Bälle): https://myhometsv.github.io/fussball-widgets/partner/
-In Contao als iframe, Höhe 176 px: `<iframe src="https://myhometsv.github.io/fussball-widgets/partner/" style="display:block;width:100%;height:158px;border:0" loading="lazy" title="Firmen, die unsere Mannschaften ausgestattet haben"></iframe>`
+In Contao als iframe, Höhe 158 px: `<iframe src="https://myhometsv.github.io/fussball-widgets/partner/" style="display:block;width:100%;height:158px;border:0" loading="lazy" title="Firmen, die unsere Mannschaften ausgestattet haben"></iframe>`
 
 - Läuft langsam durch und hält an, wenn man mit der Maus darüberfährt; am Handy langsamer. Wer „weniger Bewegung“ eingestellt hat, sieht eine ruhige Reihe zum Wischen.
 - Die Kästen sind bewusst nicht verlinkt, auch wenn in der Excel eine Webseite steht.
