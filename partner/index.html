@@ -48,7 +48,7 @@
       var k = el('div', 'k' + (doppelt ? ' doppelt' : ''));        // bewusst ohne Links zu den Firmenseiten (Stefan, 04.12.)
       if (doppelt) { k.setAttribute('aria-hidden', 'true'); }
       var l = el('div', 'k-logo');
-      if (p.logo) { var i = el('img'); i.src = p.logo; i.alt = doppelt ? '' : p.name; i.loading = 'lazy'; l.appendChild(i); }
+      if (p.logo) { var i = el('img'); i.src = p.logo; i.alt = doppelt ? '' : p.name; i.loading = 'eager'; i.decoding = 'async'; l.appendChild(i);  // nicht lazy: im laufenden Band laedt Chrome lazy-Bilder sonst erst beim Darueberfahren (Stefan 11.12.2026) }
       else { l.appendChild(el('div', 'k-name', p.name)); }
       k.appendChild(l);
       var t = el('div', 'k-txt');
