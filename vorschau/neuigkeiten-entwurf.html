@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entwurf Neuigkeiten (Variante C, überarbeitet) – TSV Großenkneten</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700,400italic,700italic,300">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:16px;color:#262626;background:#cfc9c6}
+#main{max-width:1170px;margin:0 auto;padding:24px 15px 60px}
+a{color:inherit;text-decoration:none}
+.vk{background:#1f1f1f;color:#fff;padding:14px 20px;margin:0 0 28px;border-left:6px solid #E3001B}
+.vk b{font-size:20px;text-transform:uppercase}.vk p{margin:6px 0 0;color:#ddd;font-size:15px;line-height:1.4}
+
+/* ===== Neuigkeiten (Element-Code, Klassen mit nw-) ===== */
+.nw-h2{display:inline-block;background:#E3001B;color:#fff;font-weight:700;font-size:28px;text-transform:uppercase;padding:6px 18px;margin:0;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.nw-box{background:#fff;padding:24px 24px 18px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.nw-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 18px}
+.nw-titel{font-weight:700;font-size:24px;margin-right:auto;line-height:1.1}
+.nw-titel small{display:block;font-weight:400;font-size:15px;color:#6b6b6b;margin-top:3px}
+.nw-kanaele{display:flex;flex-wrap:wrap;gap:8px}
+.nw-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;color:#fff;line-height:1;white-space:nowrap}
+.nw-chip i{font-size:16px}
+.nw-c-hp{background:#E3001B}.nw-c-ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}.nw-c-wa{background:#1f8f4e}.nw-c-fb{background:#2d5fb3}
+
+.nw-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px}
+.nw-k{position:relative;border-radius:10px;overflow:hidden;background:#333 center/cover no-repeat;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);display:block;transition:transform .2s ease,box-shadow .2s ease}
+.nw-k:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.nw-k.nw-gross{grid-column:span 2;grid-row:span 2}
+.nw-k::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.86) 100%)}
+.nw-unten{position:absolute;left:0;right:0;bottom:0;padding:14px 16px 14px;z-index:1}
+.nw-d{font-size:13px;opacity:.85}
+.nw-t{margin:3px 0 10px;font-weight:700;font-size:19px;line-height:1.12;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nw-gross .nw-t{font-size:32px;-webkit-line-clamp:3}
+.nw-ig .nw-t{text-transform:none;font-size:16px;font-weight:400;line-height:1.3}
+.nw-gross.nw-ig .nw-t{font-size:22px}
+.nw-quelle{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;background:#E3001B;color:#fff}
+.nw-ig .nw-quelle{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
+.nw-art{position:absolute;top:10px;right:10px;z-index:1;color:#fff;font-size:18px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* Aufklappen ohne Skript (Haekchen + label) */
+.nw-cb{position:absolute;opacity:0;pointer-events:none}
+.nw-mehr{display:none}
+.nw-cb:checked ~ .nw-grid .nw-mehr{display:block}
+.nw-fuss{display:flex;justify-content:center;margin-top:16px}
+.nw-auf{display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:2px solid #E3001B;color:#E3001B;border-radius:999px;padding:8px 20px;font-weight:700;font-size:15px;user-select:none}
+.nw-auf .zu{display:none}
+.nw-cb:checked ~ .nw-fuss .nw-auf .auf{display:none}
+.nw-cb:checked ~ .nw-fuss .nw-auf .zu{display:inline}
+.nw-cb:focus-visible ~ .nw-fuss .nw-auf{outline:3px solid #1f1f1f;outline-offset:2px}
+
+@media (max-width:991px){.nw-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:220px}.nw-gross .nw-t{font-size:26px}}
+@media (max-width:600px){
+ .nw-box{padding:16px 14px 14px}
+ .nw-titel{font-size:21px;width:100%}
+ .nw-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px;gap:10px}
+ .nw-k.nw-gross{grid-column:span 2;grid-row:span 1;height:300px}
+ .nw-gross .nw-t{font-size:23px}
+ .nw-t{font-size:15px;margin-bottom:8px}.nw-ig .nw-t{font-size:13px;-webkit-line-clamp:3}
+ .nw-unten{padding:10px 11px}
+ .nw-quelle{font-size:12px;padding:4px 10px}
+ .nw-chip{padding:7px 12px;font-size:13px}
+}
+.hinw{background:#fff8d6;border:1px solid #e8d48a;padding:12px 16px;font-size:14px;line-height:1.45;margin-top:22px}
+.hinw p{margin:0 0 8px}.hinw p:last-child{margin:0}
+</style></head><body><div id="main">
+
+<div class="vk"><b>Entwurf Neuigkeiten · Variante C überarbeitet (11.12.2026)</b><p>Mehr Platz, großes Bild oben links, vier daneben, unten „Mehr anzeigen“ zum Aufklappen. Oben alle Kanäle als Knöpfe, die Herkunft steht jetzt unten auf jeder Karte statt oben links. Echte Inhalte, Knöpfe führen auf die echten Seiten.</p></div>
+
+<h2 class="nw-h2">Neuigkeiten</h2>
+<div class="nw-box">
+ <div class="nw-kopf">
+  <div class="nw-titel">Was bei uns los ist<small>Berichte von der Homepage und Beiträge von Instagram, das Neueste zuerst</small></div>
+  <div class="nw-kanaele">
+   <a class="nw-chip nw-c-hp" href="https://www.tsv-grossenkneten.de/aktuelles-fussball"><i class="fa fa-newspaper-o"></i> Alle Berichte</a>
+   <a class="nw-chip nw-c-ig" href="https://www.instagram.com/tsvgrossenknetenfussball/" target="_blank" rel="noopener"><i class="fa fa-instagram"></i> Instagram</a>
+   <a class="nw-chip nw-c-wa" href="https://whatsapp.com/channel/0029VaE4eES9WtC3unM8V80q" target="_blank" rel="noopener"><i class="fa fa-whatsapp"></i> WhatsApp-Kanal</a>
+   <a class="nw-chip nw-c-fb" href="https://www.facebook.com/tsvgrossenknetenfussball" target="_blank" rel="noopener"><i class="fa fa-facebook-square"></i> Facebook</a>
+  </div>
+ </div>
+ <input type="checkbox" class="nw-cb" id="nw-mehr" aria-label="Mehr Neuigkeiten anzeigen">
+ <div class="nw-grid" id="nw-grid"></div>
+ <div class="nw-fuss"><label class="nw-auf" for="nw-mehr" role="button" tabindex="0"><span class="auf"><i class="fa fa-angle-down"></i> Mehr anzeigen</span><span class="zu"><i class="fa fa-angle-up"></i> Weniger anzeigen</span></label></div>
+</div>
+
+<div class="hinw">
+ <p><b>Reihenfolge:</b> Alles nach Datum, das Neueste ist groß. Damit die eigenen Berichte nicht zwischen den vielen Instagram-Beiträgen verschwinden, steht der neueste Bericht immer unter den ersten fünf Karten. Ohne Aufklappen sieht man 5 Karten, mit „Mehr anzeigen“ 4 bis 8 weitere.</p>
+ <p><b>Warum fehlten beim Jubiläumstrikot und der Dauerkarte die Fotos?</b> Die beiden Bilder liegen auf der Homepage im Ordner „werbung“. Werbeblocker im Browser sperren Adressen mit „/werbung/“, wenn eine fremde Seite sie einbindet, hier die Vorschau auf github.io. Auf der Homepage selbst sind sie zu sehen. In diesem Entwurf liegen jetzt Kopien bei GitHub. Beim echten Einbau holt GitHub die Bilder sowieso selbst ab und speichert sie unter eigenem Namen, dann tritt das Problem nicht auf.</p>
+</div>
+
+</div>
+<script>
+var HP="https://tsv-grossenkneten.de/";
+var BERICHTE=[
+ {t:"Bambini-Power: Kinderboom beim TSV",d:"15.10.2026",dt:"2026-10-15",b:HP+"files/tsv/content/fussball/2026/20261010_144345%280%29_01.jpg",u:HP+"details/bambini-power-kinderboom-beim-tsv"},
+ {t:"Jubiläumstrikot 2026",d:"04.08.2026",dt:"2026-08-04",b:"bilder/news-jubilaeumstrikot.jpg",u:HP+"details/jubilaeumstrikot-2026-tsv-grossenkneten-fussball"},
+ {t:"Sicher dir deine Dauerkarte 2026-2027",d:"30.07.2026",dt:"2026-07-30",b:"bilder/news-dauerkarte.jpg",u:HP+"details/sicher-dir-deine-dauerkarte"},
+ {t:"TSV Fördertafel – Gemeinsam Zukunft gestalten",d:"02.07.2026",dt:"2026-07-02",b:HP+"files/tsv/content/fussball/news/01_ht/Fo%CC%88rdertafel%20Tribu%CC%88ne.jpeg",u:HP+"details/tsv-foerdertafel-gemeinsam-zukunft-gestalten"},
+ {t:"60 Jahre TSV Fußball – große Feier am 13.06.",d:"01.06.2026",dt:"2026-06-01",b:HP+"files/tsv/content/fussball/news/01_ht/2026-60jahre-fussball_plakat.jpeg",u:HP+"details/id-60-jahre-tsv-fussball-grosse-feier-am-13-06"}
+];
+var IG_URL="https://www.instagram.com/tsvgrossenknetenfussball/";
+var INSTA=[
+ {d:"07.12.2026",dt:"2026-12-07",a:"album",b:"../instagram/bilder/18132613330875984.jpg",x:"Turnier-Wochenende unserer U7! Ein ereignisreiches Wochenende liegt hinter unseren Nachwuchskickern."},
+ {d:"05.12.2026",dt:"2026-12-05",a:"bild",b:"../instagram/bilder/17915250885485532.jpg",x:"Ohne Ehrenamt kein Verein. Zum Internationalen Tag des Ehrenamts sagen wir Danke."},
+ {d:"28.11.2026",dt:"2026-11-28",a:"video",b:"../instagram/bilder/18129752008901915.jpg",x:"Zukunft Vereint sagt Danke: 28 Tage, 317 Unterstützungen, 69.085 € für unseren Neubau."},
+ {d:"26.11.2026",dt:"2026-11-26",a:"bild",b:"../instagram/bilder/17874820068644155.jpg",x:"Die Zwote beim Nikolausmarkt in Großenkneten am 28. und 29.11."},
+ {d:"21.11.2026",dt:"2026-11-21",a:"album",b:"../instagram/bilder/17866628025695664.jpg",x:"Red Friday beim TSV: Wisch dich durch unsere Angebote."},
+ {d:"20.11.2026",dt:"2026-11-20",a:"video",b:"../instagram/bilder/18171149212489026.jpg",x:"Endspurt: 19,08 % auf unsere exklusiven Prämien."}
+];
+var alle=BERICHTE.map(function(o){return {q:"b",o:o};}).concat(INSTA.map(function(o){return {q:"i",o:o};}));
+alle.sort(function(a,b){return a.o.dt>b.o.dt?-1:1;});
+// neuester Bericht immer unter den ersten 5
+var ib=-1;for(var i=0;i!==alle.length;i++){if(alle[i].q==="b"){ib=i;break;}}
+if(ib>4){var b=alle.splice(ib,1)[0];alle.splice(4,0,b);}
+var SICHTBAR=5, MAX=13, ART={album:"fa-clone",video:"fa-play"};
+var h="";
+alle.slice(0,MAX).forEach(function(e,i){
+ var o=e.o, ig=e.q==="i";
+ h+='<a class="nw-k'+(i===0?' nw-gross':'')+(ig?' nw-ig':'')+(i>=SICHTBAR?' nw-mehr':'')+'" href="'+(ig?IG_URL:o.u)+'"'+(ig?' target="_blank" rel="noopener"':'')+' style="background-image:url(\''+o.b+'\')">'
+  +(ig&&ART[o.a]?'<i class="fa '+ART[o.a]+' nw-art" aria-hidden="true"></i>':'')
+  +'<div class="nw-unten"><div class="nw-d">'+o.d+'</div><div class="nw-t">'+(ig?o.x:o.t)+'</div>'
+  +(ig?'<span class="nw-quelle"><i class="fa fa-instagram"></i> Instagram ›</span>':'<span class="nw-quelle"><i class="fa fa-newspaper-o"></i> Bericht lesen ›</span>')
+  +'</div></a>';
+});
+document.getElementById("nw-grid").innerHTML=h;
+// Tastatur: Enter/Leertaste auf dem Aufklapp-Knopf
+document.querySelector(".nw-auf").addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();var c=document.getElementById("nw-mehr");c.checked=!c.checked;}});
+</script>
+</body></html>
