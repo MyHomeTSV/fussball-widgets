@@ -69,7 +69,7 @@
     .logo.klein { width: 24px; height: 24px; }
     .ersatz { width: 30px; height: 30px; flex: 0 0 auto; border-radius: 50%; background: #e4e1de; color: #555; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
     .ersatz.klein { width: 24px; height: 24px; font-size: 10px; }
-    .turnier-logos { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+    .turnier-logos { display: flex; align-items: center; gap: 3px; flex-wrap: nowrap; overflow: hidden; min-width: 0; }
     .mehr { font-size: 13px; color: var(--grau); margin-left: 2px; }
     .ort { margin-top: auto; padding-top: 6px; }
     .platz { font-size: 13px; color: var(--grau); line-height: 1.25; margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -155,7 +155,7 @@
       // Kurze Art des Spiels vor den Gegnern (ersetzt die fruehere Liga-Zeile)
       function art(t) {
         var w = t.wettbewerb || '';
-        if (t.turnier) return /halle/i.test(w) ? 'Hallenturnier' : 'Turnier';
+        if (t.turnier) return 'Turnier';
         if (/pokal/i.test(w)) return 'Pokal gegen';
         if (/freundschaft|test/i.test(w)) return 'Test gegen';
         return 'gegen';
@@ -170,10 +170,10 @@
         if (t.status) h += '<span class="hinweis-k">' + esc(t.status) + '</span>';
         h += '<div class="zeile1"><span class="zeit">' + zeit + '</span></div>';
         // Stefan 11.12.2026: keine eigene Zeile mehr fuer Liga/Wettbewerb (wurde zu eng und abgeschnitten).
-        // Die Art steht jetzt kurz vor den Gegnern (gegen, Pokal gegen, Test gegen, Turnier, Hallenturnier), alles Weitere im Tooltip.
+        // Die Art steht jetzt kurz vor den Gegnern (gegen, Pokal gegen, Test gegen, Turnier), alles Weitere im Tooltip.
         h += '<div class="wir">' + logo(t.logo, 'TSV Großenkneten') + '<span>' + esc(t.mannschaft) + '</span></div>';
         if (t.turnier) {
-          var g = t.gegner || [], max = 5;
+          var g = t.gegner || [], max = g.length > 5 ? 4 : 5;  // immer eine Zeile: hoechstens 5 Logos, sonst 4 und +n
           h += '<div class="gegen"><span class="vs">' + art(t) + '</span><span class="turnier-logos">';
           g.slice(0, max).forEach(function (x) { h += '<span title="' + esc(x.name) + '">' + logo(x.logo, x.name, true) + '</span>'; });
           if (g.length > max) h += '<span class="mehr">+' + (g.length - max) + '</span>';
