@@ -621,9 +621,28 @@ a.nw-k.nw-mehr{display:none}
 .nw-cb:checked ~ .nw-fuss .nw-auf .nw-zu{display:inline}
 .nw-cb:checked ~ .nw-fuss .nw-auf .nw-of{display:none}
 .nw-cb:focus ~ .nw-fuss .nw-auf{outline:3px solid #1f1f1f;outline-offset:2px}
+/* PC (Stefan 11.12.): ganzer Block soll ins Browserfenster passen. 5 schmale Spalten, das Neueste gross ueber 2 x 2,
+   daneben 6 kleine Karten; die Zeilenhoehe richtet sich nach der Fensterhoehe (Kopfleisten, Ueberschrift, Knopf abgezogen). */
+@media (min-width:992px){
+.nw-box{padding:18px 22px 14px}
+.nw-ok .nw-kopf{margin-bottom:14px}
+.nw-grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:clamp(185px,calc((100vh - 380px) / 2),270px);gap:12px}
+a.nw-k{aspect-ratio:auto}
+.nw-t{font-size:16px;margin-bottom:8px}
+.nw-gross .nw-t{font-size:28px}
+.nw-ig .nw-t{font-size:14px}
+.nw-gross.nw-ig .nw-t{font-size:20px}
+.nw-unten{padding:12px 13px}
+.nw-quelle{font-size:12px;padding:4px 10px}
+a.nw-k.nw-k13{display:none!important}
+.nw-fuss{margin-top:12px}
+.nw-auf{padding:6px 18px;font-size:14px}
+}
 @media (max-width:991px){
 .nw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 a.nw-k.nw-gross{grid-column:1/-1;grid-row:auto;aspect-ratio:1/1}
+a.nw-k.nw-pc{display:none}
+.nw-cb:checked ~ .nw-grid a.nw-k.nw-pc{display:block}
 .nw-gross .nw-t{font-size:26px}
 }
 @media (max-width:600px){
@@ -654,9 +673,9 @@ a.nw-chip{padding:7px 12px;font-size:13px}
 <div class="mod_newslist news-preview scrollbar-y block fs-news"><div class="layout_simple arc_2 block"><time>15.10.2026</time><div class="tsv-icon"></div><a href="https://tsv-grossenkneten.de/details/bambini-power-kinderboom-beim-tsv">Bambini-Power: Kinderboom beim TSV</a></div><div class="layout_simple arc_2 block"><time>04.08.2026</time><div class="tsv-icon"></div><a href="https://tsv-grossenkneten.de/details/jubilaeumstrikot-2026-tsv-grossenkneten-fussball">Jubiläumstrikot 2026 TSV Grossenkneten Fussball</a></div><div class="layout_simple arc_2 block"><time>30.07.2026</time><div class="tsv-icon"></div><a href="https://tsv-grossenkneten.de/details/sicher-dir-deine-dauerkarte">Sicher Dir deine Dauerkarte 2026-2027</a></div><div class="layout_simple arc_2 block"><time>02.07.2026</time><div class="tsv-icon"></div><a href="https://tsv-grossenkneten.de/details/tsv-foerdertafel-gemeinsam-zukunft-gestalten">TSV Fördertafel – Gemeinsam Zukunft gestalten</a></div><div class="layout_simple arc_2 block"><time>01.06.2026</time><div class="tsv-icon"></div><a href="https://tsv-grossenkneten.de/details/id-60-jahre-tsv-fussball-grosse-feier-am-13-06">60 JAHRE TSV FUSSBALL - GROSSE FEIER AM 13.06.</a></div></div>
 <script>/* Neuigkeiten der Fussball-Startseite: Berichte der Homepage und Instagram-Beitraege von GitHub (MyHomeTSV/fussball-widgets,
 neuigkeiten/berichte.json und instagram/beitraege.json), gemischt nach Datum, das Neueste gross. Der neueste Bericht steht immer unter
-den ersten fuenf Karten. Klappt der Abruf nicht, bleibt die Contao-Nachrichtenliste (Modul, Klasse fs-news) als Ersatz stehen. */
+den ersten fuenf Karten. Sofort sichtbar: am PC 7 Karten, auf Tablet und Handy 5. Klappt der Abruf nicht, bleibt die Contao-Nachrichtenliste (Modul, Klasse fs-news) als Ersatz stehen. */
 (function(){
-var QUELLE="https://myhometsv.github.io/fussball-widgets/", SICHTBAR=5, MAX=13, ART={album:"fa-clone",video:"fa-play"};
+var QUELLE="https://myhometsv.github.io/fussball-widgets/", SICHTBAR=5, SICHTBAR_PC=7, MAX=13, ART={album:"fa-clone",video:"fa-play"};
 var box=document.getElementById("nw-box"), grid=document.getElementById("nw-grid");
 if(!box||!grid||!window.fetch||!window.Promise)return;
 var listen=document.querySelectorAll(".mod_newslist.fs-news");
@@ -670,7 +689,7 @@ function sauber(s){return (s||"").replace(/[\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u20
 function el(tag,kl,text){var e=document.createElement(tag);if(kl)e.className=kl;if(text)e.appendChild(document.createTextNode(text));return e;}
 function icon(kl){var i=el("i","fa "+kl);i.setAttribute("aria-hidden","true");return i;}
 function karte(e,i){
- var ig=e.q==="i", o=e.o, a=el("a","nw-k"+(i===0?" nw-gross":"")+(ig?" nw-ig":"")+(i>=SICHTBAR?" nw-mehr":""));
+ var ig=e.q==="i", o=e.o, a=el("a","nw-k"+(i===0?" nw-gross":"")+(ig?" nw-ig":"")+(i>=SICHTBAR_PC?" nw-mehr":(i>=SICHTBAR?" nw-pc":""))+(i===12?" nw-k13":""));
  a.href=e.link;
  if(ig||e.link.indexOf("tsv-grossenkneten.de")===-1){a.target="_blank";a.rel="noopener";}
  if(e.bild)a.style.backgroundImage="url('"+e.bild+"')";
