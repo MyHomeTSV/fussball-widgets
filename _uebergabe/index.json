@@ -1,0 +1,22 @@
+{
+ "01_start": {
+  "alt": "51e53005f241e4130bd1d020623071f7b88b0919e487fe6854bee6fe8194d7f9",
+  "neu": "ea26117d2e4144c28a86c8b710a7f72aa3db1e5b83197937e8f13e4cd228e8f2",
+  "datei": "01_start.html"
+ },
+ "03_spieltag": {
+  "alt": "8c934ebced43d1f8d4cbb0afecec7d57f3b69f29f2b7065eeeab81ac4a014faa",
+  "neu": "73142d2b783a8c74c2a36a4c0c089204c47ede78e4274154630a35b22d056543",
+  "datei": "03_spieltag.html"
+ },
+ "07_neuigkeiten": {
+  "alt": "b600c7a84207e70871ada02a8882955c62ad35aaeafb724783bdda85db284e77",
+  "neu": "e7f2f48ba9ff6e196f71d91a413a0699c85789a8175ab3fe521209125957a707",
+  "datei": "07_neuigkeiten.html"
+ },
+ "14_partner": {
+  "alt": "e27be48bb6e11ed81ebc681835877ec16cf598121ac60ac84e51ea068e608289",
+  "neu": "a6795e3ba73fa8a51e220df0f4a766617c5003a119bed397559ad29dc0399ce7",
+  "datei": "14_partner.html"
+ }
+}
