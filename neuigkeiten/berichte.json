@@ -1,0 +1,62 @@
+{
+  "quelle": "https://www.tsv-grossenkneten.de/aktuelles-fussball",
+  "basis": "https://www.tsv-grossenkneten.de/",
+  "berichte": [
+    {
+      "link": "details/bambini-power-kinderboom-beim-tsv",
+      "titel": "Bambini-Power: Kinderboom beim TSV",
+      "datum": "2026-10-15",
+      "quelle": "files/tsv/content/fussball/2026/20261010_144345%280%29_01.jpg",
+      "bild": "bilder/bambini-power-kinderboom-beim-tsv-ee26d6a8.jpg"
+    },
+    {
+      "link": "details/jubilaeumstrikot-2026-tsv-grossenkneten-fussball",
+      "titel": "Jubiläumstrikot 2026 TSV Grossenkneten Fussball",
+      "datum": "2026-08-04",
+      "quelle": "files/tsv/content/fussball/werbung/Jubil%C3%A4umstrikot.jpeg",
+      "bild": "bilder/jubilaeumstrikot-2026-tsv-grossenkneten-fussball-12dde1c6.jpg"
+    },
+    {
+      "link": "details/sicher-dir-deine-dauerkarte",
+      "titel": "Sicher Dir deine Dauerkarte 2026-2027",
+      "datum": "2026-07-30",
+      "quelle": "files/tsv/content/fussball/werbung/Dauerkarte%2026_27.jpeg",
+      "bild": "bilder/sicher-dir-deine-dauerkarte-7c89bbbe.jpg"
+    },
+    {
+      "link": "details/tsv-foerdertafel-gemeinsam-zukunft-gestalten",
+      "titel": "TSV Fördertafel – Gemeinsam Zukunft gestalten",
+      "datum": "2026-07-02",
+      "quelle": "files/tsv/content/fussball/news/01_ht/Fo%CC%88rdertafel%20Tribu%CC%88ne.jpeg",
+      "bild": "bilder/tsv-foerdertafel-gemeinsam-zukunft-gestalten-4f513409.jpg"
+    },
+    {
+      "link": "details/id-60-jahre-tsv-fussball-grosse-feier-am-13-06",
+      "titel": "60 JAHRE TSV FUSSBALL - GROSSE FEIER AM 13.06.",
+      "datum": "2026-06-01",
+      "quelle": "files/tsv/content/fussball/news/01_ht/2026-60jahre-fussball_plakat.jpeg",
+      "bild": "bilder/id-60-jahre-tsv-fussball-grosse-feier-am-13-06-b51e83ab.jpg"
+    },
+    {
+      "link": "details/neue-minitore-fuer-die-fussballabteilung",
+      "titel": "Neue Minitore für die Fußballabteilung",
+      "datum": "2026-05-06",
+      "quelle": "files/tsv/content/fussball/news/2026-05-minitore.jpeg",
+      "bild": "bilder/neue-minitore-fuer-die-fussballabteilung-d4de20a4.jpg"
+    },
+    {
+      "link": "details/fussballabteilung-entwirft-kinderschutzkonzept",
+      "titel": "Fußballabteilung entwirft Kinderschutzkonzept",
+      "datum": "2026-04-24",
+      "quelle": "",
+      "bild": ""
+    },
+    {
+      "link": "details/u9-sagt-danke",
+      "titel": "U9 sagt Danke!",
+      "datum": "2025-11-22",
+      "quelle": "files/tsv/content/fussball/2025/2025-11%20-%20U9%20sagt%20Danke/IMG-20251122-WA0075.jpg",
+      "bild": "bilder/u9-sagt-danke-640567c1.jpg"
+    }
+  ]
+}
