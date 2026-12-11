@@ -861,9 +861,16 @@ w.querySelector(".z2-vor").addEventListener("click",function(){ geh(i+1); });
 w.querySelector(".z2-zur").addEventListener("click",function(){ geh(i-1); });
 knopf.addEventListener("click",function(ev){ ev.stopPropagation(); halt(!pause); });
 story.addEventListener("mouseenter",function(){ story.classList.add("halt"); });
-story.addEventListener("mouseleave",function(){ if(!pause) story.classList.remove("halt"); });
+story.addEventListener("mouseleave",function(){ if(!pause && sicht) story.classList.remove("halt"); });
 story.addEventListener("keydown",function(ev){ if(ev.key==="ArrowRight") geh(i+1); if(ev.key==="ArrowLeft") geh(i-1); });
 for(var k=0;li.length>k;k++){ li[k].addEventListener("click",function(){ geh(+this.getAttribute("data-i")); }); }
+var sicht=false, gestartet=false;
+story.classList.add("halt");
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(es){ es.forEach(function(en){ sicht=en.isIntersecting;
+    if(sicht){ if(!gestartet){ gestartet=true; geh(0); } if(!pause) story.classList.remove("halt"); }
+    else { story.classList.add("halt"); } }); },{threshold:0.5}).observe(story);
+} else { sicht=true; gestartet=true; story.classList.remove("halt"); }
 geh(0);
 })();
 </script><script>
