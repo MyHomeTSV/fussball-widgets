@@ -1,0 +1,44 @@
+name: Neuigkeiten (Berichte der Homepage) holen
+
+on:
+  schedule:
+    - cron: "41 5-20/3 * * *"   # 6x am Tag, ca. 6:41 bis 21:41 Uhr (Sommerzeit eine Stunde später)
+  workflow_dispatch:            # von Hand starten: Actions > Neuigkeiten ... > Run workflow
+  push:
+    paths:
+      - "neuigkeiten/abruf.py"
+      - "neuigkeiten/ausblenden.txt"
+      - ".github/workflows/neuigkeiten.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: neuigkeiten
+  cancel-in-progress: false
+
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pillow installieren
+        run: python3 -m pip install --quiet pillow
+
+      - name: Berichte von der Homepage abrufen
+        run: python3 neuigkeiten/abruf.py
+
+      - name: Aenderungen speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add neuigkeiten
+          if git diff --cached --quiet; then
+            echo "Nichts Neues."
+          else
+            git commit -m "Neuigkeiten: Berichte aktualisiert"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          fi

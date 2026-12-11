@@ -1,0 +1,3 @@
+# Berichte, die NICHT in "Neuigkeiten" auf der Fussball-Startseite erscheinen sollen.
+# Eine Zeile je Bericht, der Link ohne Domain, z. B.:
+# details/sicher-dir-deine-dauerkarte
