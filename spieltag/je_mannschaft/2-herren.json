@@ -1,7 +1,7 @@
 {
  "mannschaft": "2. Herren",
- "stand": "2026-12-10",
- "bis": "2027-04-01",
+ "stand": "2026-12-11",
+ "bis": "2027-04-02",
  "termine": [
   {
    "datum": "2027-02-06",
@@ -153,6 +153,25 @@
    "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
    "status": "",
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-ii-delmenhorster-bv/-/spiel/0317CT6GMC000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-02",
+   "zeit": "19:30",
+   "art": "Herren",
+   "wettbewerb": "1.Kreisklasse",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "Ahlhorner SV",
+    "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I"
+   },
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Großenkneten"
+   },
+   "ort": "Rasenplatz, Hans-Jürgen Beil Stadion Platz A, Zum Sportzentrum, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/ahlhorner-sv-tsv-grossenkneten-ii/-/spiel/0317CT6G10000000VS5489BUVSBBVPEU",
    "turnier": false
   }
  ],
