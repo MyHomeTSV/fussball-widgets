@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vorschläge Aktuelles und Instagram – TSV Großenkneten</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700,400italic,700italic,300">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
+<style>
+:root{--rot:#E3001B;--dunkel:#1f1f1f;--grau:#6b6b6b;--hell:#f3f1ef}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;font-size:16px;color:#262626;background:#ddd url(https://tsv-grossenkneten.de/files/tsv/bg-full-page.jpg) center top/cover fixed}
+#main{max-width:1140px;margin:0 auto;padding:24px 15px 60px}
+a{color:inherit;text-decoration:none}
+.vk{background:#1f1f1f;color:#fff;padding:14px 20px;margin:46px 0 18px;border-left:6px solid var(--rot)}
+.vk b{font-size:22px;text-transform:uppercase;letter-spacing:.02em}.vk p{margin:4px 0 0;color:#ddd;font-size:15px}
+.h2{display:inline-block;background:var(--rot);color:#fff;font-weight:700;font-size:28px;text-transform:uppercase;padding:6px 18px;margin:0 0 -1px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.box{background:#fff;padding:22px 22px 24px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.datum{font-size:13px;color:var(--grau)}
+.weiter{color:var(--rot);font-weight:700;font-size:14px}
+.unterk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.unterk .t{font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.02em;margin-right:auto}
+.unterk .t small{font-weight:400;text-transform:none;color:var(--grau);font-size:14px;margin-left:6px;letter-spacing:0}
+.knopf{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 13px;font-weight:700;font-size:14px;color:#fff;background:var(--rot)}
+.k-ig{background:#b1306e}.k-wa{background:#1f8f4e}.k-fb{background:#2d5fb3}.k-hell{background:#fff;color:var(--rot);border:2px solid var(--rot)}
+.pf{width:34px;height:34px;border-radius:50%;border:0;background:var(--rot);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:16px}
+.pf:disabled{opacity:.3;cursor:default}
+.ig-ikon{position:absolute;top:8px;right:8px;color:#fff;font-size:18px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+/* Wischleiste */
+.spur{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.spur::-webkit-scrollbar{display:none}
+.spur>*{scroll-snap-align:start;flex:0 0 auto}
+.punkte{display:none;justify-content:center;gap:6px;margin-top:10px}.punkte i{width:7px;height:7px;border-radius:50%;background:#ccc}.punkte i.an{background:var(--rot)}
+
+/* ===== A ===== */
+.a-grid{display:grid;grid-template-columns:1.45fr 1fr 1fr;grid-template-rows:auto auto;gap:14px}
+.a-gross{grid-row:span 2;background:var(--hell);display:flex;flex-direction:column;border-top:4px solid var(--rot)}
+.a-gross .bild{aspect-ratio:16/10;background:#ccc center/cover}
+.a-gross .in{padding:14px 18px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.a-gross h3{margin:0;font-size:26px;line-height:1.1;text-transform:uppercase}
+.a-gross p{margin:0;font-size:15px;color:#444}
+.a-klein{background:var(--hell);display:flex;flex-direction:column;border-top:4px solid var(--rot)}
+.a-klein .bild{aspect-ratio:16/9;background:#ccc center/cover}
+.a-klein .in{padding:10px 14px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.a-klein h3{margin:0;font-size:17px;line-height:1.15;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.a-trenn{height:1px;background:#e6e2de;margin:24px 0 18px}
+.a-ig{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.a-ig a{position:relative;aspect-ratio:4/5;background:#ccc center/cover;border-radius:6px;overflow:hidden}
+@media (max-width:760px){
+ .a-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}
+ .a-grid::-webkit-scrollbar{display:none}
+ .a-grid>a{flex:0 0 78%;scroll-snap-align:start}
+ .a-gross h3{font-size:20px}.a-gross p{display:none}
+ .a-ig{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .a-ig::-webkit-scrollbar{display:none}
+ .a-ig a{flex:0 0 62%;scroll-snap-align:start}
+ .punkte{display:flex}
+}
+
+/* ===== B ===== */
+.b-karte{width:300px;background:var(--hell);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.b-karte .bild{aspect-ratio:4/3;background:#ccc center/cover;position:relative}
+.b-karte .marke{position:absolute;left:10px;top:10px;background:var(--rot);color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;border-radius:3px;padding:2px 7px}
+.b-karte .in{padding:10px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.b-karte h3{margin:0;font-size:18px;line-height:1.15;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.b-ig{width:212px;aspect-ratio:4/5;position:relative;border-radius:8px;overflow:hidden;background:#ccc center/cover;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.b-ig .txt{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;color:#fff;font-size:13px;line-height:1.25;background:linear-gradient(transparent,rgba(0,0,0,.78));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.b-zeile{margin-top:24px}
+@media (max-width:760px){.b-karte{width:78vw}.b-ig{width:58vw}.punkte{display:flex}}
+
+/* ===== C ===== */
+.c-spur .c-k{width:250px;height:330px;position:relative;border-radius:10px;overflow:hidden;background:#333 center/cover;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.c-spur .c-k.gross{width:420px}
+.c-k .verlauf{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.85) 100%)}
+.c-k .quelle{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;text-transform:uppercase;border-radius:999px;padding:3px 10px;background:var(--rot)}
+.c-k .quelle.ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
+.c-k .unten{position:absolute;left:0;right:0;bottom:0;padding:14px 16px}
+.c-k .unten .d{font-size:13px;opacity:.85}
+.c-k h3{margin:2px 0 4px;font-size:21px;line-height:1.1;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.c-k.gross h3{font-size:28px}
+.c-k .ig-t{font-size:14px;line-height:1.3;margin:4px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.c-k .los{font-size:14px;font-weight:700}
+@media (max-width:760px){.c-spur .c-k,.c-spur .c-k.gross{width:76vw;height:300px}.punkte{display:flex}}
+.hinw{background:#fff8d6;border:1px solid #e8d48a;padding:10px 14px;font-size:14px;margin-top:14px}
+</style></head><body><div id="main">
+
+<div class="hinweis vk" style="margin-top:0"><b>Vorschläge Aktuelles und Instagram</b><p>Drei Varianten mit echten Inhalten (Stand 11.12.2026). Am Handy anschauen lohnt sich: dort kann man überall von links nach rechts wischen. Nur zur Ansicht, nichts ist eingebaut.</p></div>
+
+<!-- ================= A ================= -->
+<div class="vk"><b>Variante A · Zeitung mit Fotos</b><p>Aufbau wie heute (eine große Meldung, vier kleine), aber jede Meldung bekommt ihr Foto. Instagram steht im selben Kasten darunter, gleich gestaltet. Am Handy wischt man beide Reihen.</p></div>
+<h2 class="h2">Aktuelles</h2>
+<div class="box">
+ <div class="unterk"><div class="t">Berichte<small>von unserer Homepage</small></div><a class="knopf k-hell" href="#">Alle Berichte ›</a></div>
+ <div class="a-grid" id="a-news"></div>
+ <div class="punkte" data-fuer="a-news"></div>
+ <div class="a-trenn"></div>
+ <div class="unterk"><div class="t">Instagram<small>@tsvgrossenknetenfussball · über 1.900 Follower</small></div><a class="knopf k-ig" href="#"><i class="fa fa-instagram"></i> Folgen</a><a class="knopf k-wa" href="#"><i class="fa fa-whatsapp"></i> WhatsApp-Kanal</a></div>
+ <div class="a-ig" id="a-ig"></div>
+ <div class="punkte" data-fuer="a-ig"></div>
+</div>
+
+<!-- ================= B ================= -->
+<div class="vk"><b>Variante B · Zwei Bildleisten wie beim Spieltag</b><p>Berichte und Instagram als zwei gleich gebaute Leisten mit Pfeilen, je 5 bis 8 Beiträge. Am Handy wischen, am PC Pfeile. Die Überschrift „Neu auf Instagram“ entfällt, beide Leisten stehen unter „Aktuelles“.</p></div>
+<h2 class="h2">Aktuelles</h2>
+<div class="box">
+ <div class="unterk"><div class="t">Berichte</div><a class="knopf k-hell" href="#">Alle Berichte ›</a><button class="pf" data-spur="b-news" data-r="-1" aria-label="zurück"><i class="fa fa-angle-left"></i></button><button class="pf" data-spur="b-news" data-r="1" aria-label="weiter"><i class="fa fa-angle-right"></i></button></div>
+ <div class="spur" id="b-news"></div>
+ <div class="punkte" data-fuer="b-news"></div>
+ <div class="unterk b-zeile"><div class="t">Instagram<small>@tsvgrossenknetenfussball</small></div><a class="knopf k-ig" href="#"><i class="fa fa-instagram"></i> Folgen</a><button class="pf" data-spur="b-ig" data-r="-1" aria-label="zurück"><i class="fa fa-angle-left"></i></button><button class="pf" data-spur="b-ig" data-r="1" aria-label="weiter"><i class="fa fa-angle-right"></i></button></div>
+ <div class="spur" id="b-ig"></div>
+ <div class="punkte" data-fuer="b-ig"></div>
+</div>
+
+<!-- ================= C ================= -->
+<div class="vk"><b>Variante C · Ein gemeinsamer Nachrichten-Strom</b><p>Berichte und Instagram gemischt, nach Datum sortiert, als große Bildkarten mit Titel auf dem Foto. Ein Fähnchen zeigt, woher der Beitrag kommt. Das Neueste ist am größten. Am meisten „Magazin“, man sieht sofort Bilder.</p></div>
+<h2 class="h2">Neuigkeiten</h2>
+<div class="box">
+ <div class="unterk"><div class="t">Was bei uns los ist</div><a class="knopf k-hell" href="#">Alle Berichte ›</a><a class="knopf k-ig" href="#"><i class="fa fa-instagram"></i> Instagram</a><button class="pf" data-spur="c-spur" data-r="-1" aria-label="zurück"><i class="fa fa-angle-left"></i></button><button class="pf" data-spur="c-spur" data-r="1" aria-label="weiter"><i class="fa fa-angle-right"></i></button></div>
+ <div class="spur c-spur" id="c-spur"></div>
+ <div class="punkte" data-fuer="c-spur"></div>
+</div>
+
+<div class="hinw"><b>Woher kommen die Fotos?</b> In jedem Bericht auf der Homepage steckt schon ein Bild. Ein kleines Programm auf GitHub (wie bei Instagram) holt bei jedem Lauf das erste Bild jedes neuen Berichts, verkleinert es und legt es ab. Niemand muss beim Schreiben eines Berichts etwas extra tun. Fehlt ein Bild, erscheint ein TSV-Bild als Ersatz.</div>
+
+</div>
+<script>
+var SITE="https://tsv-grossenkneten.de/";
+var NEWS=[
+ {t:"Bambini-Power: Kinderboom beim TSV",d:"15.10.2026",dt:"2026-10-15",b:"files/tsv/content/fussball/2026/20261010_144345%280%29_01.jpg",x:"„Bambini!“ – „POWER!“ Wer montags oder freitags am Trainingszentrum vorbeikommt, hat ihn vielleicht schon gehört …"},
+ {t:"Jubiläumstrikot 2026",d:"04.08.2026",dt:"2026-08-04",b:"files/tsv/content/fussball/werbung/Jubil%C3%A4umstrikot.jpeg",x:"60 Jahre Fußballabteilung: passend zum Jubiläum gibt es unser neues Trikot."},
+ {t:"Sicher dir deine Dauerkarte 2026-2027",d:"30.07.2026",dt:"2026-07-30",b:"files/tsv/content/fussball/werbung/Dauerkarte%2026_27.jpeg",x:"Ab sofort können die neuen Dauerkarten bestellt werden."},
+ {t:"TSV Fördertafel – Gemeinsam Zukunft gestalten",d:"02.07.2026",dt:"2026-07-02",b:"files/tsv/content/fussball/news/01_ht/Fo%CC%88rdertafel%20Tribu%CC%88ne.jpeg",x:""},
+ {t:"60 Jahre TSV Fußball – große Feier am 13.06.",d:"01.06.2026",dt:"2026-06-01",b:"files/tsv/content/fussball/news/01_ht/2026-60jahre-fussball_plakat.jpeg",x:""}
+];
+var IG=[
+ {d:"07.12.2026",dt:"2026-12-07",a:"album",b:"../instagram/bilder/18132613330875984.jpg",x:"Turnier-Wochenende unserer U7! Ein ereignisreiches Wochenende liegt hinter unseren Nachwuchskickern …"},
+ {d:"05.12.2026",dt:"2026-12-05",a:"bild",b:"../instagram/bilder/17915250885485532.jpg",x:"Ohne Ehrenamt kein Verein. Zum Internationalen Tag des Ehrenamts sagen wir Danke …"},
+ {d:"28.11.2026",dt:"2026-11-28",a:"video",b:"../instagram/bilder/18129752008901915.jpg",x:"Zukunft Vereint sagt Danke. 28 Tage, 317 Unterstützungen, 69.085 € für unseren Neubau Am Esch."},
+ {d:"26.11.2026",dt:"2026-11-26",a:"bild",b:"../instagram/bilder/17874820068644155.jpg",x:"Die Zwote beim Nikolausmarkt in Großenkneten! Am 28. und 29.11. …"},
+ {d:"21.11.2026",dt:"2026-11-21",a:"album",b:"../instagram/bilder/17866628025695664.jpg",x:"Red Friday beim TSV: Wisch dich durch unsere Angebote …"},
+ {d:"20.11.2026",dt:"2026-11-20",a:"video",b:"../instagram/bilder/18171149212489026.jpg",x:"Endspurt: Red Friday beim TSV, 19,08 % auf unsere exklusiven Prämien …"}
+];
+function bg(u){return 'style="background-image:url(\''+(u.indexOf('..')===0?u:SITE+u)+'\')"';}
+var IKON={album:'fa-clone',video:'fa-play',bild:''};
+// A
+var h='';NEWS.forEach(function(n,i){h+= i===0
+ ? '<a class="a-gross" href="#"><div class="bild" '+bg(n.b)+'></div><div class="in"><span class="datum">'+n.d+'</span><h3>'+n.t+'</h3><p>'+n.x+'</p><span class="weiter" style="margin-top:auto">Weiterlesen ›</span></div></a>'
+ : '<a class="a-klein" href="#"><div class="bild" '+bg(n.b)+'></div><div class="in"><span class="datum">'+n.d+'</span><h3>'+n.t+'</h3><span class="weiter" style="margin-top:auto">Weiterlesen ›</span></div></a>';});
+document.getElementById('a-news').innerHTML=h;
+h='';IG.slice(0,5).forEach(function(g){h+='<a href="#" '+bg(g.b)+'>'+(IKON[g.a]?'<i class="fa '+IKON[g.a]+' ig-ikon"></i>':'')+'</a>';});
+document.getElementById('a-ig').innerHTML=h;
+// B
+h='';NEWS.forEach(function(n,i){h+='<a class="b-karte" href="#"><div class="bild" '+bg(n.b)+'>'+(i===0?'<span class="marke">Neu</span>':'')+'</div><div class="in"><span class="datum">'+n.d+'</span><h3>'+n.t+'</h3><span class="weiter" style="margin-top:auto">Weiterlesen ›</span></div></a>';});
+document.getElementById('b-news').innerHTML=h;
+h='';IG.forEach(function(g){h+='<a class="b-ig" href="#" '+bg(g.b)+'>'+(IKON[g.a]?'<i class="fa '+IKON[g.a]+' ig-ikon"></i>':'')+'<div class="txt">'+g.x+'</div></a>';});
+document.getElementById('b-ig').innerHTML=h;
+// C
+var alle=NEWS.map(function(n){return {q:'n',dt:n.dt,o:n};}).concat(IG.map(function(g){return {q:'i',dt:g.dt,o:g};}));
+alle.sort(function(a,b){return a.dt>b.dt?-1:1;});
+h='';alle.slice(0,9).forEach(function(e,i){var o=e.o;
+ h+='<a class="c-k'+(i===0?' gross':'')+'" href="#" '+bg(o.b)+'><div class="verlauf"></div>'
+  +(e.q==='n'?'<span class="quelle"><i class="fa fa-newspaper-o"></i> Bericht</span>':'<span class="quelle ig"><i class="fa fa-instagram"></i> Instagram</span>')
+  +'<div class="unten"><div class="d">'+o.d+'</div>'+(e.q==='n'?'<h3>'+o.t+'</h3><span class="los">Weiterlesen ›</span>':'<div class="ig-t">'+o.x+'</div><span class="los">Auf Instagram ansehen ›</span>')+'</div></a>';});
+document.getElementById('c-spur').innerHTML=h;
+// Pfeile und Punkte
+[].forEach.call(document.querySelectorAll('.pf'),function(b){b.addEventListener('click',function(){var s=document.getElementById(b.dataset.spur);s.scrollBy({left:b.dataset.r*s.clientWidth*0.8,behavior:'smooth'});});});
+function punkte(){[].forEach.call(document.querySelectorAll('.punkte'),function(p){var s=document.getElementById(p.dataset.fuer);if(!s)return;var k=s.children;if(!p.childElementCount){for(var i=0;i!==k.length;i++)p.appendChild(document.createElement('i'));}
+ var w=k[0].getBoundingClientRect().width+12,n=Math.round(s.scrollLeft/w);[].forEach.call(p.children,function(x,j){x.className=j===n?'an':'';});});
+ [].forEach.call(document.querySelectorAll('.pf'),function(b){var s=document.getElementById(b.dataset.spur);b.disabled=b.dataset.r==='-1'?s.scrollLeft===0:s.scrollLeft+s.clientWidth>=s.scrollWidth-2;});}
+[].forEach.call(document.querySelectorAll('.spur,.a-grid,.a-ig'),function(s){s.addEventListener('scroll',punkte,{passive:true});});
+addEventListener('resize',punkte);punkte();
+</script>
+</body></html>
