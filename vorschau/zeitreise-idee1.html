@@ -790,11 +790,12 @@ if(auf)auf.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key==
 .tm .zd-start:hover{background:#b20a1e}.zd-start i{margin-right:6px}
 .zd{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100000;background:#000;overflow:hidden;font-family:'Roboto Condensed',Arial,sans-serif;color:#fff}
 .zd[hidden]{display:none}
-.zd-s{position:absolute;top:0;right:0;bottom:0;left:0;margin:0;opacity:0;transition:opacity 1s ease}
+.zd-s{position:absolute;top:0;right:0;bottom:0;left:0;margin:0;opacity:0;z-index:0;transition:opacity 1.6s ease}.zd-s.an{z-index:2}.zd-s.war{opacity:1;z-index:1;transition:none}
+.zd-s figcaption{opacity:0;transition:opacity .5s ease}.zd-s.an figcaption{opacity:1;transition:opacity 1s ease .7s}
 .zd-s.an{opacity:1}
 .zd-hg{position:absolute;top:-40px;right:-40px;bottom:-40px;left:-40px;background:center/cover no-repeat;filter:blur(30px) brightness(.45)}
 .zd-s img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}
-.zd-s.an img{animation:zd-kf 7s ease-in-out both}.zd-s.an:nth-of-type(even) img{animation-name:zd-kb}.zd.halt .zd-s.an img{animation-play-state:paused}
+.zd-s.an img,.zd-s.war img{animation:zd-kf 7s ease-in-out both}.zd-s.an:nth-of-type(even) img,.zd-s.war:nth-of-type(even) img{animation-name:zd-kb}.zd.halt .zd-s.an img{animation-play-state:paused}
 @keyframes zd-kf{from{transform:scale(1) translate(-1%,0)}to{transform:scale(1.07) translate(1%,-1%)}}
 @keyframes zd-kb{from{transform:scale(1.07) translate(1%,-1%)}to{transform:scale(1) translate(-1%,.5%)}}
 .zd-s figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 5vw 4vh;background:linear-gradient(transparent,rgba(0,0,0,.85));display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:end}
@@ -859,8 +860,8 @@ start(); requestAnimationFrame(schritt);
 var d=document.getElementById("zd"); if(!d) return; document.body.appendChild(d);
 var s=d.querySelectorAll(".zd-s"), bal=d.querySelectorAll(".zd-balken span"), knopf=d.querySelector(".zd-pause"), n=s.length, i=0, pause=false;
 function lade(k){ var f=s[(k+n)%n], im=f.querySelector("img"), hg=f.querySelector(".zd-hg"); if(!im.getAttribute("src")){ im.src=im.getAttribute("data-src"); hg.style.backgroundImage="url('"+hg.getAttribute("data-bg")+"')"; } }
-function geh(k){ i=(k+n)%n; lade(i); lade(i+1);
-  for(var m=0;n>m;m++){ s[m].classList.toggle("an",m===i); bal[m].className=(i>m?"fertig":(m===i?"laeuft":"")); }
+function geh(k){ var alt=i; i=(k+n)%n; lade(i); lade(i+1);
+  for(var m=0;n>m;m++){ s[m].classList.toggle("war",m===alt&&m!==i&&!d.hidden); s[m].classList.toggle("an",m===i); bal[m].className=(i>m?"fertig":(m===i?"laeuft":"")); }
   var b=bal[i].querySelector("i"); b.style.animation="none"; void b.offsetWidth; b.style.animation=""; }
 function halt(p){ pause=p; d.classList.toggle("halt",p); knopf.firstChild.className=p?"fa fa-play":"fa fa-pause"; }
 function auf(start){ d.hidden=false; d.classList.remove("still"); halt(false); geh(start||0); document.documentElement.style.overflow="hidden";
