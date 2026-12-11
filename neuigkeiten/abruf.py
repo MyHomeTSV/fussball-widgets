@@ -103,8 +103,10 @@ def main():
     liste.sort(key=lambda b: b["datum"], reverse=True)
     liste = liste[:ANZAHL]
     if not liste:
-        print("Keine Berichte gefunden (Aufbau der Seite geaendert?), alter Stand bleibt.")
-        return 0
+        # Waechter: Seite erreichbar, aber keine Berichte erkannt -> Aufbau der Homepage geaendert.
+        # Der Job schlaegt dann fehl, GitHub schickt eine Mail; auf der Seite bleibt der alte Stand stehen.
+        print("FEHLER: Keine Berichte gefunden (Aufbau oder Adresse der Seite geaendert?). Alter Stand bleibt, bitte abruf.py pruefen.")
+        return 1
 
     alt = {}
     if os.path.exists(DATEI):

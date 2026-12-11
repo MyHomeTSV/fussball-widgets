@@ -53,7 +53,10 @@ def main():
         feed = laden(FEED_URL)
     except Exception as fehler:  # Behold nicht erreichbar: alten Stand behalten
         print("Abruf fehlgeschlagen, alter Stand bleibt:", fehler)
-        return 0
+        # Waechter (11.12.2026): Antwortet Behold mit 4xx (Feed geloescht, Konto/Verbindung zu Instagram abgelaufen),
+        # schlaegt der Job fehl und GitHub schickt eine Mail. Kurze Netz- oder Serverfehler loesen keinen Alarm aus.
+        code = getattr(fehler, "code", None)
+        return 1 if isinstance(code, int) and 400 <= code < 500 else 0
 
     sperre = ausgeblendet()
     beitraege = []
@@ -78,8 +81,8 @@ def main():
             break
 
     if not beitraege:
-        print("Keine Beitraege erhalten, alter Stand bleibt.")
-        return 0
+        print("FEHLER: Keine Beitraege erhalten (Behold-Feed leer oder Aufbau geaendert?), alter Stand bleibt.")
+        return 1
 
     os.makedirs(BILDER, exist_ok=True)
     behalten = set()
