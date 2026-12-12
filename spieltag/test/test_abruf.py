@@ -450,3 +450,106 @@ class EchteAntworten(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------------------------------------------------------- Turnierzeiten (Stefan 12.12.2026)
+
+HALLE = "Halle, Huntlosen, Sporthalle Marschkamp, Marschkamp 1, 26197 Großenkneten"
+D2 = ("JSG Grossenkneten U13 2", TSV, "0323MMKUD0000000VS5489BRVSFQFD2E")
+
+
+def mannschaft(nr):
+    return (f"SV Team {nr}", GEGNER, f"02TEAM{nr}0000000VS5489B2VUET0P3R")
+
+
+def tspiel(nr, zeit, heim, gast, wettbewerb="Hallen-Kreisturnier", ort=HALLE, datum="2026-12-12"):
+    """Ein Turnierspiel mit eigener Spielnummer (eigener Link), wie im Spielplan einer Mannschaft."""
+    h = spiel(datum, zeit, "D-Junioren", wettbewerb, heim, gast, ort=ort)
+    return h.replace(f"/spiel/ABC{datum}", f"/spiel/T{nr:03d}")
+
+
+# Turnier mit 4 Mannschaften (wir + 3 Gegner), 6 Spiele, 14 Minuten Takt ab 10:00
+TURNIER = [
+    (1, "10:00", mannschaft(1), mannschaft(2)),
+    (2, "10:14", D2, mannschaft(3)),
+    (3, "10:28", mannschaft(1), D2),
+    (4, "10:42", mannschaft(2), mannschaft(3)),
+    (5, "10:56", D2, mannschaft(2)),
+    (6, "11:10", mannschaft(3), mannschaft(1)),
+]
+
+
+class TeamHolen:
+    """Ersetzt den Mannschaftsspielplan bei fussball.de: je Mannschaft ihre Spiele des Tages."""
+
+    def __init__(self, spiele, fehler=False, leer=False):
+        self.spiele, self.fehler, self.leer, self.aufrufe = spiele, fehler, leer, []
+
+    def __call__(self, team, datum):
+        self.aufrufe.append((team, datum))
+        if self.fehler:
+            raise RuntimeError("fussball.de nicht erreichbar")
+        if self.leer:
+            return ""
+        return seite(*[tspiel(nr, z, h, g) for nr, z, h, g in self.spiele if team in (h[2], g[2])])
+
+
+def unsere(spiele):
+    return termine(*[tspiel(nr, z, h, g) for nr, z, h, g in spiele if D2 in (h, g)])
+
+
+class Turnierzeiten(unittest.TestCase):
+    jetzt = dt.datetime(2026, 12, 12, 8, 0, tzinfo=Z)
+
+    def test_ganzes_turnier_statt_unserer_spiele(self):
+        k = unsere(TURNIER)
+        self.assertEqual((k[0]["zeit"], k[0]["bis"]), ("10:14", "10:56"))  # nur unsere Spiele
+        holen = TeamHolen(TURNIER)
+        abruf.turnierzeiten_ergaenzen([k], self.jetzt, holen, merker={})
+        self.assertEqual((k[0]["turnier_von"], k[0]["turnier_bis"]), ("10:00", "11:10"))
+        self.assertEqual(len(holen.aufrufe), 3)  # je Gegner ein Abruf
+        self.assertEqual((k[0]["zeit"], k[0]["bis"]), ("10:14", "10:56"))  # unsere Zeiten bleiben
+
+    def test_merker_spart_abrufe(self):
+        k = unsere(TURNIER)
+        holen = TeamHolen(TURNIER)
+        merker = abruf.turnierzeiten_ergaenzen([k], self.jetzt, holen, merker={})
+        k2 = unsere(TURNIER)
+        holen2 = TeamHolen(TURNIER)
+        abruf.turnierzeiten_ergaenzen([k2], self.jetzt + dt.timedelta(hours=2), holen2, merker=merker)
+        self.assertEqual(holen2.aufrufe, [])
+        self.assertEqual(k2[0]["turnier_von"], "10:00")
+        abruf.turnierzeiten_ergaenzen([k2], self.jetzt + dt.timedelta(hours=9), holen2, merker=merker)
+        self.assertEqual(len(holen2.aufrufe), 3)  # nach 8 Stunden neu geholt
+
+    def test_fehler_bleibt_bei_unseren_zeiten(self):
+        k = unsere(TURNIER)
+        abruf.turnierzeiten_ergaenzen([k], self.jetzt, TeamHolen(TURNIER, fehler=True), merker={})
+        self.assertNotIn("turnier_von", k[0])
+        k = unsere(TURNIER)
+        abruf.turnierzeiten_ergaenzen([k], self.jetzt, TeamHolen(TURNIER, leer=True), merker={})
+        self.assertNotIn("turnier_von", k[0])
+
+    def test_anderes_turnier_am_selben_tag_zaehlt_nicht(self):
+        andere = TURNIER + [(7, "18:00", mannschaft(1), mannschaft(9))]
+        k = unsere(TURNIER)
+
+        def holen(team, datum):
+            teile = [tspiel(nr, z, h, g, wettbewerb="Hallen-Kreisturnier" if nr < 7 else "Freundschaftsturnier")
+                     for nr, z, h, g in andere if team in (h[2], g[2])]
+            return seite(*teile)
+        abruf.turnierzeiten_ergaenzen([k], self.jetzt, holen, merker={})
+        self.assertEqual(k[0]["turnier_bis"], "11:10")
+
+    def test_normales_spiel_bleibt_unberuehrt(self):
+        k = termine(spiel("2026-12-12", "15:00", "Herren", "Kreisliga", HERREN_1, fremd()))
+        holen = TeamHolen([])
+        abruf.turnierzeiten_ergaenzen([k], self.jetzt, holen, merker={})
+        self.assertEqual(holen.aufrufe, [])
+        self.assertNotIn("turnier_von", k[0])
+
+    def test_ganzer_lauf_ohne_mannschaftsabruf_in_tests(self):
+        """Ohne team_holen (Tests mit kuenstlichem Abruf) wird nichts bei fussball.de geholt."""
+        with mock.patch.object(abruf, "team_spielplan_html", side_effect=AssertionError("kein Netz im Test")):
+            k = unsere(TURNIER)
+            self.assertTrue(k[0]["turnier"])
