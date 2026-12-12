@@ -57,8 +57,10 @@
     body.hell .karte { background: var(--hell); box-shadow: none; }
     a.karte:hover, a.karte:focus { outline: 3px solid rgba(255,255,255,.7); outline-offset: 0; }
     body.hell a.karte:hover, body.hell a.karte:focus { outline-color: var(--rot); }
-    .zeile1 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; row-gap: 2px; }
-    .tsv-ab { font-size: 13px; color: var(--grau); white-space: nowrap; }
+    .zeile1 { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .zeile1 .zeit { flex: 0 0 auto; white-space: nowrap; }
+    .tsv-ab { font-size: 13px; color: var(--grau); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 4px; flex: 0 0 auto; }
+    .karte.eng .platz { -webkit-line-clamp: 1; }  /* nur wenn 'Erstes Spiel TSV' sonst nicht passt */
     .zeit { font-size: 22px; font-weight: 700; line-height: 1; }
     .zeit small { font-size: 14px; font-weight: 400; color: var(--grau); }
     .liga { font-size: 13px; color: var(--grau); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -96,7 +98,7 @@
       .woche { font-size: 15px; } .woche small { font-size: 13px; }
       .filter button { font-size: 13px; padding: 3px 9px; }
       .karte { width: 188px; padding: 9px 10px; }
-      .zeit { font-size: 20px; } .wir { font-size: 16px; margin-top: 7px; } .gegen { font-size: 14px; margin-top: 5px; }
+      .zeit { font-size: 20px; } .tsv-ab { font-size: 12px; margin-top: 3px; } .wir { font-size: 16px; margin-top: 7px; } .gegen { font-size: 14px; margin-top: 5px; }
       .turnier-logos { flex-wrap: nowrap; overflow: hidden; }
       .turnier-logos > span:nth-child(n+5) { display: none; }
       .platz { font-size: 12px; } /* Stefan 11.12.2026: Ort am Handy zweizeilig statt abgeschnitten, Platz ist da */
@@ -166,17 +168,18 @@
       function karte(t, heute) {
         var faellt = /^(Abgesagt|Verlegt)/.test(t.status || '');
         var vorbei = t.datum < iso(heute) && !faellt;
-        var cls = 'karte' + (faellt ? ' faellt' : '') + (vorbei ? ' vorbei' : '');
+        var cls = 'karte' + (faellt ? ' faellt' : '') + (vorbei ? ' vorbei' : '') + (t.turnier && t.turnier_von && t.zeit && t.zeit !== t.turnier_von ? ' mit-ab' : '');
         // Turnier (Stefan 12.12.2026): Zeit des ganzen Turniers (Anpfiff erstes bis letztes Spiel), darunter unser erstes Spiel.
         // Ohne turnier_von (nicht sicher ermittelt) wie bisher unser erstes und letztes Spiel.
         var tz = t.turnier && t.turnier_von;
-        var zeit = tz ? esc(t.turnier_von) + (t.turnier_bis && t.turnier_bis !== t.turnier_von ? ' <small>bis ' + esc(t.turnier_bis) + '</small>' : ' <small>Uhr</small>')
+        var zeit = tz ? esc(t.turnier_von) + (t.turnier_bis && t.turnier_bis !== t.turnier_von ? '–' + esc(t.turnier_bis) : ' <small>Uhr</small>')
           : t.zeit ? esc(t.zeit) + (t.turnier && t.bis ? ' <small>bis ' + esc(t.bis) + '</small>' : ' <small>Uhr</small>') : '<small>Uhrzeit offen</small>';
-        var tsvAb = tz && t.zeit ? '<span class="tsv-ab">erstes Spiel TSV ' + esc(t.zeit) + '</span>' : '';
+        // Stefan 12.12.: kompakt in derselben Zeile, nur wenn wir nicht gleich das erste Spiel haben
+        var tsvAb = tz && t.zeit && t.zeit !== t.turnier_von ? '<div class="tsv-ab">Erstes Spiel TSV: ' + esc(t.zeit) + ' Uhr</div>' : '';
         var liga = t.wettbewerb || '';
         var h = '';
         if (t.status) h += '<span class="hinweis-k">' + esc(t.status) + '</span>';
-        h += '<div class="zeile1"><span class="zeit">' + zeit + '</span>' + tsvAb + '</div>';
+        h += '<div class="zeile1"><span class="zeit">' + zeit + '</span></div>';
         // Stefan 11.12.2026: keine eigene Zeile mehr fuer Liga/Wettbewerb (wurde zu eng und abgeschnitten).
         // Die Art steht jetzt kurz vor den Gegnern (gegen, Pokal gegen, Test gegen, Turnier), alles Weitere im Tooltip.
         h += '<div class="wir">' + logo(t.logo, 'TSV Großenkneten') + '<span>' + esc(t.mannschaft) + '</span></div>';
@@ -185,7 +188,7 @@
           h += '<div class="gegen"><span class="vs">' + art(t) + '</span><span class="turnier-logos">';
           g.slice(0, max).forEach(function (x) { h += '<span title="' + esc(x.name) + '">' + logo(x.logo, x.name, true) + '</span>'; });
           if (g.length > max) h += '<span class="mehr">+' + (g.length - max) + '</span>';
-          h += '</span></div>';
+          h += '</span></div>' + tsvAb;  // unser erstes Spiel klein unter den Gegnern (freie Flaeche, Karte wird nicht hoeher)
         } else {
           h += '<div class="gegen"><span class="vs">' + art(t) + '</span>' + logo(t.gegner.logo, t.gegner.name) + '<span class="name">' + esc(t.gegner.name) + '</span></div>';
         }
@@ -198,6 +201,18 @@
         }
         return '<div class="' + cls + '" title="' + titel + '">' + h + '</div>';
       }
+
+      // Turnierkarte mit 'Erstes Spiel TSV': Ort nur dann einzeilig, wenn die Karte sonst ueberlaeuft
+      function eng() {
+        var k = spur.querySelectorAll('.karte.mit-ab');
+        for (var i = 0; k.length > i; i++) {
+          k[i].classList.remove('eng');
+          if (k[i].scrollHeight > k[i].clientHeight + 6) k[i].classList.add('eng');
+        }
+      }
+      window.addEventListener('resize', function () { if (spur) eng(); });
+      window.addEventListener('load', function () { if (spur) eng(); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (spur) eng(); });
 
       function zeigen() {
         var heute = new Date();
@@ -240,6 +255,7 @@
         });
         if (offen) html += '</div></div>';
         spur.innerHTML = html;
+        eng();
 
         // In der laufenden Woche bis heute vorspulen (vergangene Tage bleiben links erreichbar)
         spur.scrollLeft = 0;

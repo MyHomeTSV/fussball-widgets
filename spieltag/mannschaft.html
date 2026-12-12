@@ -49,7 +49,7 @@ a.sp:hover,a.sp:focus-visible{background:#fbeaec!important;outline:none}
 .z1{display:flex;align-items:baseline;gap:8px;min-width:0}
 .zeit{font-size:17px;font-weight:700;white-space:nowrap}
 .zeit small{font-weight:400;color:#777;font-size:14px}
-.tsv-ab{font-size:13px;color:#777;white-space:nowrap}
+.tsv-ab{font-size:13px;color:#777;white-space:nowrap;flex:0 0 auto}
 .liga{font-size:14px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .geg{display:flex;align-items:center;gap:8px;min-width:0;font-size:16px;line-height:1.2}
 .vs{font-size:12px;color:#777;text-transform:uppercase;flex:0 0 auto}
@@ -168,9 +168,10 @@ a.sp:hover,a.sp:focus-visible{background:#fbeaec!important;outline:none}
     // Turnier (Stefan 12.12.2026): Zeit des ganzen Turniers (Anpfiff erstes bis letztes Spiel), darunter unser erstes Spiel.
         // Ohne turnier_von (nicht sicher ermittelt) wie bisher unser erstes und letztes Spiel.
         var tz = t.turnier && t.turnier_von;
-        var zeit = tz ? esc(t.turnier_von) + (t.turnier_bis && t.turnier_bis !== t.turnier_von ? ' <small>bis ' + esc(t.turnier_bis) + '</small>' : ' <small>Uhr</small>')
+        var zeit = tz ? esc(t.turnier_von) + (t.turnier_bis && t.turnier_bis !== t.turnier_von ? '–' + esc(t.turnier_bis) : ' <small>Uhr</small>')
           : t.zeit ? esc(t.zeit) + (t.turnier && t.bis ? ' <small>bis ' + esc(t.bis) + '</small>' : ' <small>Uhr</small>') : '<small>Uhrzeit offen</small>';
-        var tsvAb = tz && t.zeit ? '<span class="tsv-ab">erstes Spiel TSV ' + esc(t.zeit) + '</span>' : '';
+        // Stefan 12.12.: kompakt in derselben Zeile, nur wenn wir nicht gleich das erste Spiel haben
+        var tsvAb = tz && t.zeit && t.zeit !== t.turnier_von ? '<span class="tsv-ab">TSV ab ' + esc(t.zeit) + '</span>' : '';
     var liga = (t.wettbewerb || '') + (t.turnier && t.spiele > 1 ? ' · ' + t.spiele + ' Spiele' : '');
     var h = '<div class="dat"><span class="wt">' + WT[d.getDay()] + '</span><span class="tg">' + tt(d) + '</span>' + (rel ? '<span class="rel">' + rel + '</span>' : '') + '</div><div class="mitte">';
     if (t.status) h += '<span class="hinweis">' + esc(t.status) + '</span>';
