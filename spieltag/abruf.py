@@ -418,7 +418,12 @@ def turnierzeit_holen(t, team_holen):
         befund.append(team[:6] + f": {len(spiele)} Spiele " + "; ".join(
             f"{s['datum']} {s['zeit']} [{s['wettbewerb']}] [{s.get('ort', '')[:25]}]" for s in spiele[:2]))
         for s in spiele:
-            if s["datum"] != t["datum"] or s["wettbewerb"] != t.get("wettbewerb") or not s["zeit"]:
+            # Im Spielplan einer Mannschaft fehlt der Wettbewerb oft (leer); dann zaehlen Tag und Halle.
+            if s["datum"] != t["datum"] or not s["zeit"]:
+                continue
+            if s["wettbewerb"] and s["wettbewerb"] != t.get("wettbewerb"):
+                continue
+            if not s["wettbewerb"] and not (t.get("ort") and s.get("ort")):
                 continue
             if t.get("ort") and s.get("ort") and s["ort"] != t["ort"]:
                 continue

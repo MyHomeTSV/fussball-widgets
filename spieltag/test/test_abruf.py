@@ -541,6 +541,17 @@ class Turnierzeiten(unittest.TestCase):
         abruf.turnierzeiten_ergaenzen([k], self.jetzt, holen, merker={})
         self.assertEqual(k[0]["turnier_bis"], "11:10")
 
+    def test_spielplan_ohne_wettbewerb_zaehlt_ueber_tag_und_halle(self):
+        """Im Spielplan einer Mannschaft steht der Wettbewerb bei fussball.de oft nicht (leer)."""
+        k = unsere(TURNIER)
+
+        def holen(team, datum):
+            teile = [tspiel(nr, z, h, g, wettbewerb="") for nr, z, h, g in TURNIER if team in (h[2], g[2])]
+            teile.append(tspiel(99, "17:00", mannschaft(1), mannschaft(8), wettbewerb="", ort="Sportplatz, Woanders"))
+            return seite(*teile).replace(" | D-Junioren | </td>", " | D-Junioren</td>")
+        abruf.turnierzeiten_ergaenzen([k], self.jetzt, holen, merker={})
+        self.assertEqual((k[0]["turnier_von"], k[0]["turnier_bis"]), ("10:00", "11:10"))
+
     def test_normales_spiel_bleibt_unberuehrt(self):
         k = termine(spiel("2026-12-12", "15:00", "Herren", "Kreisliga", HERREN_1, fremd()))
         holen = TeamHolen([])
