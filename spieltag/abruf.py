@@ -42,6 +42,8 @@ SPIELE = os.path.join(ORDNER, "spiele.json")
 STATUS = os.path.join(ORDNER, "status.json")
 JE = os.path.join(ORDNER, "je_mannschaft")
 WEITER = os.path.join(JE, "_weiter.json")
+TURNIERZEITEN = os.path.join(ORDNER, "turnierzeiten.json")
+TURNIER_FRISCH = dt.timedelta(hours=8)  # so lange gilt eine geholte Turnierzeit, dann neu holen
 TABELLEN_LISTE = os.path.join(ORDNER, "..", "tabellen", "mannschaften.json")
 
 KOPF = {
@@ -314,10 +316,10 @@ def termine_bauen(spiele, regeln, art_namen, orte, unbekannt):
         unser = s["heim"] if wir_heim else s["gast"]
         gegner = s["gast"] if wir_heim else s["heim"]
         mannschaft = mannschaft_zuordnen(s["art"], unser["name"], regeln, art_namen, unbekannt, s["wettbewerb"])
-        gegner_info = {"name": gegner["name"], "logo": gegner["verein_id"]}
+        gegner_info = {"name": gegner["name"], "logo": gegner["verein_id"], "team": gegner["team_id"]}
         if wir_heim and wir_gast:  # zwei eigene Mannschaften gegeneinander
             m2 = mannschaft_zuordnen(s["art"], s["gast"]["name"], regeln, art_namen, unbekannt, s["wettbewerb"])
-            gegner_info = {"name": m2["name"], "logo": s["gast"]["verein_id"]}
+            gegner_info = {"name": m2["name"], "logo": s["gast"]["verein_id"], "team": s["gast"]["team_id"]}
         einzel.append({
             "datum": s["datum"], "zeit": s["zeit"], "art": s["art"], "wettbewerb": s["wettbewerb"],
             "mannschaft": mannschaft["name"], "reihenfolge": mannschaft["reihenfolge"],
@@ -370,6 +372,96 @@ def termine_bauen(spiele, regeln, art_namen, orte, unbekannt):
 
     termine.sort(key=lambda t: (t["datum"], t["zeit"] or "99:99", t["reihenfolge"]))
     return termine
+
+
+# ---------------------------------------------------------------- Turnierzeiten (Stefan 12.12.2026)
+# Bei Turnieren zeigt die Kachel die Zeit des ganzen Turniers (erstes bis letztes Spiel, Anpfiff), nicht nur
+# unsere Spiele. fussball.de nennt keine Turnierzeit; der Vereinsspielplan zeigt nur unsere Spiele. Darum holen
+# wir fuer jedes Turnier die Spielplaene aller Gegner an diesem Tag: In einer Turniergruppe spielt jedes Spiel
+# mindestens ein Gegner von uns, zusammen ergeben sie also alle Spiele. Klappt das nicht oder passt es nicht
+# zusammen, bleibt die Kachel bei unseren Zeiten (zeit/bis). Ergebnisse werden TURNIER_FRISCH lang gemerkt.
+
+def team_spielplan_html(team_id, datum):
+    """Spielplan einer (fremden) Mannschaft an einem Tag, als HTML im Aufbau des Vereinsspielplans."""
+    url = (f"{BASIS}/ajax.team.matchplan/-/mime-type/JSON/mode/PAGE/prev-season-allowed/false/team-id/{team_id}"
+           f"/match-type/-1/max/{SEITE}/datum-von/{datum}/datum-bis/{datum}/show-venues/checked/offset/0")
+    antwort, _ = json.JSONDecoder().raw_decode(laden(url, versuche=2).strip())
+    if not antwort.get("success"):
+        raise RuntimeError("fussball.de meldet keinen Erfolg (Mannschaftsspielplan)")
+    return antwort.get("html") or ""
+
+
+def turnier_schluessel(t):
+    return "|".join([t["datum"], t.get("wettbewerb", ""), t.get("ort", ""), t.get("team_id") or t.get("fd_name", "")])
+
+
+def turnierzeit_holen(t, team_holen):
+    """Erstes und letztes Spiel (Anpfiff) des ganzen Turniers, oder None, wenn es nicht sicher passt."""
+    teams = []
+    for g in t.get("gegner") or []:
+        if g.get("team") and g["team"] not in teams:
+            teams.append(g["team"])
+    if not teams:
+        return None
+    gesehen = {}
+    for team in teams:
+        stueck = team_holen(team, t["datum"])
+        if not stueck.strip():
+            continue
+        try:
+            spiele = spiele_lesen(stueck)
+        except RuntimeError:  # z. B. keine Tabelle, wenn die Mannschaft an dem Tag doch nicht spielt
+            continue
+        for s in spiele:
+            if s["datum"] != t["datum"] or s["wettbewerb"] != t.get("wettbewerb") or not s["zeit"]:
+                continue
+            if t.get("ort") and s.get("ort") and s["ort"] != t["ort"]:
+                continue
+            schluessel = s["link"] or (s["zeit"], s["heim"]["name"], s["gast"]["name"])
+            gesehen[schluessel] = s["zeit"]
+    if not gesehen:
+        return None
+    zeiten = sorted(set(gesehen.values()) | {z for z in (t.get("zeit"), t.get("bis")) if z})
+    von, bis = zeiten[0], zeiten[-1]
+    # Plausibel? Unsere Spiele muessen im Turnier liegen, und es muessen mehr Spiele sein als nur unsere.
+    if not (von <= (t.get("zeit") or von) and bis >= (t.get("bis") or t.get("zeit") or bis)):
+        return None
+    if len(gesehen) < (t.get("spiele") or 1):
+        return None
+    return {"von": von, "bis": bis, "spiele": len(gesehen)}
+
+
+def turnierzeiten_ergaenzen(listen, jetzt, team_holen, merker=None):
+    """Traegt turnier_von / turnier_bis (Anpfiff erstes und letztes Spiel) in alle Turnier-Termine ein."""
+    merker = merker if merker is not None else (json_lesen(TURNIERZEITEN) or {})
+    heute = jetzt.date().isoformat()
+    neu = {}
+    for termine in listen:
+        for t in termine:
+            if not t.get("turnier"):
+                continue
+            k = turnier_schluessel(t)
+            alt = merker.get(k) or neu.get(k)
+            frisch = alt and alt.get("geholt") and dt.datetime.fromisoformat(alt["geholt"]) > jetzt - TURNIER_FRISCH
+            if not frisch and k not in neu:
+                try:
+                    ergebnis = turnierzeit_holen(t, team_holen)
+                    alt = dict(ergebnis, geholt=jetzt.isoformat(timespec="minutes")) if ergebnis else \
+                        {"geholt": jetzt.isoformat(timespec="minutes")}
+                    print("Turnier", t["datum"], t.get("mannschaft"), "->",
+                          (ergebnis["von"] + "-" + ergebnis["bis"] + f" ({ergebnis['spiele']} Spiele)") if ergebnis
+                          else "nicht sicher, bleibt bei unseren Zeiten")
+                except Exception as fehler:  # alter Stand bleibt, beim naechsten Lauf neu versuchen
+                    print("HINWEIS: Turnierzeit nicht geholt:", t["datum"], t.get("mannschaft"), fehler)
+            if alt:
+                neu[k] = alt
+            if alt and alt.get("von"):
+                t["turnier_von"], t["turnier_bis"] = alt["von"], alt["bis"]
+            else:
+                t.pop("turnier_von", None)
+                t.pop("turnier_bis", None)
+        termine.sort(key=lambda t: (t["datum"], t.get("turnier_von") or t["zeit"] or "99:99", t.get("reihenfolge", 50)))
+    return {k: v for k, v in neu.items() if k[:10] >= heute}
 
 
 # ---------------------------------------------------------------- Logos
@@ -604,7 +696,10 @@ def mit_speichern(name, holen):
     return h
 
 
-def main(jetzt=None, holen=None):
+def main(jetzt=None, holen=None, team_holen=None):
+    # Turnierzeiten nur im echten Lauf oder wenn ein Test sie ausdruecklich mitgibt
+    if team_holen is None and holen is None:
+        team_holen = team_spielplan_html
     jetzt = jetzt or dt.datetime.now(ZEITZONE)
     holen = holen or spielplan_html
     roh = bool(os.environ.get("SPIELTAG_ROH"))
@@ -637,6 +732,12 @@ def main(jetzt=None, holen=None):
             art_liste[schluessel] = name
         elif schluessel not in liste:
             liste[schluessel] = {"name": name, "team_id": ""}  # ohne Tabelle: Zuordnung ueber den Namen
+
+    if team_holen is not None:
+        try:
+            json_schreiben(TURNIERZEITEN, turnierzeiten_ergaenzen([termine, weiter.get("termine") or []], jetzt, team_holen))
+        except Exception as fehler:  # nie den ganzen Abruf gefaehrden
+            print("HINWEIS: Turnierzeiten uebersprungen:", fehler)
 
     logos = logos_holen(termine + (weiter.get("termine") or []))
     for t in termine + (weiter.get("termine") or []):
