@@ -1,7 +1,7 @@
 {
  "mannschaft": "G-Jugend (U7)",
- "stand": "2026-12-11",
- "bis": "2027-04-02",
+ "stand": "2026-12-12",
+ "bis": "2027-04-03",
  "teams": [
   "U7 I",
   "U7 II"
@@ -16,43 +16,53 @@
    "gegner": [
     {
      "name": "VFL Stenum U 7 I",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "01OROJ7FD0000000VV0AG811VVANPB38"
     },
     {
      "name": "G-Jugend U7 II",
-     "logo": "00ES8GN80K000068VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+     "team": "02UKRGBO7S000000VS5489BRVS0D3BPJ"
     },
     {
      "name": "JSG Delmenhorst U7 I",
-     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I",
+     "team": "027I991R4G000000VS5489B2VVDR0U48"
     },
     {
      "name": "VFL Wittekind-Wildeshausen U7 I",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "0304TCSML0000000VS5489BRVU5SIHJ3"
     },
     {
      "name": "VFL Stenum U7 II",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "0304TEI444000000VS5489BRVU5SIHJ3"
     },
     {
      "name": "SV Achternmeer U7 I",
-     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I",
+     "team": "02IFDI0TF8000000VS5489B1VUG7QVAU"
     },
     {
      "name": "Ahlhorner SV U7 I",
-     "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I",
+     "team": "02PQ6SFI8G000000VS5489B1VU7RM1AE"
     },
     {
      "name": "Bookholzberger TB U7 I",
-     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I",
+     "team": "02SE48GSPS000000VS5489B1VU836J1O"
     },
     {
      "name": "VFL Wittekind-Wildeshausen U7 II",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "030B05NV1O000000VS5489BRVV42QHK6"
     },
     {
      "name": "VFL Stenum U7 III",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "032F99TDH8000000VS5489BRVV1OCL2F"
     }
    ],
    "ort_kennzeichen": {
@@ -76,39 +86,48 @@
    "gegner": [
     {
      "name": "SV Achternmeer U7 I",
-     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I",
+     "team": "02IFDI0TF8000000VS5489B1VUG7QVAU"
     },
     {
      "name": "Bookholzberger TB U7 I",
-     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I",
+     "team": "02SE48GSPS000000VS5489B1VU836J1O"
     },
     {
      "name": "VFL Wittekind-Wildeshausen U7 II",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "030B05NV1O000000VS5489BRVV42QHK6"
     },
     {
      "name": "VFL Stenum U7 III",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "032F99TDH8000000VS5489BRVV1OCL2F"
     },
     {
      "name": "VFL Stenum U 7 I",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "01OROJ7FD0000000VV0AG811VVANPB38"
     },
     {
      "name": "Ahlhorner SV U7 I",
-     "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I",
+     "team": "02PQ6SFI8G000000VS5489B1VU7RM1AE"
     },
     {
      "name": "JSG Delmenhorst U7 I",
-     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I",
+     "team": "027I991R4G000000VS5489B2VVDR0U48"
     },
     {
      "name": "VFL Wittekind-Wildeshausen U7 I",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "0304TCSML0000000VS5489BRVU5SIHJ3"
     },
     {
      "name": "VFL Stenum U7 II",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "0304TEI444000000VS5489BRVU5SIHJ3"
     }
    ],
    "ort_kennzeichen": {

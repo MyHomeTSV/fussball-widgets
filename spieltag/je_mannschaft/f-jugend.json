@@ -1,7 +1,7 @@
 {
  "mannschaft": "F-Jugend (U8 und U9)",
- "stand": "2026-12-11",
- "bis": "2027-04-02",
+ "stand": "2026-12-12",
+ "bis": "2027-04-03",
  "teams": [
   "U9 I",
   "U8 I",
@@ -17,43 +17,53 @@
    "gegner": [
     {
      "name": "SF Wüsting-Altmoorhausen U8 I",
-     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I",
+     "team": "011MIAMP4S000000VTVG0001VTR8C1K7"
     },
     {
      "name": "FC Hude U 8 II",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "02IIBRT3T0000000VS5489B1VSO9MMK0"
     },
     {
      "name": "VfR Wardenburg U8 I",
-     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I",
+     "team": "011MID2B7S000000VTVG0001VTR8C1K7"
     },
     {
      "name": "TuS Heidkrug U8 II",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "02ENC4MU0S000000VS5489B1VU24SJ9U"
     },
     {
      "name": "Bookholzberger TB U8 I",
-     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I",
+     "team": "02PUBK6G28000000VS5489B2VSE05932"
     },
     {
      "name": "SV Achternmeer U8 I",
-     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I",
+     "team": "027IHIGVJC000000VS5489B1VUA37ON8"
     },
     {
      "name": "FC Hude U8 I",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "011MICR9JO000000VTVG0001VTR8C1K7"
     },
     {
      "name": "TuS Heidkrug U8 III",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "02ID3I7ENS000000VS5489B2VU2I8R4H"
     },
     {
      "name": "TuS Heidkrug U8 I",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "01OT82ND28000000VV0AG80NVT74RFIN"
     },
     {
      "name": "F-Jugend U8 I",
-     "logo": "00ES8GN80K000068VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+     "team": "02UK7DT85K000000VS5489BRVS0D3BPJ"
     }
    ],
    "ort_kennzeichen": {
@@ -77,39 +87,48 @@
    "gegner": [
     {
      "name": "SV Achternmeer U8 I",
-     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I",
+     "team": "027IHIGVJC000000VS5489B1VUA37ON8"
     },
     {
      "name": "FC Hude U8 I",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "011MICR9JO000000VTVG0001VTR8C1K7"
     },
     {
      "name": "TuS Heidkrug U8 III",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "02ID3I7ENS000000VS5489B2VU2I8R4H"
     },
     {
      "name": "TuS Heidkrug U8 I",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "01OT82ND28000000VV0AG80NVT74RFIN"
     },
     {
      "name": "Bookholzberger TB U8 I",
-     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I",
+     "team": "02PUBK6G28000000VS5489B2VSE05932"
     },
     {
      "name": "SF Wüsting-Altmoorhausen U8 I",
-     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I",
+     "team": "011MIAMP4S000000VTVG0001VTR8C1K7"
     },
     {
      "name": "FC Hude U 8 II",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "02IIBRT3T0000000VS5489B1VSO9MMK0"
     },
     {
      "name": "VfR Wardenburg U8 I",
-     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I",
+     "team": "011MID2B7S000000VTVG0001VTR8C1K7"
     },
     {
      "name": "TuS Heidkrug U8 II",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "02ENC4MU0S000000VS5489B1VU24SJ9U"
     }
    ],
    "ort_kennzeichen": {
@@ -133,35 +152,43 @@
    "gegner": [
     {
      "name": "TSV Ganderkesee U9 I",
-     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I",
+     "team": "011MIBG0QC000000VTVG0001VTR8C1K7"
     },
     {
      "name": "SG DHI Harpstedt U9 I",
-     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I",
+     "team": "02UJV49SD4000000VS5489BSVT9QHLL0"
     },
     {
      "name": "TV Dötlingen U9 III",
-     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I",
+     "team": "032ACIL14K000000VS5489BRVV1OCL2F"
     },
     {
      "name": "TV Dötlingen U9 I",
-     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I",
+     "team": "02MG4GU3VS000000VS5489B2VSMMET75"
     },
     {
      "name": "FC Hude U9 II",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "02IIBS57J0000000VS5489B1VSO9MMK0"
     },
     {
      "name": "TSV Ganderkesee U9 II",
-     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I",
+     "team": "02UJV3J80S000000VS5489BSVT9QHLL0"
     },
     {
      "name": "TV Dötlingen U9 II",
-     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I",
+     "team": "032ACIIKEC000000VS5489BRVV1OCL2F"
     },
     {
      "name": "TUS Hasbergen U9 I",
-     "logo": "00ES8GN7U4000047VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000047VV0AG08LVUPGND5I",
+     "team": "011MIAHPF8000000VTVG0001VTR8C1K7"
     }
    ],
    "ort_kennzeichen": {

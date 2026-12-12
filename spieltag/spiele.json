@@ -15,23 +15,28 @@
    "gegner": [
     {
      "name": "FC Hude U13 I",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "02N6QFI02K000000VS5489B1VULPJ8NH"
     },
     {
      "name": "Ahlhorner SV",
-     "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I",
+     "team": "0328HTCJNO000000VS5489BSVSDJK3VH"
     },
     {
      "name": "JFV Delmenhorst U13",
-     "logo": "02B0SQBA5K000000VS5489B5VVH98KVI"
+     "logo": "02B0SQBA5K000000VS5489B5VVH98KVI",
+     "team": "02N6FMR8H4000000VS5489B1VULPJ8NH"
     },
     {
      "name": "JSG Delmenhorst U13 II",
-     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I",
+     "team": "02QSIROH50000000VS5489B1VUTHSI7G"
     },
     {
      "name": "TV Jahn Delmenhorst U13",
-     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I",
+     "team": "02N4T86RG4000000VS5489B1VULPJ8NH"
     }
    ],
    "ort_kennzeichen": {
@@ -58,19 +63,23 @@
    "gegner": [
     {
      "name": "SV GW Kleinenkneten",
-     "logo": "00ES8GN80K000067VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000067VV0AG08LVUPGND5I",
+     "team": "02N4E2R7C0000000VS5489B1VULPJ8NH"
     },
     {
      "name": "TUS Hasbergen U13",
-     "logo": "00ES8GN7U4000047VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000047VV0AG08LVUPGND5I",
+     "team": "032FB3G12C000000VS5489BRVV1OCL2F"
     },
     {
      "name": "TV Munderloh U13",
-     "logo": "00ES8GN80K00006HVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006HVV0AG08LVUPGND5I",
+     "team": "02QSFM95MC000000VS5489B1VUTHSI7G"
     },
     {
      "name": "TSV Ganderkesee U13 II",
-     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I",
+     "team": "02N48MR3CC000000VS5489B2VTUPOD5G"
     }
    ],
    "ort_kennzeichen": {
@@ -97,19 +106,23 @@
    "gegner": [
     {
      "name": "FC Hude U11 V",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "02UI9ADV6K000000VS5489BRVT3080BC"
     },
     {
      "name": "FC Huntlosen U11",
-     "logo": "00ES8GN80K00006FVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006FVV0AG08LVUPGND5I",
+     "team": "02UFC37RPO000000VS5489BRVU8PIU17"
     },
     {
      "name": "TV Jahn Delmenhorst U11 III",
-     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I",
+     "team": "02N4T5INTK000000VS5489B1VULPJ8NH"
     },
     {
      "name": "TUS Heidkrug U11 III",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "0328GJUU4K000000VS5489BRVTU7OFBD"
     }
    ],
    "ort_kennzeichen": {
@@ -136,23 +149,28 @@
    "gegner": [
     {
      "name": "TSV Ganderkesee I",
-     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I",
+     "team": "02N48MBA08000000VS5489B2VTUPOD5G"
     },
     {
      "name": "SG DHI Harpstedt",
-     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I",
+     "team": "02N300EAG4000000VS5489B2VTUPOD5G"
     },
     {
      "name": "JFV Delmenhorst II",
-     "logo": "02B0SQBA5K000000VS5489B5VVH98KVI"
+     "logo": "02B0SQBA5K000000VS5489B5VVH98KVI",
+     "team": "02UHLI5TE0000000VS5489BSVTV6I2DB"
     },
     {
      "name": "JSG Stenum/Bookholzberg U19 I",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "02UGP67764000000VS5489BRVU8PIU17"
     },
     {
      "name": "TV Jahn Delmenhorst I",
-     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I",
+     "team": "02N4DJL7HS000000VS5489B2VTUPOD5G"
     }
    ],
    "ort_kennzeichen": {
@@ -179,19 +197,23 @@
    "gegner": [
     {
      "name": "SV Atlas Delmenhorst II",
-     "logo": "01DBP4HPIG000000VV0AG811VS3T747R"
+     "logo": "01DBP4HPIG000000VV0AG811VS3T747R",
+     "team": "02UGNQU5E0000000VS5489BSVS7PO6K9"
     },
     {
      "name": "SG DHI Harpstedt 2",
-     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I",
+     "team": "0322NH3FNK000000VS5489BSVUFGIR4E"
     },
     {
      "name": "VFL Wittekind-Wildeshausen III",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "02N5ODSQDK000000VS5489B2VTUPOD5G"
     },
     {
      "name": "JSG Wardenburg II",
-     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I",
+     "team": "0326GEAIEK000000VS5489BSVSDJK3VH"
     }
    ],
    "ort_kennzeichen": {
@@ -218,19 +240,23 @@
    "gegner": [
     {
      "name": "TUS Hasbergen",
-     "logo": "00ES8GN7U4000047VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000047VV0AG08LVUPGND5I",
+     "team": "02QQB4T1UO000000VS5489B1VUTHSI7G"
     },
     {
      "name": "SG DHI Harpstedt",
-     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I",
+     "team": "02N68JRQH8000000VS5489B2VTUPOD5G"
     },
     {
      "name": "JSG Delmenhorst U15 II",
-     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I",
+     "team": "0325LIHIT8000000VS5489BRVUOK2ECN"
     },
     {
      "name": "JSG Wardenburg U15 III",
-     "logo": "00ES8GN80K00006KVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006KVV0AG08LVUPGND5I",
+     "team": "02UCT88LBK000000VS5489BRVTRSB17S"
     }
    ],
    "ort_kennzeichen": {
@@ -257,23 +283,28 @@
    "gegner": [
     {
      "name": "SV Atlas Delmenhorst",
-     "logo": "01DBP4HPIG000000VV0AG811VS3T747R"
+     "logo": "01DBP4HPIG000000VV0AG811VS3T747R",
+     "team": "02UGNQSK60000000VS5489BSVS7PO6K9"
     },
     {
      "name": "JFV Delmenhorst U15 II",
-     "logo": "02B0SQBA5K000000VS5489B5VVH98KVI"
+     "logo": "02B0SQBA5K000000VS5489B5VVH98KVI",
+     "team": "02N6BGS4UK000000VS5489B1VULPJ8NH"
     },
     {
      "name": "TUS Heidkrug U15",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "02N6FVP8OO000000VS5489B2VTUPOD5G"
     },
     {
      "name": "JSG Stenum/Bookholzberg U15 II",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "02QNDUJ4H8000000VS5489B1VUTHSI7G"
     },
     {
      "name": "VFL Wittekind-Wildeshausen I",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "02KNATODRO000000VS5489B2VS8ADNCV"
     }
    ],
    "ort_kennzeichen": {
@@ -300,23 +331,28 @@
    "gegner": [
     {
      "name": "JSG Hude/Wüsting III",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "0326J6584S000000VS5489BRVTU7OFBD"
     },
     {
      "name": "JSG Stenum/Bookholzberg U15 IV",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "02QP9H0E2G000000VS5489B2VUEKSRPC"
     },
     {
      "name": "JSG Delmenhorst U15 IV",
-     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I",
+     "team": "0325LISMC4000000VS5489BRVUOK2ECN"
     },
     {
      "name": "JSG Stenum/Bookholzberg U15 I",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "02N2QKMNLK000000VS5489B1VVK24Q8V"
     },
     {
      "name": "VFL Wittekind-Wildeshausen II",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "02N5ODMIQ4000000VS5489B2VTUPOD5G"
     }
    ],
    "ort_kennzeichen": {
@@ -343,27 +379,33 @@
    "gegner": [
     {
      "name": "VFL Wittekind-Wildeshausen",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "032S67L064000000VS5489BSVS0SSQFQ"
     },
     {
      "name": "Harpstedter TB",
-     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I",
+     "team": "032S66EHC4000000VS5489BSVS0SSQFQ"
     },
     {
      "name": "TSV Ganderkesee",
-     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I",
+     "team": "032S676528000000VS5489BSVS0SSQFQ"
     },
     {
      "name": "TV Jahn Delmenhorst",
-     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I",
+     "team": "032S67EUK4000000VS5489BSVS0SSQFQ"
     },
     {
      "name": "SV Hicretspor Delmenhorst",
-     "logo": "00ES8GN7U4000044VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000044VV0AG08LVUPGND5I",
+     "team": "032S66I9CK000000VS5489BSVS0SSQFQ"
     },
     {
      "name": "Delmenhorster TB",
-     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I",
+     "team": "032S5MN7PG000000VS5489BSVS0SSQFQ"
     }
    ],
    "ort_kennzeichen": {

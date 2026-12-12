@@ -1,7 +1,7 @@
 {
  "mannschaft": "1. C-Jugend U15",
- "stand": "2026-12-11",
- "bis": "2027-04-02",
+ "stand": "2026-12-12",
+ "bis": "2027-04-03",
  "termine": [
   {
    "datum": "2026-12-19",
@@ -12,23 +12,28 @@
    "gegner": [
     {
      "name": "SV Atlas Delmenhorst",
-     "logo": "01DBP4HPIG000000VV0AG811VS3T747R"
+     "logo": "01DBP4HPIG000000VV0AG811VS3T747R",
+     "team": "02UGNQSK60000000VS5489BSVS7PO6K9"
     },
     {
      "name": "JFV Delmenhorst U15 II",
-     "logo": "02B0SQBA5K000000VS5489B5VVH98KVI"
+     "logo": "02B0SQBA5K000000VS5489B5VVH98KVI",
+     "team": "02N6BGS4UK000000VS5489B1VULPJ8NH"
     },
     {
      "name": "TUS Heidkrug U15",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "02N6FVP8OO000000VS5489B2VTUPOD5G"
     },
     {
      "name": "JSG Stenum/Bookholzberg U15 II",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "02QNDUJ4H8000000VS5489B1VUTHSI7G"
     },
     {
      "name": "VFL Wittekind-Wildeshausen I",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "02KNATODRO000000VS5489B2VS8ADNCV"
     }
    ],
    "ort_kennzeichen": {
