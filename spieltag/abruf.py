@@ -404,14 +404,19 @@ def turnierzeit_holen(t, team_holen):
     if not teams:
         return None
     gesehen = {}
+    befund = []  # fuer das Protokoll, falls es nicht passt
     for team in teams:
         stueck = team_holen(team, t["datum"])
         if not stueck.strip():
+            befund.append(team[:6] + ": leer")
             continue
         try:
             spiele = spiele_lesen(stueck)
-        except RuntimeError:  # z. B. keine Tabelle, wenn die Mannschaft an dem Tag doch nicht spielt
+        except RuntimeError as fehler:  # z. B. keine Tabelle, wenn die Mannschaft an dem Tag doch nicht spielt
+            befund.append(team[:6] + ": " + str(fehler)[:60] + " | " + re.sub(r"\s+", " ", stueck)[:300])
             continue
+        befund.append(team[:6] + f": {len(spiele)} Spiele " + "; ".join(
+            f"{s['datum']} {s['zeit']} [{s['wettbewerb']}] [{s.get('ort', '')[:25]}]" for s in spiele[:2]))
         for s in spiele:
             if s["datum"] != t["datum"] or s["wettbewerb"] != t.get("wettbewerb") or not s["zeit"]:
                 continue
@@ -420,6 +425,7 @@ def turnierzeit_holen(t, team_holen):
             schluessel = s["link"] or (s["zeit"], s["heim"]["name"], s["gast"]["name"])
             gesehen[schluessel] = s["zeit"]
     if not gesehen:
+        print("  Befund:", " || ".join(befund)[:1500])
         return None
     zeiten = sorted(set(gesehen.values()) | {z for z in (t.get("zeit"), t.get("bis")) if z})
     von, bis = zeiten[0], zeiten[-1]
@@ -427,6 +433,7 @@ def turnierzeit_holen(t, team_holen):
     if not (von <= (t.get("zeit") or von) and bis >= (t.get("bis") or t.get("zeit") or bis)):
         return None
     if len(gesehen) < (t.get("spiele") or 1):
+        print("  Befund: zu wenige Spiele", len(gesehen), zeiten)
         return None
     return {"von": von, "bis": bis, "spiele": len(gesehen)}
 
