@@ -75,6 +75,8 @@
    "turnier": true,
    "spiele": 10,
    "bis": "12:34",
+   "turnier_von": "10:01",
+   "turnier_bis": "12:43",
    "team": "U7 I"
   },
   {
@@ -140,6 +142,8 @@
    "turnier": true,
    "spiele": 9,
    "bis": "12:34",
+   "turnier_von": "10:01",
+   "turnier_bis": "12:43",
    "team": "U7 II"
   }
  ],

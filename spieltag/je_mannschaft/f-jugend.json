@@ -76,6 +76,8 @@
    "turnier": true,
    "spiele": 10,
    "bis": "12:34",
+   "turnier_von": "10:01",
+   "turnier_bis": "12:43",
    "team": "U8 II"
   },
   {
@@ -141,6 +143,8 @@
    "turnier": true,
    "spiele": 9,
    "bis": "12:16",
+   "turnier_von": "10:01",
+   "turnier_bis": "12:43",
    "team": "U8 I"
   },
   {
@@ -201,6 +205,8 @@
    "turnier": true,
    "spiele": 8,
    "bis": "12:25",
+   "turnier_von": "10:01",
+   "turnier_bis": "12:34",
    "team": "U9 I"
   }
  ],

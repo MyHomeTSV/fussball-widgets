@@ -5,6 +5,76 @@
  "termine": [
   {
    "datum": "2027-01-17",
+   "zeit": "10:10",
+   "art": "F-Junioren",
+   "wettbewerb": "Kreisturnier",
+   "mannschaft": "F-Jugend U8 I",
+   "reihenfolge": 20,
+   "fd_name": "TSV Grossenkneten U8 I",
+   "team_id": "02UK7DT85K000000VS5489BRVS0D3BPJ",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "SV Achternmeer U8 I",
+     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I",
+     "team": "027IHIGVJC000000VS5489B1VUA37ON8"
+    },
+    {
+     "name": "FC Hude U8 I",
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "011MICR9JO000000VTVG0001VTR8C1K7"
+    },
+    {
+     "name": "TuS Heidkrug U8 III",
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "02ID3I7ENS000000VS5489B2VU2I8R4H"
+    },
+    {
+     "name": "TuS Heidkrug U8 I",
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "01OT82ND28000000VV0AG80NVT74RFIN"
+    },
+    {
+     "name": "Bookholzberger TB U8 I",
+     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I",
+     "team": "02PUBK6G28000000VS5489B2VSE05932"
+    },
+    {
+     "name": "SF Wüsting-Altmoorhausen U8 I",
+     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I",
+     "team": "011MIAMP4S000000VTVG0001VTR8C1K7"
+    },
+    {
+     "name": "FC Hude U 8 II",
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "02IIBRT3T0000000VS5489B1VSO9MMK0"
+    },
+    {
+     "name": "VfR Wardenburg U8 I",
+     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I",
+     "team": "011MID2B7S000000VTVG0001VTR8C1K7"
+    },
+    {
+     "name": "TuS Heidkrug U8 II",
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "02ENC4MU0S000000VS5489B1VU24SJ9U"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heimspiel"
+   },
+   "ort": "",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/sv-achternmeer-u8-i-tsv-grossenkneten-u8-i/-/spiel/032TL6S610000000VS5489BTVV1E3JJR",
+   "turnier": true,
+   "spiele": 9,
+   "bis": "12:16",
+   "turnier_von": "10:01",
+   "turnier_bis": "12:43"
+  },
+  {
+   "datum": "2027-01-17",
    "zeit": "10:01",
    "art": "F-Junioren",
    "wettbewerb": "Kreisturnier",
@@ -74,75 +144,9 @@
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-u8-ii-sf-wuesting-altmoorhausen-u8-i/-/spiel/032TL6S60G000000VS5489BTVV1E3JJR",
    "turnier": true,
    "spiele": 10,
-   "bis": "12:34"
-  },
-  {
-   "datum": "2027-01-17",
-   "zeit": "10:10",
-   "art": "F-Junioren",
-   "wettbewerb": "Kreisturnier",
-   "mannschaft": "F-Jugend U8 I",
-   "reihenfolge": 20,
-   "fd_name": "TSV Grossenkneten U8 I",
-   "team_id": "02UK7DT85K000000VS5489BRVS0D3BPJ",
-   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
-   "gegner": [
-    {
-     "name": "SV Achternmeer U8 I",
-     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I",
-     "team": "027IHIGVJC000000VS5489B1VUA37ON8"
-    },
-    {
-     "name": "FC Hude U8 I",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
-     "team": "011MICR9JO000000VTVG0001VTR8C1K7"
-    },
-    {
-     "name": "TuS Heidkrug U8 III",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
-     "team": "02ID3I7ENS000000VS5489B2VU2I8R4H"
-    },
-    {
-     "name": "TuS Heidkrug U8 I",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
-     "team": "01OT82ND28000000VV0AG80NVT74RFIN"
-    },
-    {
-     "name": "Bookholzberger TB U8 I",
-     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I",
-     "team": "02PUBK6G28000000VS5489B2VSE05932"
-    },
-    {
-     "name": "SF Wüsting-Altmoorhausen U8 I",
-     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I",
-     "team": "011MIAMP4S000000VTVG0001VTR8C1K7"
-    },
-    {
-     "name": "FC Hude U 8 II",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
-     "team": "02IIBRT3T0000000VS5489B1VSO9MMK0"
-    },
-    {
-     "name": "VfR Wardenburg U8 I",
-     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I",
-     "team": "011MID2B7S000000VTVG0001VTR8C1K7"
-    },
-    {
-     "name": "TuS Heidkrug U8 II",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
-     "team": "02ENC4MU0S000000VS5489B1VU24SJ9U"
-    }
-   ],
-   "ort_kennzeichen": {
-    "heim": true,
-    "text": "Heimspiel"
-   },
-   "ort": "",
-   "status": "",
-   "link": "https://www.fussball.de/spiel/sv-achternmeer-u8-i-tsv-grossenkneten-u8-i/-/spiel/032TL6S610000000VS5489BTVV1E3JJR",
-   "turnier": true,
-   "spiele": 9,
-   "bis": "12:16"
+   "bis": "12:34",
+   "turnier_von": "10:01",
+   "turnier_bis": "12:43"
   },
   {
    "datum": "2027-01-23",
@@ -215,7 +219,9 @@
    "link": "https://www.fussball.de/spiel/vfl-stenum-u-7-i-tsv-grossenkneten-u7-i/-/spiel/032TLI9O20000000VS5489BTVV1E3JJR",
    "turnier": true,
    "spiele": 10,
-   "bis": "12:34"
+   "bis": "12:34",
+   "turnier_von": "10:01",
+   "turnier_bis": "12:43"
   },
   {
    "datum": "2027-01-23",
@@ -283,7 +289,9 @@
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-u7-ii-sv-achternmeer-u7-i/-/spiel/032TLI9O2G000000VS5489BTVV1E3JJR",
    "turnier": true,
    "spiele": 9,
-   "bis": "12:34"
+   "bis": "12:34",
+   "turnier_von": "10:01",
+   "turnier_bis": "12:43"
   },
   {
    "datum": "2027-01-24",
@@ -346,7 +354,9 @@
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-u9-i-tsv-ganderkesee-u9-i/-/spiel/032TLV00A4000000VS5489BTVV1E3JJR",
    "turnier": true,
    "spiele": 8,
-   "bis": "12:25"
+   "bis": "12:25",
+   "turnier_von": "10:01",
+   "turnier_bis": "12:34"
   },
   {
    "datum": "2027-01-31",
