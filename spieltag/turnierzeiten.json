@@ -53,16 +53,16 @@
   "spiele": 21,
   "geholt": "2026-12-12T10:53+01:00"
  },
- "2027-01-17|Kreisturnier||02UK7DR53C000000VS5489BRVS0D3BPJ": {
-  "von": "10:01",
-  "bis": "12:43",
-  "spiele": 55,
-  "geholt": "2026-12-12T10:53+01:00"
- },
  "2027-01-17|Kreisturnier||02UK7DT85K000000VS5489BRVS0D3BPJ": {
   "von": "10:01",
   "bis": "12:43",
   "spiele": 54,
+  "geholt": "2026-12-12T10:53+01:00"
+ },
+ "2027-01-17|Kreisturnier||02UK7DR53C000000VS5489BRVS0D3BPJ": {
+  "von": "10:01",
+  "bis": "12:43",
+  "spiele": 55,
   "geholt": "2026-12-12T10:53+01:00"
  },
  "2027-01-23|Kreisturnier||02SE4B7E9G000000VS5489B1VU836J1O": {
