@@ -419,11 +419,11 @@ def turnierzeit_holen(t, team_holen):
             f"{s['datum']} {s['zeit']} [{s['wettbewerb']}] [{s.get('ort', '')[:25]}]" for s in spiele[:2]))
         for s in spiele:
             # Im Spielplan einer Mannschaft fehlt der Wettbewerb oft (leer); dann zaehlen Tag und Halle.
+            # Steht noch keine Halle fest (Kinderturniere weit voraus), zaehlt der Tag: ein Gegner spielt
+            # an einem Tag nur ein Turnier; die Pruefung unten faengt Ausreisser ab.
             if s["datum"] != t["datum"] or not s["zeit"]:
                 continue
             if s["wettbewerb"] and s["wettbewerb"] != t.get("wettbewerb"):
-                continue
-            if not s["wettbewerb"] and not (t.get("ort") and s.get("ort")):
                 continue
             if t.get("ort") and s.get("ort") and s["ort"] != t["ort"]:
                 continue
