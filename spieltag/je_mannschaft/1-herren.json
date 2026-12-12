@@ -50,7 +50,9 @@
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-vfl-wittekind-wildeshausen/-/spiel/032S68JTB8000000VS5489BTVSC8UI28",
    "turnier": true,
    "spiele": 6,
-   "bis": "19:00"
+   "bis": "19:00",
+   "turnier_von": "16:00",
+   "turnier_bis": "20:00"
   },
   {
    "datum": "2027-01-31",

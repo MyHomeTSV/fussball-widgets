@@ -40,7 +40,9 @@
    "link": "https://www.fussball.de/spiel/sv-gw-kleinenkneten-jsg-grossenkneten-u13-3/-/spiel/032PS7AILK000000VS5489BTVSIO88SN",
    "turnier": true,
    "spiele": 4,
-   "bis": "17:33"
+   "bis": "17:33",
+   "turnier_von": "15:00",
+   "turnier_bis": "17:33"
   }
  ],
  "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."

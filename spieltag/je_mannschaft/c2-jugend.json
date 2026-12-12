@@ -45,7 +45,9 @@
    "link": "https://www.fussball.de/spiel/jsg-grossenkneten-ii-jsg-hude-wuesting-iii/-/spiel/032V2GDLNK000000VS5489BTVVR6862L",
    "turnier": true,
    "spiele": 5,
-   "bis": "18:16"
+   "bis": "18:16",
+   "turnier_von": "15:00",
+   "turnier_bis": "18:16"
   }
  ],
  "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
