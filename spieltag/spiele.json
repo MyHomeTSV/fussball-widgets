@@ -48,7 +48,9 @@
    "link": "https://www.fussball.de/spiel/fc-hude-u13-i-jsg-grossenkneten-u13-2/-/spiel/032PS6USIG000000VS5489BTVSIO88SN",
    "turnier": true,
    "spiele": 5,
-   "bis": "12:48"
+   "bis": "12:48",
+   "turnier_von": "10:00",
+   "turnier_bis": "13:16"
   },
   {
    "datum": "2026-12-12",
@@ -91,7 +93,9 @@
    "link": "https://www.fussball.de/spiel/sv-gw-kleinenkneten-jsg-grossenkneten-u13-3/-/spiel/032PS7AILK000000VS5489BTVSIO88SN",
    "turnier": true,
    "spiele": 4,
-   "bis": "17:33"
+   "bis": "17:33",
+   "turnier_von": "15:00",
+   "turnier_bis": "17:33"
   },
   {
    "datum": "2026-12-13",
@@ -134,7 +138,9 @@
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-u11-i-fc-hude-u11-v/-/spiel/032SRHVAM4000000VS5489BTVV1E3JJR",
    "turnier": true,
    "spiele": 4,
-   "bis": "12:16"
+   "bis": "12:16",
+   "turnier_von": "10:00",
+   "turnier_bis": "12:33"
   },
   {
    "datum": "2026-12-13",
@@ -182,7 +188,9 @@
    "link": "https://www.fussball.de/spiel/jsg-grossenkneten-tsv-ganderkesee-i/-/spiel/032O9PG1H0000000VS5489BUVT7T9F23",
    "turnier": true,
    "spiele": 5,
-   "bis": "17:18"
+   "bis": "17:18",
+   "turnier_von": "14:30",
+   "turnier_bis": "17:46"
   },
   {
    "datum": "2026-12-13",
@@ -225,7 +233,9 @@
    "link": "https://www.fussball.de/spiel/sv-atlas-delmenhorst-ii-jsg-grossenkneten-iv/-/spiel/032U5D31AC000000VS5489BTVV1E3JJR",
    "turnier": true,
    "spiele": 4,
-   "bis": "17:33"
+   "bis": "17:33",
+   "turnier_von": "15:00",
+   "turnier_bis": "17:33"
   },
   {
    "datum": "2026-12-19",
@@ -268,7 +278,9 @@
    "link": "https://www.fussball.de/spiel/jsg-grossenkneten-iii-tus-hasbergen/-/spiel/032V2JEPS8000000VS5489BTVVR6862L",
    "turnier": true,
    "spiele": 4,
-   "bis": "10:59"
+   "bis": "10:59",
+   "turnier_von": "09:00",
+   "turnier_bis": "11:33"
   },
   {
    "datum": "2026-12-19",
@@ -316,7 +328,9 @@
    "link": "https://www.fussball.de/spiel/sv-atlas-delmenhorst-jsg-grossenkneten-i/-/spiel/032V2EELQK000000VS5489BTVVR6862L",
    "turnier": true,
    "spiele": 5,
-   "bis": "12:48"
+   "bis": "12:48",
+   "turnier_von": "10:00",
+   "turnier_bis": "13:16"
   },
   {
    "datum": "2026-12-19",
@@ -364,7 +378,9 @@
    "link": "https://www.fussball.de/spiel/jsg-grossenkneten-ii-jsg-hude-wuesting-iii/-/spiel/032V2GDLNK000000VS5489BTVVR6862L",
    "turnier": true,
    "spiele": 5,
-   "bis": "18:16"
+   "bis": "18:16",
+   "turnier_von": "15:00",
+   "turnier_bis": "18:16"
   },
   {
    "datum": "2027-01-09",
@@ -417,7 +433,9 @@
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-vfl-wittekind-wildeshausen/-/spiel/032S68JTB8000000VS5489BTVSC8UI28",
    "turnier": true,
    "spiele": 6,
-   "bis": "19:00"
+   "bis": "19:00",
+   "turnier_von": "16:00",
+   "turnier_bis": "20:00"
   }
  ]
 }

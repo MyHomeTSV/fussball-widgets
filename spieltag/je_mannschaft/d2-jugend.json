@@ -45,7 +45,9 @@
    "link": "https://www.fussball.de/spiel/fc-hude-u13-i-jsg-grossenkneten-u13-2/-/spiel/032PS6USIG000000VS5489BTVSIO88SN",
    "turnier": true,
    "spiele": 5,
-   "bis": "12:48"
+   "bis": "12:48",
+   "turnier_von": "10:00",
+   "turnier_bis": "13:16"
   }
  ],
  "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."

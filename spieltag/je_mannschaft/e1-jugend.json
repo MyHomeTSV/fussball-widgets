@@ -40,7 +40,9 @@
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-u11-i-fc-hude-u11-v/-/spiel/032SRHVAM4000000VS5489BTVV1E3JJR",
    "turnier": true,
    "spiele": 4,
-   "bis": "12:16"
+   "bis": "12:16",
+   "turnier_von": "10:00",
+   "turnier_bis": "12:33"
   }
  ],
  "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
