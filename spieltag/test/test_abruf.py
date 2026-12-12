@@ -552,6 +552,15 @@ class Turnierzeiten(unittest.TestCase):
         abruf.turnierzeiten_ergaenzen([k], self.jetzt, holen, merker={})
         self.assertEqual((k[0]["turnier_von"], k[0]["turnier_bis"]), ("10:00", "11:10"))
 
+    def test_ohne_halle_zaehlt_der_tag(self):
+        """Kinderturniere weit voraus: noch keine Halle eingetragen, kein Wettbewerb im Spielplan der Gegner."""
+        k = termine(*[tspiel(nr, z, h, g, ort="") for nr, z, h, g in TURNIER if D2 in (h, g)])
+
+        def holen(team, datum):
+            return seite(*[tspiel(nr, z, h, g, wettbewerb="", ort="") for nr, z, h, g in TURNIER if team in (h[2], g[2])])
+        abruf.turnierzeiten_ergaenzen([k], self.jetzt, holen, merker={})
+        self.assertEqual((k[0]["turnier_von"], k[0]["turnier_bis"]), ("10:00", "11:10"))
+
     def test_normales_spiel_bleibt_unberuehrt(self):
         k = termine(spiel("2026-12-12", "15:00", "Herren", "Kreisliga", HERREN_1, fremd()))
         holen = TeamHolen([])
