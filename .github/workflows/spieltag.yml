@@ -74,7 +74,24 @@ jobs:
           fi
           git commit -m "$text"
           for versuch in 1 2 3; do
-            git pull --rebase --quiet && git push && exit 0
+            if git pull --rebase --quiet; then
+              git push && exit 0
+            else
+              # Konflikt: auf main liegt inzwischen ein neuerer Stand derselben Dateien
+              # (z. B. turnierzeiten.json aus einer Code-Aenderung). Eigenen Commit verwerfen,
+              # auf den neuesten Stand setzen und dort noch einmal abrufen und speichern.
+              echo "Konflikt beim Zusammenfuehren - neu aufsetzen und noch einmal abrufen."
+              git rebase --abort 2>/dev/null || true
+              git fetch --quiet origin main
+              git reset --hard --quiet origin/main
+              python3 spieltag/abruf.py
+              git add spieltag
+              if git diff --cached --quiet; then
+                echo "Nach dem Neuaufsetzen nichts Neues."
+                exit 0
+              fi
+              git commit -m "$text"
+            fi
             sleep 10
           done
           exit 1
