@@ -1,7 +1,7 @@
 {
  "mannschaft": "2. Herren",
- "stand": "2026-12-11",
- "bis": "2027-04-02",
+ "stand": "2026-12-12",
+ "bis": "2027-04-03",
  "termine": [
   {
    "datum": "2027-02-06",
@@ -11,7 +11,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "SG TuS Frisia Goldenstedt II / Fortuna Einen",
-    "logo": "00ES8GN81S00002LVV0AG08LVUPGND5I"
+    "logo": "00ES8GN81S00002LVV0AG08LVUPGND5I",
+    "team": "011MIA7C3O000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -30,7 +31,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "SV Bethen II",
-    "logo": "00ES8GN7U4000028VV0AG08LVUPGND5I"
+    "logo": "00ES8GN7U4000028VV0AG08LVUPGND5I",
+    "team": "011MIB9TFK000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -49,7 +51,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "TV Metjendorf",
-    "logo": "00ES8GN7SS00009HVV0AG08LVUPGND5I"
+    "logo": "00ES8GN7SS00009HVV0AG08LVUPGND5I",
+    "team": "011MIDV7U8000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -68,7 +71,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "SV BW Ramsloh",
-    "logo": "00ES8GN7U400003GVV0AG08LVUPGND5I"
+    "logo": "00ES8GN7U400003GVV0AG08LVUPGND5I",
+    "team": "011MIC1B5C000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -87,7 +91,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "F.C. Azadi Ahlhorn",
-    "logo": "02TD96IS80000000VS5489C1VT9V90TO"
+    "logo": "02TD96IS80000000VS5489C1VT9V90TO",
+    "team": "02TDD0FA7S000000VS5489BRVU522QNF"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -106,7 +111,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "FC Huntlosen",
-    "logo": "00ES8GN80K00006FVV0AG08LVUPGND5I"
+    "logo": "00ES8GN80K00006FVV0AG08LVUPGND5I",
+    "team": "011MI91HCK000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -125,7 +131,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "Bookholzberger TB",
-    "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+    "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I",
+    "team": "011MIDV1F0000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": false,
@@ -144,7 +151,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "Delmenhorster BV",
-    "logo": "00ES8GN7U4000042VV0AG08LVUPGND5I"
+    "logo": "00ES8GN7U4000042VV0AG08LVUPGND5I",
+    "team": "011MIAMIBK000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -163,7 +171,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "Ahlhorner SV",
-    "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I"
+    "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I",
+    "team": "011MIF9FHK000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": false,

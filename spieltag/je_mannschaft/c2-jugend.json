@@ -1,7 +1,7 @@
 {
  "mannschaft": "2. C-Jugend U15",
- "stand": "2026-12-11",
- "bis": "2027-04-02",
+ "stand": "2026-12-12",
+ "bis": "2027-04-03",
  "termine": [
   {
    "datum": "2026-12-19",
@@ -12,23 +12,28 @@
    "gegner": [
     {
      "name": "JSG Hude/Wüsting III",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "0326J6584S000000VS5489BRVTU7OFBD"
     },
     {
      "name": "JSG Stenum/Bookholzberg U15 IV",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "02QP9H0E2G000000VS5489B2VUEKSRPC"
     },
     {
      "name": "JSG Delmenhorst U15 IV",
-     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I",
+     "team": "0325LISMC4000000VS5489BRVUOK2ECN"
     },
     {
      "name": "JSG Stenum/Bookholzberg U15 I",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "02N2QKMNLK000000VS5489B1VVK24Q8V"
     },
     {
      "name": "VFL Wittekind-Wildeshausen II",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "02N5ODMIQ4000000VS5489B2VTUPOD5G"
     }
    ],
    "ort_kennzeichen": {

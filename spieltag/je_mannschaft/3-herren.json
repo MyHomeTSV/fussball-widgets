@@ -1,7 +1,7 @@
 {
  "mannschaft": "3. Herren",
- "stand": "2026-12-11",
- "bis": "2027-04-02",
+ "stand": "2026-12-12",
+ "bis": "2027-04-03",
  "termine": [
   {
    "datum": "2027-03-07",
@@ -11,7 +11,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "TuS Heidkrug II",
-    "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+    "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+    "team": "011MIA8HNS000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": false,
@@ -30,7 +31,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "KSV Hicretspor Delmenh. II",
-    "logo": "00ES8GN7U4000044VV0AG08LVUPGND5I"
+    "logo": "00ES8GN7U4000044VV0AG08LVUPGND5I",
+    "team": "011MI9TCLG000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -49,7 +51,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "SF Wüsting II",
-    "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I"
+    "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I",
+    "team": "011MIA2L04000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": false,
@@ -58,6 +61,26 @@
    "ort": "Rasenplatz, Wüsting Platz 2 Flut, An der Schule, 27798 Hude",
    "status": "",
    "link": "https://www.fussball.de/spiel/sf-wuesting-ii-tsv-grossenkneten-iii/-/spiel/0317D05A2C000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-03",
+   "zeit": "18:30",
+   "art": "Herren",
+   "wettbewerb": "2.Kreisklasse",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "VfL Stenum III",
+    "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+    "team": "011MIF4H0S000000VTVG0001VTR8C1K7"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-iii-vfl-stenum-iii/-/spiel/0317D059P8000000VS5489BUVSBBVPEU",
    "turnier": false
   }
  ],

@@ -1,7 +1,7 @@
 {
  "mannschaft": "A-Jugend U19",
- "stand": "2026-12-11",
- "bis": "2027-04-02",
+ "stand": "2026-12-12",
+ "bis": "2027-04-03",
  "termine": [
   {
    "datum": "2026-12-13",
@@ -12,23 +12,28 @@
    "gegner": [
     {
      "name": "TSV Ganderkesee I",
-     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I",
+     "team": "02N48MBA08000000VS5489B2VTUPOD5G"
     },
     {
      "name": "SG DHI Harpstedt",
-     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I",
+     "team": "02N300EAG4000000VS5489B2VTUPOD5G"
     },
     {
      "name": "JFV Delmenhorst II",
-     "logo": "02B0SQBA5K000000VS5489B5VVH98KVI"
+     "logo": "02B0SQBA5K000000VS5489B5VVH98KVI",
+     "team": "02UHLI5TE0000000VS5489BSVTV6I2DB"
     },
     {
      "name": "JSG Stenum/Bookholzberg U19 I",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "02UGP67764000000VS5489BRVU8PIU17"
     },
     {
      "name": "TV Jahn Delmenhorst I",
-     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I",
+     "team": "02N4DJL7HS000000VS5489B2VTUPOD5G"
     }
    ],
    "ort_kennzeichen": {

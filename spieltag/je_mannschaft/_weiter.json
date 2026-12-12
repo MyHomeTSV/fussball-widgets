@@ -1,7 +1,7 @@
 {
- "abgerufen": "2026-12-11",
+ "abgerufen": "2026-12-12",
  "von": "2027-01-11",
- "bis": "2027-04-02",
+ "bis": "2027-04-03",
  "termine": [
   {
    "datum": "2027-01-17",
@@ -16,43 +16,53 @@
    "gegner": [
     {
      "name": "SF Wüsting-Altmoorhausen U8 I",
-     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I",
+     "team": "011MIAMP4S000000VTVG0001VTR8C1K7"
     },
     {
      "name": "FC Hude U 8 II",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "02IIBRT3T0000000VS5489B1VSO9MMK0"
     },
     {
      "name": "VfR Wardenburg U8 I",
-     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I",
+     "team": "011MID2B7S000000VTVG0001VTR8C1K7"
     },
     {
      "name": "TuS Heidkrug U8 II",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "02ENC4MU0S000000VS5489B1VU24SJ9U"
     },
     {
      "name": "Bookholzberger TB U8 I",
-     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I",
+     "team": "02PUBK6G28000000VS5489B2VSE05932"
     },
     {
      "name": "SV Achternmeer U8 I",
-     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I",
+     "team": "027IHIGVJC000000VS5489B1VUA37ON8"
     },
     {
      "name": "FC Hude U8 I",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "011MICR9JO000000VTVG0001VTR8C1K7"
     },
     {
      "name": "TuS Heidkrug U8 III",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "02ID3I7ENS000000VS5489B2VU2I8R4H"
     },
     {
      "name": "TuS Heidkrug U8 I",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "01OT82ND28000000VV0AG80NVT74RFIN"
     },
     {
      "name": "F-Jugend U8 I",
-     "logo": "00ES8GN80K000068VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+     "team": "02UK7DT85K000000VS5489BRVS0D3BPJ"
     }
    ],
    "ort_kennzeichen": {
@@ -79,39 +89,48 @@
    "gegner": [
     {
      "name": "SV Achternmeer U8 I",
-     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I",
+     "team": "027IHIGVJC000000VS5489B1VUA37ON8"
     },
     {
      "name": "FC Hude U8 I",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "011MICR9JO000000VTVG0001VTR8C1K7"
     },
     {
      "name": "TuS Heidkrug U8 III",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "02ID3I7ENS000000VS5489B2VU2I8R4H"
     },
     {
      "name": "TuS Heidkrug U8 I",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "01OT82ND28000000VV0AG80NVT74RFIN"
     },
     {
      "name": "Bookholzberger TB U8 I",
-     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I",
+     "team": "02PUBK6G28000000VS5489B2VSE05932"
     },
     {
      "name": "SF Wüsting-Altmoorhausen U8 I",
-     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I",
+     "team": "011MIAMP4S000000VTVG0001VTR8C1K7"
     },
     {
      "name": "FC Hude U 8 II",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "02IIBRT3T0000000VS5489B1VSO9MMK0"
     },
     {
      "name": "VfR Wardenburg U8 I",
-     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I",
+     "team": "011MID2B7S000000VTVG0001VTR8C1K7"
     },
     {
      "name": "TuS Heidkrug U8 II",
-     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+     "team": "02ENC4MU0S000000VS5489B1VU24SJ9U"
     }
    ],
    "ort_kennzeichen": {
@@ -138,43 +157,53 @@
    "gegner": [
     {
      "name": "VFL Stenum U 7 I",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "01OROJ7FD0000000VV0AG811VVANPB38"
     },
     {
      "name": "G-Jugend U7 II",
-     "logo": "00ES8GN80K000068VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+     "team": "02UKRGBO7S000000VS5489BRVS0D3BPJ"
     },
     {
      "name": "JSG Delmenhorst U7 I",
-     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I",
+     "team": "027I991R4G000000VS5489B2VVDR0U48"
     },
     {
      "name": "VFL Wittekind-Wildeshausen U7 I",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "0304TCSML0000000VS5489BRVU5SIHJ3"
     },
     {
      "name": "VFL Stenum U7 II",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "0304TEI444000000VS5489BRVU5SIHJ3"
     },
     {
      "name": "SV Achternmeer U7 I",
-     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I",
+     "team": "02IFDI0TF8000000VS5489B1VUG7QVAU"
     },
     {
      "name": "Ahlhorner SV U7 I",
-     "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I",
+     "team": "02PQ6SFI8G000000VS5489B1VU7RM1AE"
     },
     {
      "name": "Bookholzberger TB U7 I",
-     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I",
+     "team": "02SE48GSPS000000VS5489B1VU836J1O"
     },
     {
      "name": "VFL Wittekind-Wildeshausen U7 II",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "030B05NV1O000000VS5489BRVV42QHK6"
     },
     {
      "name": "VFL Stenum U7 III",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "032F99TDH8000000VS5489BRVV1OCL2F"
     }
    ],
    "ort_kennzeichen": {
@@ -201,39 +230,48 @@
    "gegner": [
     {
      "name": "SV Achternmeer U7 I",
-     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005RVV0AG08LVUPGND5I",
+     "team": "02IFDI0TF8000000VS5489B1VUG7QVAU"
     },
     {
      "name": "Bookholzberger TB U7 I",
-     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I",
+     "team": "02SE48GSPS000000VS5489B1VU836J1O"
     },
     {
      "name": "VFL Wittekind-Wildeshausen U7 II",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "030B05NV1O000000VS5489BRVV42QHK6"
     },
     {
      "name": "VFL Stenum U7 III",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "032F99TDH8000000VS5489BRVV1OCL2F"
     },
     {
      "name": "VFL Stenum U 7 I",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "01OROJ7FD0000000VV0AG811VVANPB38"
     },
     {
      "name": "Ahlhorner SV U7 I",
-     "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I",
+     "team": "02PQ6SFI8G000000VS5489B1VU7RM1AE"
     },
     {
      "name": "JSG Delmenhorst U7 I",
-     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I",
+     "team": "027I991R4G000000VS5489B2VVDR0U48"
     },
     {
      "name": "VFL Wittekind-Wildeshausen U7 I",
-     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "0304TCSML0000000VS5489BRVU5SIHJ3"
     },
     {
      "name": "VFL Stenum U7 II",
-     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "0304TEI444000000VS5489BRVU5SIHJ3"
     }
    ],
    "ort_kennzeichen": {
@@ -260,35 +298,43 @@
    "gegner": [
     {
      "name": "TSV Ganderkesee U9 I",
-     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I",
+     "team": "011MIBG0QC000000VTVG0001VTR8C1K7"
     },
     {
      "name": "SG DHI Harpstedt U9 I",
-     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000069VV0AG08LVUPGND5I",
+     "team": "02UJV49SD4000000VS5489BSVT9QHLL0"
     },
     {
      "name": "TV Dötlingen U9 III",
-     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I",
+     "team": "032ACIL14K000000VS5489BRVV1OCL2F"
     },
     {
      "name": "TV Dötlingen U9 I",
-     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I",
+     "team": "02MG4GU3VS000000VS5489B2VSMMET75"
     },
     {
      "name": "FC Hude U9 II",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "02IIBS57J0000000VS5489B1VSO9MMK0"
     },
     {
      "name": "TSV Ganderkesee U9 II",
-     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I",
+     "team": "02UJV3J80S000000VS5489BSVT9QHLL0"
     },
     {
      "name": "TV Dötlingen U9 II",
-     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I"
+     "logo": "00ES8GN80K000062VV0AG08LVUPGND5I",
+     "team": "032ACIIKEC000000VS5489BRVV1OCL2F"
     },
     {
      "name": "TUS Hasbergen U9 I",
-     "logo": "00ES8GN7U4000047VV0AG08LVUPGND5I"
+     "logo": "00ES8GN7U4000047VV0AG08LVUPGND5I",
+     "team": "011MIAHPF8000000VTVG0001VTR8C1K7"
     }
    ],
    "ort_kennzeichen": {
@@ -314,7 +360,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "SV Hansa Friesoythe",
-    "logo": "00ES8GN7U400002QVV0AG08LVUPGND5I"
+    "logo": "00ES8GN7U400002QVV0AG08LVUPGND5I",
+    "team": "011MIESGPK000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -337,7 +384,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "SG TuS Frisia Goldenstedt II / Fortuna Einen",
-    "logo": "00ES8GN81S00002LVV0AG08LVUPGND5I"
+    "logo": "00ES8GN81S00002LVV0AG08LVUPGND5I",
+    "team": "011MIA7C3O000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -360,7 +408,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "SV Molbergen",
-    "logo": "00ES8GN7U400003AVV0AG08LVUPGND5I"
+    "logo": "00ES8GN7U400003AVV0AG08LVUPGND5I",
+    "team": "011MICCF8S000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -383,7 +432,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "SV Bethen II",
-    "logo": "00ES8GN7U4000028VV0AG08LVUPGND5I"
+    "logo": "00ES8GN7U4000028VV0AG08LVUPGND5I",
+    "team": "011MIB9TFK000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -406,7 +456,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "SV DJK Elsten",
-    "logo": "00ES8GN7U400002IVV0AG08LVUPGND5I"
+    "logo": "00ES8GN7U400002IVV0AG08LVUPGND5I",
+    "team": "011MIA87MK000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -429,7 +480,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "TV Metjendorf",
-    "logo": "00ES8GN7SS00009HVV0AG08LVUPGND5I"
+    "logo": "00ES8GN7SS00009HVV0AG08LVUPGND5I",
+    "team": "011MIDV7U8000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -452,7 +504,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "TuS Lutten",
-    "logo": "00ES8GN81S00002SVV0AG08LVUPGND5I"
+    "logo": "00ES8GN81S00002SVV0AG08LVUPGND5I",
+    "team": "011MIA2ENK000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -475,7 +528,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "SV BW Ramsloh",
-    "logo": "00ES8GN7U400003GVV0AG08LVUPGND5I"
+    "logo": "00ES8GN7U400003GVV0AG08LVUPGND5I",
+    "team": "011MIC1B5C000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -498,7 +552,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "SV Turabdin Delmenhorst",
-    "logo": "00ES8GN7U400004AVV0AG08LVUPGND5I"
+    "logo": "00ES8GN7U400004AVV0AG08LVUPGND5I",
+    "team": "011MIE7AL8000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -521,7 +576,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "F.C. Azadi Ahlhorn",
-    "logo": "02TD96IS80000000VS5489C1VT9V90TO"
+    "logo": "02TD96IS80000000VS5489C1VT9V90TO",
+    "team": "02TDD0FA7S000000VS5489BRVU522QNF"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -544,7 +600,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "FC Huntlosen",
-    "logo": "00ES8GN80K00006FVV0AG08LVUPGND5I"
+    "logo": "00ES8GN80K00006FVV0AG08LVUPGND5I",
+    "team": "011MI91HCK000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -567,7 +624,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "TuS Heidkrug II",
-    "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I"
+    "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+    "team": "011MIA8HNS000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": false,
@@ -590,7 +648,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "FC Hude",
-    "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I"
+    "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+    "team": "011MIBM5VC000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": false,
@@ -613,7 +672,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "Bookholzberger TB",
-    "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I"
+    "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I",
+    "team": "011MIDV1F0000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": false,
@@ -636,7 +696,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "KSV Hicretspor Delmenh. II",
-    "logo": "00ES8GN7U4000044VV0AG08LVUPGND5I"
+    "logo": "00ES8GN7U4000044VV0AG08LVUPGND5I",
+    "team": "011MI9TCLG000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -659,7 +720,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "TuS „Frei-weg“ Petersfehn",
-    "logo": "00ES8GN7SS00009KVV0AG08LVUPGND5I"
+    "logo": "00ES8GN7SS00009KVV0AG08LVUPGND5I",
+    "team": "011MIEDMS4000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -682,7 +744,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "SF Wüsting II",
-    "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I"
+    "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I",
+    "team": "011MIA2L04000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": false,
@@ -705,7 +768,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "Delmenhorster BV",
-    "logo": "00ES8GN7U4000042VV0AG08LVUPGND5I"
+    "logo": "00ES8GN7U4000042VV0AG08LVUPGND5I",
+    "team": "011MIAMIBK000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -728,7 +792,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "1.FC Nordenham",
-    "logo": "00ES8GN81S00003SVV0AG08LVUPGND5I"
+    "logo": "00ES8GN81S00003SVV0AG08LVUPGND5I",
+    "team": "011MICR46C000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": false,
@@ -751,7 +816,8 @@
    "logo": "00ES8GN80K00007AVV0AG08LVUPGND5I",
    "gegner": {
     "name": "spielfrei",
-    "logo": ""
+    "logo": "",
+    "team": ""
    },
    "ort_kennzeichen": {
     "heim": true,
@@ -774,7 +840,8 @@
    "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
    "gegner": {
     "name": "Ahlhorner SV",
-    "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I"
+    "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I",
+    "team": "011MIF9FHK000000VTVG0001VTR8C1K7"
    },
    "ort_kennzeichen": {
     "heim": false,
@@ -783,6 +850,30 @@
    "ort": "Rasenplatz, Hans-Jürgen Beil Stadion Platz A, Zum Sportzentrum, 26197 Großenkneten",
    "status": "",
    "link": "https://www.fussball.de/spiel/ahlhorner-sv-tsv-grossenkneten-ii/-/spiel/0317CT6G10000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-03",
+   "zeit": "18:30",
+   "art": "Herren",
+   "wettbewerb": "2.Kreisklasse",
+   "mannschaft": "3. Herren",
+   "reihenfolge": 3,
+   "fd_name": "TSV Grossenkneten III",
+   "team_id": "02FV1LGPGG000000VS5489B2VTU9O096",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "VfL Stenum III",
+    "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+    "team": "011MIF4H0S000000VTVG0001VTR8C1K7"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-iii-vfl-stenum-iii/-/spiel/0317D059P8000000VS5489BUVSBBVPEU",
    "turnier": false
   }
  ]
