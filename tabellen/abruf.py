@@ -636,7 +636,7 @@ def main():
     status["hinweise"] = sorted(hinweise)
     status["_hinweis"] = ("stoerung = true: mindestens eine Tabelle laesst sich seit mehr als 24 Stunden nicht holen. "
                           "hinweise: neue oder verschwundene Mannschaften, ungewoehnlich lange Pause. "
-                          "Der Flow in Office 365 meldet beides an abteilungsleiter-fussball@. "
+                          "Der Flow in Office 365 meldet beides an das Sammelpostfach der Abteilungsleitung. "
                           "letzter_lauf.zeit aendert sich bei jedem Lauf und dient als Lebenszeichen fuer den Waechter.")
     for z in stoerung + hinweise:
         print("  MELDUNG", z)
