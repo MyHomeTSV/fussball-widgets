@@ -1,54 +1,7 @@
 {
  "mannschaft": "2. D-Jugend U13",
- "stand": "2026-12-12",
- "bis": "2027-04-03",
- "termine": [
-  {
-   "datum": "2026-12-12",
-   "zeit": "10:14",
-   "art": "D-Junioren",
-   "wettbewerb": "Hallen-Kreisturnier",
-   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
-   "gegner": [
-    {
-     "name": "FC Hude U13 I",
-     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
-     "team": "02N6QFI02K000000VS5489B1VULPJ8NH"
-    },
-    {
-     "name": "Ahlhorner SV",
-     "logo": "00ES8GN80K00005SVV0AG08LVUPGND5I",
-     "team": "0328HTCJNO000000VS5489BSVSDJK3VH"
-    },
-    {
-     "name": "JFV Delmenhorst U13",
-     "logo": "02B0SQBA5K000000VS5489B5VVH98KVI",
-     "team": "02N6FMR8H4000000VS5489B1VULPJ8NH"
-    },
-    {
-     "name": "JSG Delmenhorst U13 II",
-     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I",
-     "team": "02QSIROH50000000VS5489B1VUTHSI7G"
-    },
-    {
-     "name": "TV Jahn Delmenhorst U13",
-     "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I",
-     "team": "02N4T86RG4000000VS5489B1VULPJ8NH"
-    }
-   ],
-   "ort_kennzeichen": {
-    "heim": true,
-    "text": "Heim in Huntlosen"
-   },
-   "ort": "Halle, Huntlosen, Sporthalle Marschkamp, Marschkamp 1, 26197 Großenkneten",
-   "status": "",
-   "link": "https://www.fussball.de/spiel/fc-hude-u13-i-jsg-grossenkneten-u13-2/-/spiel/032PS6USIG000000VS5489BTVSIO88SN",
-   "turnier": true,
-   "spiele": 5,
-   "bis": "12:48",
-   "turnier_von": "10:00",
-   "turnier_bis": "13:16"
-  }
- ],
+ "stand": "2026-12-13",
+ "bis": "2027-04-04",
+ "termine": [],
  "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
 }
