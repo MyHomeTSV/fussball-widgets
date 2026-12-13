@@ -127,5 +127,5 @@
   "hinweise": [
     "neue Mannschaft bei fussball.de: Herren - TSV Grossenkneten"
   ],
-  "_hinweis": "stoerung = true: mindestens eine Tabelle laesst sich seit mehr als 24 Stunden nicht holen. hinweise: neue oder verschwundene Mannschaften, ungewoehnlich lange Pause. Der Flow in Office 365 meldet beides an abteilungsleiter-fussball@. letzter_lauf.zeit aendert sich bei jedem Lauf und dient als Lebenszeichen fuer den Waechter."
+  "_hinweis": "stoerung = true: mindestens eine Tabelle laesst sich seit mehr als 24 Stunden nicht holen. hinweise: neue oder verschwundene Mannschaften, ungewoehnlich lange Pause. Der Flow in Office 365 meldet beides an das Sammelpostfach der Abteilungsleitung. letzter_lauf.zeit aendert sich bei jedem Lauf und dient als Lebenszeichen fuer den Waechter."
 }

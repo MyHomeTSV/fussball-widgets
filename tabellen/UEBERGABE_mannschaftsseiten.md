@@ -90,7 +90,7 @@ Dieselben Blöcke und dasselbe CSS kommen später so in die Contao-Elemente der 
   Keine Spiele angesetzt (Winter-/Sommerpause): Hinweis „Gerade sind keine Spiele angesetzt“.
 - Tabelle: Ist sie älter als 8 Tage oder fehlt sie, erscheint das alte fussball.de-Tabellen-Widget (Nummern in `widgets.json`),
   notfalls ein Knopf zu fussball.de. Auch die Tabellen-Widgets deshalb vorerst **nicht löschen**.
-- Störungen meldet GitHub per Mail an abteilungsleiter-fussball@ (Flows „Fußballseite: Störungen melden“ und „Abruf-Wächter“).
+- Störungen meldet GitHub per Mail an das Sammelpostfach der Abteilungsleitung (Flows „Fußballseite: Störungen melden“ und „Abruf-Wächter“).
 
 ## 7. Prüfen nach dem Übernehmen
 1. Generator/Vorlage anpassen, Seiten neu bauen.
