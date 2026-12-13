@@ -1,7 +1,7 @@
 {
- "abgerufen": "2026-12-12",
+ "abgerufen": "2026-12-13",
  "von": "2027-01-11",
- "bis": "2027-04-03",
+ "bis": "2027-04-04",
  "termine": [
   {
    "datum": "2027-01-17",
@@ -884,6 +884,30 @@
    "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
    "status": "",
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-iii-vfl-stenum-iii/-/spiel/0317D059P8000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-04",
+   "zeit": "15:00",
+   "art": "Herren",
+   "wettbewerb": "Bezirksliga",
+   "mannschaft": "1. Herren",
+   "reihenfolge": 1,
+   "fd_name": "TSV Grossenkneten",
+   "team_id": "011MIEKQ8K000000VTVG0001VTR8C1K7",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "Delmenhorster TB",
+    "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I",
+    "team": "011MIB9QL4000000VTVG0001VTR8C1K7"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-delmenhorster-tb/-/spiel/0315G5PI3S000000VS5489BUVSBBVPEU",
    "turnier": false
   }
  ]

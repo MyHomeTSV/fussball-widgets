@@ -1,7 +1,7 @@
 {
  "mannschaft": "1. Herren",
- "stand": "2026-12-12",
- "bis": "2027-04-03",
+ "stand": "2026-12-13",
+ "bis": "2027-04-04",
  "termine": [
   {
    "datum": "2027-01-09",
@@ -212,6 +212,26 @@
    "ort": "Kunstrasenplatz, Nordenham, Plaatweg, B-Platz (Kunstrasen/Flut), Plaatweg, 26954 Nordenham",
    "status": "",
    "link": "https://www.fussball.de/spiel/1fc-nordenham-tsv-grossenkneten/-/spiel/0315G5PI6K000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-04",
+   "zeit": "15:00",
+   "art": "Herren",
+   "wettbewerb": "Bezirksliga",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "Delmenhorster TB",
+    "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I",
+    "team": "011MIB9QL4000000VTVG0001VTR8C1K7"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-delmenhorster-tb/-/spiel/0315G5PI3S000000VS5489BUVSBBVPEU",
    "turnier": false
   }
  ],
