@@ -185,7 +185,11 @@ Auf den echten Seiten und in der GitHub-Vorschau passiert nichts. Kein Kleiner-Z
 .tm-liz b i{font-size:12px}
 .tm-liz.ks-auto,.tm-lizen.ks-nur{display:none}
 .tm-lizen.ks-solo{border-top:0;padding-top:8px}
-.t-ks b{background:#e2001a}.t-kitz b{background:#2e8b57}.t-basis b{background:#2b549e}.t-tw b{background:#4a4a4a}
+.t-ks b{background:#e2001a}.t-kitz b{background:#2e8b57}.t-jutz b{background:#0f7c8a}.t-basis b{background:#2b549e}.t-tw b{background:#4a4a4a}
+/* Kinderschutz-Pass schwarz (Stefan 14.12.2026), damit er sich von roten Knoepfen und weissen Abzeichen abhebt */
+.tm-liz.t-ks,.tm .tm-liz.t-ks{background:#161616;border-color:#161616;color:#fff}
+/* KiTZ und JuTZ in der Schreibweise des NFV, nicht in Grossbuchstaben */
+.tm-liz.t-kitz,.tm-liz.t-jutz{text-transform:none;letter-spacing:.02em}
 .t-c b{background:linear-gradient(135deg,#e0a46a,#a0612b 55%,#cf8a4c)}
 .t-b b{background:linear-gradient(135deg,#e9edf1,#8d97a1 55%,#c3cbd3);color:#262626}
 .t-a b{background:linear-gradient(135deg,#ffe27a,#c79a16 55%,#efc842);color:#262626}
@@ -197,8 +201,18 @@ Auf den echten Seiten und in der GitHub-Vorschau passiert nichts. Kein Kleiner-Z
 .tm-leg-z .tm-liz{flex:none;width:210px}
 .tm-leg-pf{width:210px;margin:-6px 0 -6px 10px;text-align:center;color:#e2001a;font-size:20px;line-height:1}
 .tm-leg-z.t1{background:#fff}
+.tm-leg-ks{display:flex;gap:12px;align-items:center;background:#161616;color:#fff;padding:10px 12px;font-size:14px;margin-top:12px}
+.tm-leg-ks .tm-liz.t-ks{flex:none;border-color:#fff}
+.tm-leg-h{font-size:15px;font-weight:700;margin-top:16px}
+.tm-leg-ab{text-align:center;color:#e2001a;font-size:20px;line-height:1;margin:-4px 0}
+.tm-leg-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tm-leg-k{background:#f5f3f1;padding:10px 8px;text-align:center;font-size:13px;line-height:1.3}
+.tm-leg-kt{font-weight:700;font-size:14px;margin-top:6px}
+.tm-leg-kx{color:#4a4a4a;margin-top:2px}
+.tm-leg-frei{background:#fff;border:1px dashed #cfc9c2;display:flex;align-items:center;justify-content:center}
+.tm-leg-z .tm-leg-zx{color:#4a4a4a;font-size:13px;margin-top:3px}
 .tm-pop-box.fs-weit{max-width:640px}
-@media (max-width:560px){.tm-leg-z{flex-direction:column;align-items:flex-start;gap:6px}.tm-leg-z .tm-liz{width:auto}.tm-leg-pf{width:auto;text-align:left;margin-left:30px}}
+@media (max-width:560px){.tm-leg-z{flex-direction:column;align-items:flex-start;gap:6px}.tm-leg-z .tm-liz{width:auto}.tm-leg-pf{width:auto;text-align:left;margin-left:30px}.tm-leg-3{grid-template-columns:1fr}.tm-leg-ks{flex-direction:column;align-items:flex-start;gap:6px}}
 .tm-r{font-size:15px;font-style:italic;color:#555}
 .tm-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .tm-w{display:flex;flex-wrap:wrap;gap:20px}
