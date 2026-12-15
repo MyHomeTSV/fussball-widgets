@@ -1,6 +1,8 @@
 name: Tabellen holen
 
 on:
+  repository_dispatch:
+    types: [takt-tabellen]   # Startsignal vom Taktgeber-Flow in Office 365 (feste Zeiten); die Uhr unten bleibt als Reserve
   schedule:
     - cron: "47 21 * * *"   # jeden Abend ca. 22:47 Uhr (Sommerzeit 23:47). Montags werden alle Mannschaften geholt, sonst nur die mit Punktspiel gestern/heute.
   workflow_dispatch:         # von Hand starten: Actions > Tabellen holen > Run workflow

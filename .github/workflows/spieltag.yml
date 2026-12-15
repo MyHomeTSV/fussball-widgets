@@ -1,6 +1,8 @@
 name: Spieltag-Kalender holen
 
 on:
+  repository_dispatch:
+    types: [takt-spieltag]      # Startsignal vom Taktgeber-Flow in Office 365 (feste Zeiten); die Uhr unten bleibt als Reserve
   schedule:
     # Zeiten in UTC. Winter: Uhrzeit +1, Sommer: +2. Nachts kein Abruf.
     - cron: "41 5,10,16 * * 1-5"         # Mo-Fr 3x: ca. 6:41, 11:41, 17:41 Uhr (Sommer eine Stunde spaeter)

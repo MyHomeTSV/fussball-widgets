@@ -1,6 +1,8 @@
 name: Neuigkeiten (Berichte der Homepage) holen
 
 on:
+  repository_dispatch:
+    types: [takt-neuigkeiten]   # Startsignal vom Taktgeber-Flow in Office 365 (feste Zeiten); die Uhr unten bleibt als Reserve
   schedule:
     - cron: "41 5-20/3 * * *"   # 6x am Tag, ca. 6:41 bis 21:41 Uhr (Sommerzeit eine Stunde später)
   workflow_dispatch:            # von Hand starten: Actions > Neuigkeiten ... > Run workflow

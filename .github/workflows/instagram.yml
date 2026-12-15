@@ -1,6 +1,8 @@
 name: Instagram-Beitraege holen
 
 on:
+  repository_dispatch:
+    types: [takt-instagram]    # Startsignal vom Taktgeber-Flow in Office 365 (feste Zeiten); die Uhr unten bleibt als Reserve
   schedule:
     - cron: "4,19,34,49 5-22 * * *"   # alle 15 Minuten von ca. 6 bis 24 Uhr (Sommerzeit eine Stunde später); direkt bei Instagram, keine Monatsgrenze
   workflow_dispatch:           # von Hand starten: Actions > Instagram-Beitraege holen > Run workflow
