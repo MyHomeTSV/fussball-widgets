@@ -2,7 +2,7 @@ name: Instagram-Beitraege holen
 
 on:
   schedule:
-    - cron: "13 5-21/2 * * *"   # 9x am Tag alle 2 Stunden, ca. 6:13 bis 22:13 Uhr (Sommerzeit eine Stunde später); ca. 280 Behold-Abrufe im Monat, Grenze 1.200
+    - cron: "4,19,34,49 5-22 * * *"   # alle 15 Minuten von ca. 6 bis 24 Uhr (Sommerzeit eine Stunde später); direkt bei Instagram, keine Monatsgrenze
   workflow_dispatch:           # von Hand starten: Actions > Instagram-Beitraege holen > Run workflow
 
 permissions:
@@ -20,7 +20,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Beitraege bei Behold abrufen
+      - name: Bildwerkzeug laden
+        run: pip install --quiet pillow
+
+      - name: Beitraege bei Instagram abrufen
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
         run: python3 instagram/abruf.py
 
       - name: Aenderungen speichern

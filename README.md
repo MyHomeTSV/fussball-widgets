@@ -24,10 +24,10 @@ Seite: `https://myhometsv.github.io/fussball-widgets/instagram/` (Standard 4 Kac
 In Contao als iframe:
 `<iframe src="https://myhometsv.github.io/fussball-widgets/instagram/" style="width:100%;aspect-ratio:4/1;border:0" loading="lazy" title="Neu auf Instagram"></iframe>`
 
-- Quelle: kostenloses Behold-Konto des Vereins (angemeldet mit dem Sammelpostfach der Abteilungsleitung), Feed „Homepage Fussball“, verbunden mit @tsvgrossenknetenfussball.
-- GitHub holt die Beiträge 9-mal am Tag, alle 2 Stunden von etwa 6 bis 22 Uhr (`.github/workflows/instagram.yml`) und speichert Bilder und Liste in `instagram/`. Die Homepage lädt also nichts direkt von Instagram oder Behold.
+- Quelle: direkt Instagram über die Meta-App „TSV Fußball Website“ im Business-Portfolio „TSV Großenkneten Fußball“ (seit 15.12.2026, vorher Behold). Zugang über den Systemnutzer „TSVWebsiteAbruf“ (nur Lesen); der Schlüssel liegt als Secret `META_TOKEN` im Projekt und läuft nicht ab.
+- GitHub holt die Beiträge alle 15 Minuten von etwa 6 bis 24 Uhr (`.github/workflows/instagram.yml`) und speichert Bilder und Liste in `instagram/`. Die Homepage lädt also nichts direkt von Instagram.
 - Beitrag nicht auf der Homepage zeigen: Instagram-Link in `instagram/ausblenden.txt` eintragen.
-- Fällt Behold aus, bleiben die letzten Beiträge stehen. Instagram-Verbindung abgelaufen: bei Behold anmelden, unter Sources neu verbinden.
+- Fällt der Abruf aus, bleiben die letzten Beiträge stehen. Ist der Schlüssel ungültig (z. B. widerrufen), schlägt der Ablauf fehl und GitHub schickt eine Mail. Neuer Schlüssel: Business Suite > Einstellungen > Systemnutzer > TSVWebsiteAbruf > Token generieren (App „TSV Fußball Website“, Ablauf „Nie“, Berechtigung `instagram_basic`), dann Secret `META_TOKEN` ersetzen.
 - Von Hand aktualisieren: Actions > „Instagram-Beitraege holen“ > Run workflow.
 
 ## Spieltag-Kalender (roter Spieltag-Streifen, Element 03_spieltag)
