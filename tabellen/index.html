@@ -31,7 +31,7 @@ body{margin:0;font-family:'Roboto Condensed',Arial,sans-serif;background:#ece9e5
 .tt th.l{text-align:left}
 .tt td{padding:6px;text-align:center;border-bottom:1px solid #ece9e5;white-space:nowrap}
 .tt tr:nth-child(even) td{background:#f7f5f3}
-.tt td.name{text-align:left;white-space:normal;width:100%}
+.tt td.name{text-align:left;white-space:normal;width:100%;overflow-wrap:anywhere}
 .tt td.platz{font-weight:700;width:34px}
 .tt td.pkt{font-weight:700}
 .tt .wap{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
@@ -165,7 +165,7 @@ function zeilenKlasse(z, wir){
   return [z.team_id===wir?"wir":"", z.aufstieg?"auf":"", z.relegation?"rel":"", z.abstieg?"ab":""].join(" ");
 }
 function nameZelle(z){
-  return `<td class="name"><span class="wap">${wappen(z)}<span>${esc(z.name)}${z.kuerzel?`<span class="marke">${esc(MARKE[z.kuerzel]||z.kuerzel)}</span>`:""}</span></span></td>`;
+  return `<td class="name"><span class="wap">${wappen(z)}<span>${esc(z.name).split("/").join("/<wbr>")}${z.kuerzel?`<span class="marke">${esc(MARKE[z.kuerzel]||z.kuerzel)}</span>`:""}</span></span></td>`;
 }
 function kopf(d){
   return `<div class="tt-kopf"><span class="tt-staffel">${esc(d.staffel||"Tabelle")}</span><span class="tt-stand">${esc(stand(d.abgerufen))}</span></div>`;
