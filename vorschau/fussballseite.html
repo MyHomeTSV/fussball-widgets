@@ -951,7 +951,12 @@ document.querySelectorAll(".zd-start,[data-zd]").forEach(function(b){ b.addEvent
 .uw .uw-los a{display:none;background:#fff;color:#e2001a;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:999px}
 .uw .uw-los a:hover{background:#ffd200;color:#262626}
 #uw-b10:checked~.uw-los .l10,#uw-b20:checked~.uw-los .l20,#uw-b50:checked~.uw-los .l50,#uw-bfrei:checked~.uw-los .lfrei{display:inline-block}
-.uw .uw-pay{font-size:14px;margin:12px 0 0;opacity:.92}
+.uw .uw-zahl{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.uw .uw-zahl span{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:28px;min-width:40px;padding:0 7px;background:#fff;border-radius:4px;color:#262626;font-size:13px;font-weight:700;line-height:1;white-space:nowrap}
+.uw .uw-zahl i{font-size:20px;line-height:1}
+.uw .uw-zahl .z-visa i{color:#1a1f71}.uw .uw-zahl .z-mc i{color:#eb001b}.uw .uw-zahl .z-amex i{color:#2e77bc}.uw .uw-zahl .z-din i{color:#0079be}.uw .uw-zahl .z-goo i{color:#4285f4}.uw .uw-zahl .z-ama i{color:#ff9900}
+.uw .uw-zahl .z-wero{font-size:14px;letter-spacing:.02em}
+.uw .uw-pay{font-size:14px;margin:8px 0 0;opacity:.92}
 /* Karten: alle Zeilen auf einer Linie (subgrid) */
 .uw .uw-zw{font-size:20px;font-weight:700;line-height:1.2;margin:0 0 12px}
 .uw .uw-kurz{display:none}
@@ -989,6 +994,7 @@ document.querySelectorAll(".zd-start,[data-zd]").forEach(function(b){ b.addEvent
 .uw .uw-dank{padding-top:6px}
 .uw .uw-k-fuss{align-self:start;margin-top:2px}
 .uw a.uw-btn,.uw label.uw-btn{font-size:14px;padding:8px 14px;white-space:normal;text-align:center}
+.uw .uw-zahl{gap:5px}.uw .uw-zahl span{height:26px;min-width:36px;padding:0 6px}.uw .uw-zahl i{font-size:18px}
 }
 </style>
 <div class="tm uw" id="partner"><h2 class="tm-h2">Unterstützer werden</h2>
@@ -1001,11 +1007,29 @@ document.querySelectorAll(".zd-start,[data-zd]").forEach(function(b){ b.addEvent
 <input type="radio" name="uw-betrag" id="uw-b10" class="uw-rad"><input type="radio" name="uw-betrag" id="uw-b20" class="uw-rad" checked><input type="radio" name="uw-betrag" id="uw-b50" class="uw-rad"><input type="radio" name="uw-betrag" id="uw-bfrei" class="uw-rad">
 <div class="uw-betr" role="group" aria-label="Betrag wählen"><label for="uw-b10">10 €</label><label for="uw-b20">20 €</label><label for="uw-b50">50 €</label><label for="uw-bfrei"><span class="uw-lang">Betrag frei</span><span class="uw-kurz">Frei</span></label></div>
 <div class="uw-los"><a class="l10" href="https://donate.stripe.com/4gM4gB0mKdjQ7Ez78M0Ba00" target="_blank" rel="noopener">10 € spenden</a><a class="l20" href="https://donate.stripe.com/8x2cN7c5s0x42kfct60Ba01" target="_blank" rel="noopener">20 € spenden</a><a class="l50" href="https://donate.stripe.com/dRmfZj0mK1B8bUPfFi0Ba02" target="_blank" rel="noopener">50 € spenden</a><a class="lfrei" href="https://donate.stripe.com/28E9AVglI2Fc3ojfFi0Ba03" target="_blank" rel="noopener">Betrag eingeben und spenden</a></div>
+<div class="uw-zahl" aria-label="Zahlungsarten"><span class="z-visa" title="Visa"><i class="fa fa-cc-visa" aria-hidden="true"></i></span><span class="z-mc" title="Mastercard"><i class="fa fa-cc-mastercard" aria-hidden="true"></i></span><span class="z-amex" title="American Express"><i class="fa fa-cc-amex" aria-hidden="true"></i></span><span class="z-din" title="Diners Club"><i class="fa fa-cc-diners-club" aria-hidden="true"></i></span><span class="z-app" title="Apple Pay"><i class="fa fa-apple" aria-hidden="true"></i>Pay</span><span class="z-goo" title="Google Pay"><i class="fa fa-google" aria-hidden="true"></i>Pay</span><span class="z-wero" title="Wero">wero</span><span class="z-ama" title="Amazon Pay"><i class="fa fa-amazon" aria-hidden="true"></i>pay</span></div>
 <p class="uw-pay">Mit Karte, Apple Pay, Google Pay, Wero oder Amazon Pay, sicher bezahlt über Stripe.</p>
 </div></div>
 <div class="uw-zw">Mit deinem Namen oder Logo dabei</div>
 <div class="uw-karten"><div class="uw-k"><div class="uw-bild" style="background-image:url('bilder/2026_uw-foerdertafel2.jpg')"></div><span class="uw-chip"><i class="fa fa-users"></i> Für alle</span><h3 class="uw-k-t">Fördertafel</h3><p class="uw-k-d">Dein Name oder Logo auf einem Feld unserer Tafel an der Tribüne. Allein, mit der Familie, dem Kegelclub oder der Straße.</p><p class="uw-dank"><span class="uw-preis">ab 40 € im Jahr</span> · dein Feld direkt an der Tribüne</p><div class="uw-k-fuss"><a class="uw-btn" href="https://tsv-foerdertafel.de" target="_blank" rel="noopener">Feld sichern</a></div></div><div class="uw-k"><div class="uw-bild" style="background-image:url('bilder/2026_uw-trikot3.jpg')"></div><span class="uw-chip firma"><i class="fa fa-building"></i> Für Firmen</span><h3 class="uw-k-t">Mannschaft ausstatten</h3><p class="uw-k-d">Trikots, Trainingsanzüge oder Regenjacken für eine Jugend- oder Herrenmannschaft. Einmalig oder dauerhaft.</p><p class="uw-dank"><b>Unser Dank:</b> dein Logo auf der Kleidung, ein Dankeschön-Beitrag auf Instagram und dein Logo im Laufband</p><div class="uw-k-fuss"><label class="uw-btn" for="pop-sponsor" role="button" tabindex="0">Mannschaft ausstatten</label></div></div><div class="uw-k"><div class="uw-bild" style="background-image:url('bilder/2026_uw-nwf.jpg')"></div><span class="uw-chip firma"><i class="fa fa-building"></i> Für Firmen</span><h3 class="uw-k-t">Nachwuchsförderer</h3><p class="uw-k-d">Du unterstützt dauerhaft die ganze Jugend: gute Trainer, neue Bälle und Turniere für alle Teams.</p><p class="uw-dank"><b>Unser Dank:</b> dein Logo auf der Nachwuchsförderer-Tafel und den Jugendseiten, Vorstellung auf Instagram</p><div class="uw-k-fuss"><label class="uw-btn" for="pop-nwf-anfrage" role="button" tabindex="0">Nachwuchsförderer werden</label></div></div><div class="uw-k"><div class="uw-bild" style="background-image:url('bilder/2026_uw-bande.jpg')"></div><span class="uw-chip firma"><i class="fa fa-building"></i> Für Firmen</span><h3 class="uw-k-t">Bandenwerbung</h3><p class="uw-k-d">Deine Bande im Stadion Am Esch, bei jedem Heimspiel und im Training im Blick. Organisiert vom Gesamtverein.</p><p class="uw-dank"><b>Unser Dank:</b> ein Dankeschön-Beitrag auf Instagram</p><div class="uw-k-fuss"><a class="uw-btn" href="https://tsv-bandenwerbung.de/" target="_blank" rel="noopener">Zur Bandenwerbung</a></div></div></div>
-</div></div>
+</div></div><script>
+/* Spenden-Fenster (Stefan 15.12.2026): am PC oeffnet Stripe in einem kleinen Fenster ueber der TSV-Seite, am Handy wie gehabt in neuem Tab.
+   Stripe laesst sich nicht in die Seite einbetten. Ohne "kleiner als" und ohne kaufmaennisches Und (Contao). */
+(function(){
+var a=document.querySelectorAll('.uw-los a');
+function klein(){ if(!window.matchMedia) return false; return window.matchMedia('(max-width: 767px), (pointer: coarse)').matches; }
+for(var i=0;a.length>i;i++){ a[i].addEventListener('click',function(ev){
+  if(klein()) return;
+  var w=520, h=Math.min(860,screen.availHeight-80), x=Math.max(0,Math.round((screen.availWidth-w)/2)), y=Math.max(0,Math.round((screen.availHeight-h)/2));
+  var f=window.open('','tsvspende','popup=yes,width='+w+',height='+h+',left='+x+',top='+y);
+  if(!f) return;
+  ev.preventDefault();
+  try{ f.opener=null; }catch(e){}
+  f.location.href=this.href;
+  try{ f.focus(); }catch(e){}
+}); }
+})();
+</script>
 <div class="tm" id="kontakt"><h2 class="tm-h2">Dein Draht zu uns</h2>
 <div class="tm-box tm-in">
 <div class="fs-draht"><div class="fs-h"><img src="https://tsv-grossenkneten.de/files/tsv/content/fussball/ansprechpartner/StMeyer25.jpeg" alt="Stefan Meyer" loading="lazy" decoding="async">
