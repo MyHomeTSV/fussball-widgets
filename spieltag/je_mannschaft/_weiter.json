@@ -1,7 +1,7 @@
 {
- "abgerufen": "2026-12-16",
+ "abgerufen": "2026-12-17",
  "von": "2027-01-18",
- "bis": "2027-04-07",
+ "bis": "2027-04-08",
  "termine": [
   {
    "datum": "2027-01-23",
@@ -763,6 +763,30 @@
    "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
    "status": "",
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-delmenhorster-tb/-/spiel/0315G5PI3S000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-08",
+   "zeit": "20:00",
+   "art": "Herren Ü40",
+   "wettbewerb": "1.Kreisklasse",
+   "mannschaft": "Ü40",
+   "reihenfolge": 5,
+   "fd_name": "SG SWO/Großenkneten Ü40",
+   "team_id": "0207TJ8IV8000000VS548985VSL7HPD7",
+   "logo": "00ES8GN80K00007AVV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "SSV Jeddeloh Ü40",
+    "logo": "00ES8GN7SS00009CVV0AG08LVUPGND5I",
+    "team": "0166SRJO80000000VV0AG811VV7OV4TS"
+   },
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Edewecht"
+   },
+   "ort": "Rasenplatz, Jeddeloh II, HASKAMP-Arena (Flut), Wischenstr. 46, 26188 Edewecht",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/ssv-jeddeloh-ue40-sg-swo-grossenkneten-ue40/-/spiel/031K0ECTVO000000VS5489BTVSRD0UH9",
    "turnier": false
   }
  ]
