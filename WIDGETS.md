@@ -37,7 +37,7 @@ Welches fussball.de-Widget dahintersteckt, steht in `widgets.json`. Muss ein Wid
 ## Spieltag-Kalender
 
 Eigener Kalender aller Mannschaften für den roten Spieltag-Streifen: https://myhometsv.github.io/fussball-widgets/spieltag/
-Braucht kein Widget bei fussball.de und keine Pflege zur neuen Saison. Nur wenn eine Mannschaft neu gemeldet wird, ggf. eine Regel in `spieltag/mannschaften.json` ergänzen (eine Mail an das Sammelpostfach der Abteilungsleitung weist darauf hin). Details im README.
+Braucht kein Widget bei fussball.de und keine Pflege zur neuen Saison. Nur wenn eine Mannschaft neu gemeldet wird, ggf. eine Regel in `spieltag/mannschaften.json` ergänzen (eine Mail an das Sammelpostfach der Abteilungsleitung weist darauf hin). Details im README. Wann die Abrufe laufen, steuert der Taktgeber-Flow in Office 365 (README, Abschnitt „Wann laufen die Abrufe?“).
 
 ## Tabellen der Jugend
 
