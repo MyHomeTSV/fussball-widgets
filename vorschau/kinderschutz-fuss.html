@@ -186,8 +186,12 @@ Auf den echten Seiten und in der GitHub-Vorschau passiert nichts. Kein Kleiner-Z
 .tm-liz.ks-auto,.tm-lizen.ks-nur{display:none}
 .tm-lizen.ks-solo{border-top:0;padding-top:8px}
 .t-ks b{background:#e2001a}.t-kitz b{background:#2e8b57}.t-jutz b{background:#0f7c8a}.t-basis b{background:#2b549e}.t-tw b{background:#4a4a4a}
-/* Kinderschutz-Pass schwarz (Stefan 14.12.2026), damit er sich von roten Knoepfen und weissen Abzeichen abhebt */
-.tm-liz.t-ks,.tm .tm-liz.t-ks{background:#161616;border-color:#161616;color:#fff}
+/* Kinderschutz-Pass rot mit grossem Kinderschutz-Logo, das links ueber den Chip hinaussteht (Entwurf B2, Stefan 17.12.2026).
+   Das Logo kommt per CSS in das <b>, das Markup der Chips (auch der automatischen aus chips.css) bleibt gleich. */
+.tm-liz.t-ks,.tm .tm-liz.t-ks{position:relative;background:#e2001a;border-color:#e2001a;color:#fff;font-weight:700;height:26px;box-sizing:border-box;padding:0 12px 0 28px;margin:4px 0 4px 20px;letter-spacing:.04em;overflow:visible}
+.tm-liz.t-ks b,.tm .tm-liz.t-ks b,.fs-h .fs-ks .tm-liz.t-ks b{position:absolute;z-index:2;left:-21px;top:-9px;width:49px;height:42px;border-radius:0;box-shadow:none;background:url("https://tsv-grossenkneten.de/files/tsv/content/fussball/kinderschutz/2026_ks-chip-logo.png") center/contain no-repeat;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+.tm-liz.t-ks b i{display:none}
+.tm .tm-liz.t-ks:hover{border-color:#b20a1e;background:#c8001a}
 /* KiTZ und JuTZ in der Schreibweise des NFV, nicht in Grossbuchstaben */
 .tm-liz.t-kitz,.tm-liz.t-jutz{text-transform:none;letter-spacing:.02em}
 .t-c b{background:linear-gradient(135deg,#e0a46a,#a0612b 55%,#cf8a4c)}
