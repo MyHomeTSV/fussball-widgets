@@ -1,7 +1,7 @@
 {
  "mannschaft": "1. Herren",
- "stand": "2026-12-17",
- "bis": "2027-04-08",
+ "stand": "2026-12-18",
+ "bis": "2027-04-09",
  "termine": [
   {
    "datum": "2027-01-09",
@@ -67,11 +67,31 @@
    },
    "ort_kennzeichen": {
     "heim": true,
+    "text": "Heimspiel"
+   },
+   "ort": "",
+   "status": "Abgesagt",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-sv-hansa-friesoythe/-/spiel/032EI8TCM8000000VS5489BTVU989P58",
+   "turnier": false
+  },
+  {
+   "datum": "2027-01-31",
+   "zeit": "13:00",
+   "art": "Herren",
+   "wettbewerb": "Bezirksfreundschaftsspiele",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "VfR Wardenburg",
+    "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I",
+    "team": "011MID91RC000000VTVG0001VTR8C1K7"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
     "text": "Heim am Esch"
    },
    "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
    "status": "",
-   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-sv-hansa-friesoythe/-/spiel/032EI8TCM8000000VS5489BTVU989P58",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-vfr-wardenburg/-/spiel/0331IHECKO000000VS5489BTVUE3G84H",
    "turnier": false
   },
   {
