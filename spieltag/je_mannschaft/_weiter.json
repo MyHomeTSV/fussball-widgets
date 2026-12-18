@@ -1,7 +1,7 @@
 {
- "abgerufen": "2026-12-17",
+ "abgerufen": "2026-12-18",
  "von": "2027-01-18",
- "bis": "2027-04-08",
+ "bis": "2027-04-09",
  "termine": [
   {
    "datum": "2027-01-23",
@@ -230,11 +230,35 @@
    },
    "ort_kennzeichen": {
     "heim": true,
+    "text": "Heimspiel"
+   },
+   "ort": "",
+   "status": "Abgesagt",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-sv-hansa-friesoythe/-/spiel/032EI8TCM8000000VS5489BTVU989P58",
+   "turnier": false
+  },
+  {
+   "datum": "2027-01-31",
+   "zeit": "13:00",
+   "art": "Herren",
+   "wettbewerb": "Bezirksfreundschaftsspiele",
+   "mannschaft": "1. Herren",
+   "reihenfolge": 1,
+   "fd_name": "TSV Grossenkneten",
+   "team_id": "011MIEKQ8K000000VTVG0001VTR8C1K7",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "VfR Wardenburg",
+    "logo": "00ES8GN80K00006MVV0AG08LVUPGND5I",
+    "team": "011MID91RC000000VTVG0001VTR8C1K7"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
     "text": "Heim am Esch"
    },
    "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
    "status": "",
-   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-sv-hansa-friesoythe/-/spiel/032EI8TCM8000000VS5489BTVU989P58",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-vfr-wardenburg/-/spiel/0331IHECKO000000VS5489BTVUE3G84H",
    "turnier": false
   },
   {
@@ -787,6 +811,30 @@
    "ort": "Rasenplatz, Jeddeloh II, HASKAMP-Arena (Flut), Wischenstr. 46, 26188 Edewecht",
    "status": "",
    "link": "https://www.fussball.de/spiel/ssv-jeddeloh-ue40-sg-swo-grossenkneten-ue40/-/spiel/031K0ECTVO000000VS5489BTVSRD0UH9",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-09",
+   "zeit": "20:00",
+   "art": "Herren",
+   "wettbewerb": "1.Kreisklasse",
+   "mannschaft": "2. Herren",
+   "reihenfolge": 2,
+   "fd_name": "TSV Grossenkneten II",
+   "team_id": "019O1G3HF8000000VV0AG80NVUQ1MD7G",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "TV Munderloh II",
+    "logo": "00ES8GN80K00006HVV0AG08LVUPGND5I",
+    "team": "011MIF4448000000VTVG0001VTR8C1K7"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-ii-tv-munderloh-ii/-/spiel/0317CT6FP8000000VS5489BUVSBBVPEU",
    "turnier": false
   }
  ]
