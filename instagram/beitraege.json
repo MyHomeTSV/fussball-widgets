@@ -2,6 +2,14 @@
   "konto": "tsvgrossenknetenfussball",
   "beitraege": [
     {
+      "id": "17931930081194058",
+      "datum": "2026-12-18",
+      "link": "https://www.instagram.com/p/DhGkf1ciIJ1/",
+      "art": "album",
+      "text": "Der WINTERCUP 2026/2027 steht in den Startlöchern – und schon morgen (19.12.) geht es mit dem Hallenzauber los! 🏆⚽️ Freut euch auf …",
+      "bild": "bilder/17931930081194058.jpg"
+    },
+    {
       "id": "18350882743248230",
       "datum": "2026-12-16",
       "link": "https://www.instagram.com/reel/DhBA2GcoSrk/",
@@ -40,14 +48,6 @@
       "art": "video",
       "text": "Zukunft Vereint sagt Danke.❤️ 28 Tage, 317 Unterstützungen, 69.085 € für unseren Neubau Am Esch. Dahinter stehen noch viel mehr Menschen: …",
       "bild": "bilder/18129752008901915.jpg"
-    },
-    {
-      "id": "17874820068644155",
-      "datum": "2026-11-26",
-      "link": "https://www.instagram.com/p/DgNe6yHxmCk/",
-      "art": "bild",
-      "text": "Die Zwote beim Nikolausmarkt in Großenkneten! 🎄✨ Am 28.11. & 29.11. lädt unsere 2.Herren euch ein – auf dem Parkplatz zwischen Gemeinde …",
-      "bild": "bilder/17874820068644155.jpg"
     }
   ]
 }
