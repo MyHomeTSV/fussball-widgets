@@ -1,7 +1,7 @@
 {
  "mannschaft": "3. Herren",
- "stand": "2026-12-18",
- "bis": "2027-04-09",
+ "stand": "2026-12-19",
+ "bis": "2027-04-10",
  "termine": [
   {
    "datum": "2027-03-07",
@@ -81,6 +81,26 @@
    "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
    "status": "",
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-iii-vfl-stenum-iii/-/spiel/0317D059P8000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-10",
+   "zeit": "13:00",
+   "art": "Herren",
+   "wettbewerb": "2.Kreisklasse",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "TV Falkenburg II",
+    "logo": "00ES8GN80K000064VV0AG08LVUPGND5I",
+    "team": "011MIC6HDG000000VTVG0001VTR8C1K7"
+   },
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Ganderkesee"
+   },
+   "ort": "Rasenplatz, Falkenburg Platz A Flut., Alter Postweg 37, 27777 Ganderkesee",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tv-falkenburg-ii-tsv-grossenkneten-iii/-/spiel/0317D0590S000000VS5489BUVSBBVPEU",
    "turnier": false
   }
  ],
