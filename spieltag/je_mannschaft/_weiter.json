@@ -1,7 +1,7 @@
 {
- "abgerufen": "2026-12-19",
+ "abgerufen": "2026-12-20",
  "von": "2027-01-18",
- "bis": "2027-04-10",
+ "bis": "2027-04-11",
  "termine": [
   {
    "datum": "2027-01-23",
@@ -859,6 +859,30 @@
    "ort": "Rasenplatz, Falkenburg Platz A Flut., Alter Postweg 37, 27777 Ganderkesee",
    "status": "",
    "link": "https://www.fussball.de/spiel/tv-falkenburg-ii-tsv-grossenkneten-iii/-/spiel/0317D0590S000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-11",
+   "zeit": "15:00",
+   "art": "Herren",
+   "wettbewerb": "Bezirksliga",
+   "mannschaft": "1. Herren",
+   "reihenfolge": 1,
+   "fd_name": "TSV Grossenkneten",
+   "team_id": "011MIEKQ8K000000VTVG0001VTR8C1K7",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "VfL Oldenburg II",
+    "logo": "00ES8GN80K00007EVV0AG08LVUPGND5I",
+    "team": "011MIE6F58000000VTVG0001VTR8C1K7"
+   },
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Oldenburg"
+   },
+   "ort": "Kunstrasenplatz, OL, Hans-Prull-Stadion (Kunstrasen/Flut), Alexanderstr. 98, 26121 Oldenburg",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/vfl-oldenburg-ii-tsv-grossenkneten/-/spiel/0315G5PGO4000000VS5489BUVSBBVPEU",
    "turnier": false
   }
  ]

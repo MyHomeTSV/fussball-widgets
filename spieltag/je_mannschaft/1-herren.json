@@ -1,7 +1,7 @@
 {
  "mannschaft": "1. Herren",
- "stand": "2026-12-19",
- "bis": "2027-04-10",
+ "stand": "2026-12-20",
+ "bis": "2027-04-11",
  "termine": [
   {
    "datum": "2027-01-09",
@@ -252,6 +252,26 @@
    "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
    "status": "",
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-delmenhorster-tb/-/spiel/0315G5PI3S000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-11",
+   "zeit": "15:00",
+   "art": "Herren",
+   "wettbewerb": "Bezirksliga",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "VfL Oldenburg II",
+    "logo": "00ES8GN80K00007EVV0AG08LVUPGND5I",
+    "team": "011MIE6F58000000VTVG0001VTR8C1K7"
+   },
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Oldenburg"
+   },
+   "ort": "Kunstrasenplatz, OL, Hans-Prull-Stadion (Kunstrasen/Flut), Alexanderstr. 98, 26121 Oldenburg",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/vfl-oldenburg-ii-tsv-grossenkneten/-/spiel/0315G5PGO4000000VS5489BUVSBBVPEU",
    "turnier": false
   }
  ],
