@@ -1,5 +1,5 @@
 {
- "stand": "04.12.2026",
+ "stand": "20.12.2026",
  "partner": [
   {
    "name": "Hof Wilkens",
@@ -21,6 +21,13 @@
     "Meistershirts · 2. C-Jugend · 2026"
    ],
    "logo": "logos/edeka-hesse.png"
+  },
+  {
+   "name": "Volksbank eG Oldenburg-Land Delmenhorst",
+   "zeilen": [
+    "Defibrillator · Stadion · 2026"
+   ],
+   "logo": "logos/volksbank-eg-oldenburg-land-delmenhorst.png"
   },
   {
    "name": "RS Truckservice",
