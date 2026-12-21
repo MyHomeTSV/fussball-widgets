@@ -84,14 +84,14 @@ Einbau, Skript und Höhen: `tabellen/UEBERGABE_mannschaftsseiten.md`.
 
 ## Logo-Laufband „Danke an alle, die uns unterstützen“
 
-Band mit den Firmen, die Mannschaften oder das Stadion ausgestattet haben (Trikots, Jacken, Bälle, seit 20.12.2026 auch der Defibrillator der Volksbank): https://myhometsv.github.io/fussball-widgets/partner/
-In Contao als iframe, Höhe 158 px: `<iframe src="https://myhometsv.github.io/fussball-widgets/partner/" style="display:block;width:100%;height:158px;border:0" loading="lazy" title="Firmen, die unsere Mannschaften und unser Stadion ausgestattet haben"></iframe>`
+Band mit den Firmen und Förderern, die Mannschaften oder das Stadion ausgestattet haben (Trikots, Jacken, Bälle, seit 20.12.2026 der Defibrillator der Volksbank, seit 21.12.2026 auch Förderprogramme wie LAGFA-Mikroförderung und Lotto-Sport-Stiftung). Satz darüber in Contao (Element 9060): „Sie alle haben unsere Mannschaften und unser Stadion schon unterstützt.“ https://myhometsv.github.io/fussball-widgets/partner/
+In Contao als iframe, Höhe 158 px: `<iframe src="https://myhometsv.github.io/fussball-widgets/partner/" style="display:block;width:100%;height:158px;border:0" loading="lazy" title="Firmen und Förderer, die unsere Mannschaften und unser Stadion unterstützen"></iframe>`
 
 - Läuft langsam durch und hält an, wenn man mit der Maus darüberfährt; am Handy langsamer. Wer „weniger Bewegung“ eingestellt hat, sieht eine ruhige Reihe zum Wischen.
 - Die Kästen sind bewusst nicht verlinkt, auch wenn in der Excel eine Webseite steht.
 - Fehlt ein Logo, steht der Firmenname als Schriftzug im Kasten.
 
-**Pflege:** Einzige Quelle ist die Excel `Sponsoren_Kleidung_Logos.xlsx` im SharePoint (16_VeranstaltungenUndProjekte/2026-12 Homepage Relaunch Fußball, Blatt „Kleidungssponsoren“, Logos in `02_Logos`). Neue Zeile eintragen, Logo in `02_Logos/Mannschaftssponsoren` legen. Danach im Chat Bescheid sagen: Claude lädt Excel und Logos, führt `partner/aus_excel.py <Excel> <Ordner 02_Logos>` aus und lädt `partner.json` und `partner/logos` hoch. Am Code muss niemand etwas ändern.
+**Pflege:** Einzige Quelle ist die Excel `Sponsoren_Kleidung_Logos.xlsx` im SharePoint (16_VeranstaltungenUndProjekte/2026-12 Homepage Relaunch Fußball, Blatt „Kleidungssponsoren“, Logos in `02_Logos`). Neue Zeile eintragen (auch Förderer wie Stiftungen oder Förderprogramme, wenn wir mit ihnen werben dürfen), Logo in `02_Logos/Mannschaftssponsoren` legen. Danach im Chat Bescheid sagen: Claude lädt Excel und Logos, führt `partner/aus_excel.py <Excel> <Ordner 02_Logos>` aus und lädt `partner.json` und `partner/logos` hoch. Am Code muss niemand etwas ändern.
 
 Regeln von `aus_excel.py`: je Firma ein Kasten (mehrere Zeilen derselben Firma werden zusammengefasst), Zeile darunter „Was · Mannschaft · Jahr“. Nicht ins Band kommen „Nachwuchsförderer (Kollektiv)“ (die stehen auf der Tafel) und alte Einträge ohne Logo „vor dem Zwei-Jahres-Zeitraum“. Optionale Spalten in der Excel: „Im Band“ (ja/nein) und „Zeile im Band“ (eigener Text).
 
