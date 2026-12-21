@@ -33,6 +33,7 @@ Auf den Mannschaftsseiten bekommt jede Trainerkarte mit TSV-Mailadresse einen ve
    - Steigt die Zahl, lautet der Commit-Text z. B. `HINWEIS Kinderschutz-Pass: 1 gültiger Pass ohne Zuordnung auf der
      Homepage: KSP-1023`. Der Flow „Fußballseite: Störungen melden“ ersetzt die Passnummern in der Mail durch
      „Name (KSP-…)“ aus der Pass-Liste im SharePoint.
+     Getestet am 21.12.2026 mit einer Testmeldung (Commit mit diesem Text, ohne Änderung an den Daten).
 5. **Seiten** binden `chips.css` per `@import` im Element 01 ein (kein JavaScript, das filtert Contao heraus).
    Code dafür: `bauen.py` der Mannschaftsseiten (`KS_SALZ`, `ks_namen`, `ks_schluessel`, `ks_chip`, `lizenzen`),
    auf der Fußball-Startseite bekommen die Vorstandskarten den Chip über `ks_chip` (bauen_start.py).
