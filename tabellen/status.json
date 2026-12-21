@@ -1,117 +1,91 @@
 {
   "mannschaften": {
     "1-herren": {
-      "letzter_versuch": "2026-12-20T22:45:14+01:00",
-      "letzter_erfolg": "2026-12-20T22:45:14+01:00",
+      "letzter_versuch": "2026-12-21T01:44:58+01:00",
+      "letzter_erfolg": "2026-12-21T01:44:58+01:00",
       "fehler": "",
       "hinweise": [],
-      "bestaetigt": "2026-12-20T22:45:14+01:00"
+      "bestaetigt": "2026-12-21T01:44:58+01:00"
     },
     "2-herren": {
-      "letzter_versuch": "2026-12-20T22:45:14+01:00",
-      "letzter_erfolg": "2026-12-20T22:45:14+01:00",
+      "letzter_versuch": "2026-12-21T01:44:58+01:00",
+      "letzter_erfolg": "2026-12-21T01:44:58+01:00",
       "fehler": "",
       "hinweise": [],
-      "bestaetigt": "2026-12-20T22:45:14+01:00"
+      "bestaetigt": "2026-12-21T01:44:58+01:00"
     },
     "3-herren": {
-      "letzter_versuch": "2026-12-20T22:45:14+01:00",
-      "letzter_erfolg": "2026-12-20T22:45:14+01:00",
+      "letzter_versuch": "2026-12-21T01:44:58+01:00",
+      "letzter_erfolg": "2026-12-21T01:44:58+01:00",
       "fehler": "",
       "hinweise": [],
-      "bestaetigt": "2026-12-20T22:45:14+01:00"
+      "bestaetigt": "2026-12-21T01:44:58+01:00"
     },
     "a-jugend": {
-      "letzter_versuch": "2026-12-20T22:45:14+01:00",
-      "letzter_erfolg": "2026-12-20T22:45:14+01:00",
+      "letzter_versuch": "2026-12-21T01:44:58+01:00",
+      "letzter_erfolg": "2026-12-21T01:44:58+01:00",
       "fehler": "",
       "hinweise": [],
-      "bestaetigt": "2026-12-20T22:45:14+01:00"
+      "bestaetigt": "2026-12-21T01:44:58+01:00"
     },
     "b-jugend": {
-      "letzter_versuch": "2026-12-20T22:45:14+01:00",
-      "letzter_erfolg": "2026-12-20T22:45:14+01:00",
+      "letzter_versuch": "2026-12-21T01:44:58+01:00",
+      "letzter_erfolg": "2026-12-21T01:44:58+01:00",
       "fehler": "",
       "hinweise": [
         "TV Dötlingen (9er): Kuerzel zg."
       ],
-      "bestaetigt": "2026-12-20T22:45:14+01:00"
+      "bestaetigt": "2026-12-21T01:44:58+01:00"
     },
     "c1-jugend": {
-      "letzter_versuch": "2026-12-20T22:45:14+01:00",
-      "letzter_erfolg": "2026-12-20T22:45:14+01:00",
+      "letzter_versuch": "2026-12-21T01:44:58+01:00",
+      "letzter_erfolg": "2026-12-21T01:44:58+01:00",
       "fehler": "",
       "hinweise": [],
-      "bestaetigt": "2026-12-20T22:45:14+01:00"
+      "bestaetigt": "2026-12-21T01:44:58+01:00"
     },
     "c2-jugend": {
-      "letzter_versuch": "2026-12-20T22:45:14+01:00",
-      "letzter_erfolg": "2026-12-20T22:45:14+01:00",
+      "letzter_versuch": "2026-12-21T01:44:58+01:00",
+      "letzter_erfolg": "2026-12-21T01:44:58+01:00",
       "fehler": "",
       "hinweise": [],
-      "bestaetigt": "2026-12-20T22:45:14+01:00"
+      "bestaetigt": "2026-12-21T01:44:58+01:00"
     },
     "d1-jugend": {
-      "letzter_versuch": "2026-12-20T22:45:14+01:00",
-      "letzter_erfolg": "2026-12-20T22:45:14+01:00",
+      "letzter_versuch": "2026-12-21T01:44:58+01:00",
+      "letzter_erfolg": "2026-12-21T01:44:58+01:00",
       "fehler": "",
       "hinweise": [],
-      "bestaetigt": "2026-12-20T22:45:14+01:00"
+      "bestaetigt": "2026-12-21T01:44:58+01:00"
     },
     "d2-jugend": {
-      "letzter_versuch": "2026-12-20T22:45:14+01:00",
-      "letzter_erfolg": "2026-12-20T22:45:14+01:00",
+      "letzter_versuch": "2026-12-21T01:44:58+01:00",
+      "letzter_erfolg": "2026-12-21T01:44:58+01:00",
       "fehler": "",
       "hinweise": [
         "Summe der Tore ungleich Summe der Gegentore (z. B. Wertung ohne Tore)"
       ],
-      "bestaetigt": "2026-12-20T22:45:14+01:00"
+      "bestaetigt": "2026-12-21T01:44:58+01:00"
     },
     "e1-jugend": {
-      "letzter_versuch": "2026-12-20T22:45:14+01:00",
+      "letzter_versuch": "2026-12-21T01:44:58+01:00",
       "hinweise": [],
-      "letzter_erfolg": "2026-12-20T22:45:14+01:00",
-      "bestaetigt": "2026-12-20T22:45:14+01:00",
+      "letzter_erfolg": "2026-12-21T01:44:58+01:00",
+      "bestaetigt": "2026-12-21T01:44:58+01:00",
       "fehler": ""
     },
     "e2-jugend": {
-      "letzter_versuch": "2026-12-20T22:45:14+01:00",
+      "letzter_versuch": "2026-12-21T01:44:58+01:00",
       "hinweise": [],
-      "letzter_erfolg": "2026-12-20T22:45:14+01:00",
-      "bestaetigt": "2026-12-20T22:45:14+01:00",
+      "letzter_erfolg": "2026-12-21T01:44:58+01:00",
+      "bestaetigt": "2026-12-21T01:44:58+01:00",
       "fehler": ""
     }
   },
   "letzter_lauf": {
-    "zeit": "2026-12-20T22:45:14+01:00",
-    "modus": "abend",
+    "zeit": "2026-12-21T01:44:58+01:00",
+    "modus": "alle",
     "fehler": "",
-    "punktspiele": [
-      "1-herren",
-      "2-herren",
-      "3-herren",
-      "a-jugend",
-      "b-jugend",
-      "c1-jugend",
-      "c2-jugend",
-      "d1-jugend",
-      "d2-jugend",
-      "e1-jugend",
-      "e2-jugend"
-    ],
-    "nachgeholt": [
-      "1-herren",
-      "2-herren",
-      "3-herren",
-      "a-jugend",
-      "b-jugend",
-      "c1-jugend",
-      "c2-jugend",
-      "d1-jugend",
-      "d2-jugend",
-      "e1-jugend",
-      "e2-jugend"
-    ],
     "ok": 11,
     "pause": 0,
     "fehlgeschlagen": 0
@@ -121,5 +95,11 @@
   "stoerung_text": "",
   "hinweise": [],
   "_hinweis": "stoerung = true: mindestens eine Tabelle laesst sich seit mehr als 24 Stunden nicht holen. hinweise: neue oder verschwundene Mannschaften, ungewoehnlich lange Pause. Der Flow in Office 365 meldet beides an das Sammelpostfach der Abteilungsleitung. letzter_lauf.zeit aendert sich bei jedem Lauf und dient als Lebenszeichen fuer den Waechter.",
-  "uebergangen": {}
+  "uebergangen": {
+    "02N730MQG0000000VS5489B2VUET0P3R": {
+      "name": "B-Junioren - JSG Grossenkneten",
+      "geprueft": "2026-12-21",
+      "wettbewerbe": []
+    }
+  }
 }
