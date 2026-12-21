@@ -4,6 +4,7 @@
  "letztes_signal": "2026-12-21",
  "gueltige_paesse": 13,
  "unlesbare_zeilen": 0,
- "ohne_karte": 2,
+ "ohne_karte": 1,
+ "ohne_karte_nr": [],
  "stand": "2026-12-21"
 }
