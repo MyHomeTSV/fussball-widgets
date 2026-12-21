@@ -12,16 +12,27 @@ Auf den Mannschaftsseiten bekommt jede Trainerkarte mit TSV-Mailadresse einen ve
    E-Mail, Gültig bis und Bereich aus (Aktion „Auswählen“) und schickt GitHub über den
    Baustein „GitHub – Create a repository dispatch event“ ein Signal.
    - Owner `MyHomeTSV`, Repository `fussball-widgets`, Event Name `kinderschutz-paesse`
-   - Event Payload: `{"paesse": [ {"name": "...", "mail": "...", "bis": "03.12.2027", "bereich": "Fußballabteilung"}, ... ]}`
+   - Event Payload: `{"paesse": [ {"name": "...", "mail": "...", "bis": "03.12.2027", "bereich": "Fußballabteilung", "nr": "KSP-1015"}, ... ]}`
 3. **GitHub** (`.github/workflows/kinderschutz.yml`, `abgleich.py`):
    - macht aus Name und Mail unkenntliche Schlüssel (Prüfsummen). Namen und Mails werden nirgends gespeichert.
    - Erkannt wird am Namen (Reihenfolge, Groß/klein, Umlaute egal, Spitzname in Klammern zählt) ODER an der
      Mail. Eine private Mail im Pass ist also kein Problem, solange der Name passt.
    - schreibt `paesse.json` (nur Schlüssel und Ablaufdatum), `chips.css` und `status.json`.
    - läuft zusätzlich jeden Tag ohne Signal, damit abgelaufene Pässe von selbst verschwinden.
-4. **Hinweis „ohne_karte“** in `status.json`: gültige Pässe, zu denen keine Karte auf den Fußballseiten passt
+4. **Hinweis „ohne_karte“** in `status.json`: gültige Pässe, zu denen auf der Homepage keine Zuordnung passt
    (Tippfehler, zweiter Vorname, anderer Spitzname, steht auf keiner Seite). Keine Störung, sondern Routine:
    in `mannschaften.json` bei der Person `"ks_namen": ["…"]` oder `"ks_mail": "…"` ergänzen und neu bauen.
+   - Geprüft werden die Fußballseiten in `vorschau/` (Trainerkarten, Vorstand auf der Startseite) und die
+     weiteren Seiten in `WEITERE_SEITEN` in `abgleich.py` (seit 21.12.2026: die Kinderschutz-Seite
+     https://tsv-grossenkneten.de/kinderschutzkonzeptfussball mit den Ansprechpartnern). Diese Seiten werden
+     bei jedem Lauf live gelesen. Zählt jeder Chip-Schlüssel `ks-…`. Klappt der Abruf nicht, gilt der letzte Stand aus
+     `seiten_schluessel.json` (nur Schlüssel), damit ein Ausfall der Homepage keinen falschen Hinweis auslöst.
+     Weitere Seiten einfach in `WEITERE_SEITEN` ergänzen.
+   - `ohne_karte_nr` nennt die Passnummern dazu (keine Namen, das Repo ist öffentlich). Dafür schickt der Flow
+     „Homepage-Abgleich“ seit 21.12.2026 im Signal zusätzlich `"nr": "KSP-…"` mit; `paesse.json` speichert sie.
+   - Steigt die Zahl, lautet der Commit-Text z. B. `HINWEIS Kinderschutz-Pass: 1 gültiger Pass ohne Zuordnung auf der
+     Homepage: KSP-1023`. Der Flow „Fußballseite: Störungen melden“ ersetzt die Passnummern in der Mail durch
+     „Name (KSP-…)“ aus der Pass-Liste im SharePoint.
 5. **Seiten** binden `chips.css` per `@import` im Element 01 ein (kein JavaScript, das filtert Contao heraus).
    Code dafür: `bauen.py` der Mannschaftsseiten (`KS_SALZ`, `ks_namen`, `ks_schluessel`, `ks_chip`, `lizenzen`),
    auf der Fußball-Startseite bekommen die Vorstandskarten den Chip über `ks_chip` (bauen_start.py).

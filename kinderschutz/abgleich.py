@@ -32,6 +32,7 @@ import os
 import re
 import sys
 import unicodedata
+import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -40,6 +41,13 @@ DATEN = ORDNER / "paesse.json"      # nur Schlüssel und Ablaufdatum, keine Name
 STATUS = ORDNER / "status.json"
 VORSCHAU = ORDNER.parent / "vorschau"    # dort stehen alle Fußballseiten mit ihren Karten-Schlüsseln
 CSS = ORDNER / "chips.css"
+SEITEN_CACHE = ORDNER / "seiten_schluessel.json"   # Schlüssel der weiteren Seiten vom letzten erfolgreichen Abruf
+
+# Weitere öffentliche Seiten, auf denen Personen mit ihrer Rolle stehen (nicht im Repo gebaut).
+# Wer dort mit Chip-Schlüssel (ks-…) steht, gilt als zugeordnet. Weitere Seiten einfach ergänzen.
+WEITERE_SEITEN = {
+    "Kinderschutz-Seite": "https://tsv-grossenkneten.de/kinderschutzkonzeptfussball",
+}
 
 SALZ = "TSV-Grossenkneten-Kinderschutz-Pass:"
 MAX_TAGE_OHNE_FLOW = 3
@@ -133,23 +141,50 @@ def auswerten(paesse):
         mail = str(z.get("mail") or z.get("E-Mail") or "").strip()
         bereich = str(z.get("bereich") or z.get("Bereich") or BEREICH).strip().lower()
         bis = datum(z.get("bis") or z.get("Gültig bis"))
+        nr = str(z.get("nr") or z.get("Passnummer") or "").strip()
         if bereich != BEREICH:
             continue  # Pässe außerhalb der Fußballabteilung zeigen wir nicht auf den Fußballseiten
         keys = schluessel(name, mail)
         if not keys or bis is None:
             unlesbar += 1
             continue
-        ergebnis.append({"k": keys, "bis": bis.isoformat()})
+        eintrag = {"k": keys, "bis": bis.isoformat()}
+        if re.fullmatch(r"KSP-\d+", nr):
+            eintrag["nr"] = nr  # nur die Passnummer, kein Name
+        ergebnis.append(eintrag)
     ergebnis.sort(key=lambda x: x["k"])
     return ergebnis, unlesbar
 
 
+def _ks_keys(text: str) -> set:
+    return set(re.findall(r"\bks-(?:hat-)?([0-9a-f]{12})\b", text))
+
+
+def seiten_schluessel() -> set:
+    """Schlüssel von den weiteren Seiten (live abgerufen). Klappt der Abruf nicht, gilt der letzte
+    erfolgreiche Stand, damit ein kurzer Ausfall der Homepage keinen falschen Hinweis auslöst."""
+    cache = lade(SEITEN_CACHE, {})
+    neu = {}
+    for name, url in WEITERE_SEITEN.items():
+        try:
+            anfrage = urllib.request.Request(url, headers={"User-Agent": "fussball-widgets-kinderschutz"})
+            with urllib.request.urlopen(anfrage, timeout=30) as antwort:
+                text = antwort.read().decode("utf-8", errors="ignore")
+            neu[name] = sorted(_ks_keys(text))
+        except Exception as e:
+            print(f"{name} nicht abrufbar ({e}), letzter Stand gilt.")
+            neu[name] = cache.get(name, [])
+    if neu != cache:
+        SEITEN_CACHE.write_text(json.dumps(neu, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return {k for keys in neu.values() for k in keys}
+
+
 def karten_schluessel() -> set:
-    """Alle Schlüssel, die auf den Fußballseiten (Vorschau) an einer Karte stehen."""
+    """Alle Schlüssel, die auf den Fußballseiten (Vorschau) oder den weiteren Seiten an einer Karte stehen."""
     keys = set()
     for f in VORSCHAU.glob("*.html"):
-        keys |= set(re.findall(r"\bks-([0-9a-f]{12})\b", f.read_text(encoding="utf-8", errors="ignore")))
-    return keys
+        keys |= _ks_keys(f.read_text(encoding="utf-8", errors="ignore"))
+    return keys | seiten_schluessel()
 
 
 def ist_gueltig(pass_: dict, stichtag: dt.date) -> bool:
@@ -213,7 +248,9 @@ def main():
 
     css, anzahl = css_bauen(daten.get("paesse") or [], tag)
     karten = karten_schluessel()
-    ohne_karte = sum(1 for x in daten["paesse"] if ist_gueltig(x, tag) and not set(x["k"]) & karten)
+    ohne = [x for x in daten["paesse"] if ist_gueltig(x, tag) and not set(x["k"]) & karten]
+    ohne_karte = len(ohne)
+    ohne_karte_nr = sorted(x.get("nr", "") for x in ohne if x.get("nr"))
     DATEN.write_text(json.dumps(daten, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     CSS.write_text(css, encoding="utf-8")
 
@@ -226,6 +263,8 @@ def main():
         # Hinweis, keine Störung: gültiger Pass, zu dem keine Karte passt (Tippfehler, zweiter Vorname,
         # Spitzname, Person steht auf keiner Seite). Lösung: "ks_namen" oder "ks_mail" in mannschaften.json.
         "ohne_karte": ohne_karte,
+        # Passnummern dazu (keine Namen). Den Namen ergänzt der Störungs-Flow aus der Pass-Liste.
+        "ohne_karte_nr": ohne_karte_nr,
     }
     # Datum nur bei Änderung des Inhalts mitschreiben, damit nicht jeder Lauf einen Commit erzeugt
     if {k: v for k, v in status_alt.items() if k != "stand"} != status:
