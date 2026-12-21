@@ -10,7 +10,7 @@
     Einbindung in Contao als iframe (Contao filtert JavaScript, deshalb läuft das Band hier):
       <iframe src="https://myhometsv.github.io/fussball-widgets/partner/"
               style="display:block;width:100%;height:158px;border:0" loading="lazy"
-              title="Firmen, die unsere Mannschaften ausgestattet haben"></iframe>
+              title="Firmen und Förderer, die unsere Mannschaften und unser Stadion unterstützen"></iframe>
     Daten: partner.json, erzeugt mit aus_excel.py aus der Excel im SharePoint (siehe WIDGETS.md).
   -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700">
@@ -41,7 +41,7 @@
   </style>
 </head>
 <body>
-  <div id="band" aria-label="Firmen, die unsere Mannschaften und unser Stadion ausgestattet haben"><div id="spur"></div></div>
+  <div id="band" aria-label="Firmen und Förderer, die unsere Mannschaften und unser Stadion unterstützen"><div id="spur"></div></div>
   <script>
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
     function kasten(p, doppelt) {
