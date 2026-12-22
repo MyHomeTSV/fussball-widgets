@@ -2,6 +2,53 @@
  "mannschaft": "1. C-Jugend U15",
  "stand": "2026-12-22",
  "bis": "2027-04-13",
- "termine": [],
+ "termine": [
+  {
+   "datum": "2027-01-23",
+   "zeit": "10:14",
+   "art": "C-Junioren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "JSG Stenum/Bookholzberg U15 II",
+     "logo": "00ES8GN80K00006JVV0AG08LVUPGND5I",
+     "team": "02QNDUJ4H8000000VS5489B1VUTHSI7G"
+    },
+    {
+     "name": "VFL Wittekind-Wildeshausen II",
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "02N5ODMIQ4000000VS5489B2VTUPOD5G"
+    },
+    {
+     "name": "JSG Delmenhorst U15 I",
+     "logo": "00ES8GN7U4000043VV0AG08LVUPGND5I",
+     "team": "0325LI4H7O000000VS5489BRVUOK2ECN"
+    },
+    {
+     "name": "JSG Hude/Wüsting I",
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "02N6QEAOPG000000VS5489B1VULPJ8NH"
+    },
+    {
+     "name": "SV Atlas Delmenhorst",
+     "logo": "01DBP4HPIG000000VV0AG811VS3T747R",
+     "team": "02UGNQSK60000000VS5489BSVS7PO6K9"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim in der Halle Am Esch"
+   },
+   "ort": "Halle, Großenkneten, Sporthalle Am Esch, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/jsg-grossenkneten-i-jsg-stenum-bookholzberg-u15-ii/-/spiel/0332T9VQIS000000VS5489BTVUE3G84H",
+   "turnier": true,
+   "spiele": 5,
+   "bis": "13:16",
+   "turnier_von": "10:00",
+   "turnier_bis": "13:16"
+  }
+ ],
  "_hinweis": "Naechste Spiele dieser Mannschaft fuer die Mannschaftsseite. stand = Tag des letzten erfolgreichen Abrufs, bis = so weit reichen die Daten. Keine Termine = Pause."
 }
