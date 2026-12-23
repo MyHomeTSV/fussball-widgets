@@ -1,12 +1,12 @@
 {
  "stoerung": false,
  "fehler": "",
- "letztes_signal": "2026-12-22",
- "gueltige_paesse": 13,
+ "letztes_signal": "2026-12-23",
+ "gueltige_paesse": 17,
  "unlesbare_zeilen": 0,
  "ohne_karte": 1,
  "ohne_karte_nr": [
   "KSP-1023"
  ],
- "stand": "2026-12-22"
+ "stand": "2026-12-23"
 }
