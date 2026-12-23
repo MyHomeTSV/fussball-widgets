@@ -1,7 +1,7 @@
 {
- "abgerufen": "2026-12-22",
+ "abgerufen": "2026-12-23",
  "von": "2027-01-25",
- "bis": "2027-04-13",
+ "bis": "2027-04-14",
  "termine": [
   {
    "datum": "2027-01-31",
@@ -218,6 +218,91 @@
    "status": "",
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-ii-sv-bw-ramsloh/-/spiel/032LN54FFC000000VS5489BUVT7T9F23",
    "turnier": false
+  },
+  {
+   "datum": "2027-02-21",
+   "zeit": "10:17",
+   "art": "D-Junioren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "mannschaft": "1. D-Jugend U13",
+   "reihenfolge": 14,
+   "fd_name": "JSG Grossenkneten U13",
+   "team_id": "03257DBQ7C000000VS5489BSVTGFBIDF",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "TSV Ganderkesee U 13 I",
+     "logo": "00ES8GN80K000065VV0AG08LVUPGND5I",
+     "team": "02N48MOR94000000VS5489B2VTUPOD5G"
+    },
+    {
+     "name": "TUS Hasbergen U13 II",
+     "logo": "00ES8GN7U4000047VV0AG08LVUPGND5I",
+     "team": "032FB3C2OK000000VS5489BRVV1OCL2F"
+    },
+    {
+     "name": "TV Munderloh U13",
+     "logo": "00ES8GN80K00006HVV0AG08LVUPGND5I",
+     "team": "02QSFM95MC000000VS5489B1VUTHSI7G"
+    },
+    {
+     "name": "SF Wüsting-Altmoorhausen U13",
+     "logo": "00ES8GN80K00006OVV0AG08LVUPGND5I",
+     "team": "02N7176FJK000000VS5489B2VUET0P3R"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Hude"
+   },
+   "ort": "Halle, Sportarena Wüsting, An der Schule 25, 27798 Hude",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/jsg-grossenkneten-u13-3-tsv-ganderkesee-u-13-i/-/spiel/0330CG5K5S000000VS5489BUVVBS2TP8",
+   "turnier": true,
+   "spiele": 4,
+   "bis": "12:16",
+   "turnier_von": "10:00",
+   "turnier_bis": "12:33"
+  },
+  {
+   "datum": "2027-02-21",
+   "zeit": "14:14",
+   "art": "D-Junioren",
+   "wettbewerb": "Hallen-Kreisturnier",
+   "mannschaft": "2. D-Jugend U13",
+   "reihenfolge": 15,
+   "fd_name": "JSG Grossenkneten U13 2",
+   "team_id": "0323MMKUD0000000VS5489BRVSFQFD2E",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": [
+    {
+     "name": "VFL Wittekind-Wildeshausen U13 I",
+     "logo": "00ES8GN80K00006NVV0AG08LVUPGND5I",
+     "team": "02N5OEMMO8000000VS5489B2VTUPOD5G"
+    },
+    {
+     "name": "FC Hude U13 I",
+     "logo": "00ES8GN80K00006EVV0AG08LVUPGND5I",
+     "team": "02N6QFI02K000000VS5489B1VULPJ8NH"
+    },
+    {
+     "name": "JSG Wardenburg U13",
+     "logo": "00ES8GN80K00006KVV0AG08LVUPGND5I",
+     "team": "0326IT7HAK000000VS5489BSVSDJK3VH"
+    }
+   ],
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Ganderkesee"
+   },
+   "ort": "Halle, Sporthalle VfL Stenum, Zur Ollen 30, 27777 Ganderkesee",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/vfl-wittekind-wildeshausen-u13-i-jsg-grossenkneten-u13-2/-/spiel/0330CF9DDO000000VS5489BUVVBS2TP8",
+   "turnier": true,
+   "spiele": 3,
+   "bis": "16:06",
+   "turnier_von": "14:00",
+   "turnier_bis": "16:06"
   },
   {
    "datum": "2027-02-26",
