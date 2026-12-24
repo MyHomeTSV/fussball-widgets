@@ -1,7 +1,7 @@
 {
- "abgerufen": "2026-12-23",
+ "abgerufen": "2026-12-24",
  "von": "2027-01-25",
- "bis": "2027-04-14",
+ "bis": "2027-04-15",
  "termine": [
   {
    "datum": "2027-01-31",
@@ -758,6 +758,30 @@
    "ort": "Kunstrasenplatz, OL, Hans-Prull-Stadion (Kunstrasen/Flut), Alexanderstr. 98, 26121 Oldenburg",
    "status": "",
    "link": "https://www.fussball.de/spiel/vfl-oldenburg-ii-tsv-grossenkneten/-/spiel/0315G5PGO4000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-15",
+   "zeit": "19:30",
+   "art": "Herren Ü40",
+   "wettbewerb": "1.Kreisklasse",
+   "mannschaft": "Ü40",
+   "reihenfolge": 5,
+   "fd_name": "SG SWO/Großenkneten Ü40",
+   "team_id": "0207TJ8IV8000000VS548985VSL7HPD7",
+   "logo": "00ES8GN80K00007AVV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "SG Westerloy/Ocholt Ü40",
+    "logo": "00ES8GN7SS00009TVV0AG08LVUPGND5I",
+    "team": "0164DV19HK000000VV0AG80NVTUFHGK9"
+   },
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Hatten"
+   },
+   "ort": "Kunstrasenplatz, Sandkrug, A-Platz (Kunstrasen/Flut), Am Sportplatz 21, 26209 Hatten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/sg-swo-grossenkneten-ue40-sg-westerloy-ocholt-ue40/-/spiel/031K0ECTS4000000VS5489BTVSRD0UH9",
    "turnier": false
   }
  ]
