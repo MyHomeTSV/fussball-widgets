@@ -308,17 +308,6 @@ Auf den echten Seiten und in der GitHub-Vorschau passiert nichts. Kein Kleiner-Z
 .fs-zahl{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .fs-claim{font-size:24px;font-weight:700;margin-top:2px}
 .fs-text{font-size:17px;margin-top:8px;max-width:760px}
-.fs-ehren{margin-top:16px;max-width:900px;position:relative;overflow:hidden;background:#fff;color:#262626;box-shadow:0 2px 6px rgba(0,0,0,.2);padding:14px 170px 16px 22px}
-.fs-ehren-k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#777}
-.fs-ehren-t{font-size:30px;line-height:1.05;font-weight:700;text-transform:uppercase;color:#e2001a;margin:2px 0 4px}
-.fs-ehren-s{font-size:19px;font-weight:700;margin-bottom:6px}
-.fs-ehren-d{font-size:15px;line-height:1.45;color:#444}
-.fs-ehren-h{position:absolute;right:26px;top:50%;width:130px;height:100px;transform:translateY(-50%)}
-.fs-ehren-h i{position:absolute;line-height:1}  /* Klassen mit fs-: "h1" ist im Theme (Bootstrap) eine Ueberschrift und ueberschreibt die Icon-Schrift (Stefan 09.12.) */
-.fs-ehren-h .fs-h1{left:0;top:4px;font-size:84px;color:#e2001a;transform:rotate(-12deg)}
-.fs-ehren-h .fs-h2w,.fs-ehren-h .fs-h2r{right:0;top:18px;font-size:72px;transform:rotate(10deg)}
-.fs-ehren-h .fs-h2w{color:#fff}.fs-ehren-h .fs-h2r{color:#e2001a}
-@media (max-width:700px){.fs-ehren{padding:10px 12px 12px}.fs-ehren-t{font-size:22px;padding-right:70px}.fs-ehren-s{font-size:16px}.fs-ehren-d{font-size:14px}.fs-ehren-h{top:12px;right:10px;transform:none;width:70px;height:52px}.fs-ehren-h .fs-h1{font-size:44px}.fs-ehren-h .fs-h2w,.fs-ehren-h .fs-h2r{font-size:38px;top:8px}}
 .fs-knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .fs-sec{margin-top:8px}
 .fs-wege{display:flex;flex-wrap:wrap;gap:12px}
@@ -542,6 +531,89 @@ Auf den echten Seiten und in der GitHub-Vorschau passiert nichts. Kein Kleiner-Z
 .fs-h .fs-ks .tm-liz{font-size:10px;padding-right:6px;gap:4px}
 }
 </style>
+<style>
+.sf{position:relative;height:236px;margin-top:16px;background:#fff;color:#262626;box-shadow:0 2px 8px rgba(0,0,0,.28);overflow:hidden;font-family:'Roboto Condensed',Arial,sans-serif}
+.sf *{box-sizing:border-box}
+.sf-bahn{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sf-bahn::-webkit-scrollbar{display:none}
+.sf-k{position:relative;flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.sf-i{position:relative;z-index:2;width:58%;height:100%;padding:20px 0 20px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.sf-t{font-size:30px;line-height:1.06;font-weight:700;text-transform:uppercase;color:#e2001a;text-wrap:balance}
+.sf-d{font-size:16px;line-height:1.4;color:#444;margin:8px 0 14px}
+.sf a.sf-b{display:inline-block;background:#e2001a;color:#fff;font-weight:700;font-size:16px;line-height:1.25;padding:10px 20px;border-radius:999px;text-decoration:none}
+.sf a.sf-b::after{content:"";position:absolute;inset:0;width:172.5%}
+.sf-k:hover a.sf-b{background:#b20a1e}
+.sf a.sf-b:focus-visible,.sf button:focus-visible{outline:3px solid #262626;outline-offset:2px}
+/* Bild im Anstosskreis: runder Ausschnitt mit weisser und roter Linie */
+.sf-m{position:absolute;z-index:1;top:50%;right:-150px;width:400px;height:400px;transform:translateY(-50%);border-radius:50%;background:#fff;border:4px solid #e2001a;box-shadow:inset 0 0 0 5px #fff;padding:5px}
+.sf-f{position:absolute;inset:5px;border-radius:50%;overflow:hidden;background-color:#e2001a}
+.sf-s{position:absolute;left:0;top:72px;width:246px;height:240px;background-size:cover;background-repeat:no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.sf-foto .sf-s{left:0;width:250px}
+.m-herzen .sf-f,.m-signet .sf-f{background:#f5f3f1}
+.sf-s i{line-height:1;position:absolute}
+.m-herzen .fs-h1{left:44px;top:48px;font-size:112px;color:#e2001a;transform:rotate(-12deg)}
+.m-herzen .fs-h2,.m-herzen .fs-h3{left:124px;top:84px;font-size:92px;transform:rotate(10deg)}
+.m-herzen .fs-h2{color:#f5f3f1}.m-herzen .fs-h3{color:#e2001a}
+.m-signet .sf-s{background-size:auto 150px;background-position:54% 50%}
+.m-jahr .sf-s{font-weight:700;font-size:86px;letter-spacing:-.03em;line-height:1;padding-left:4px}
+.m-zehn .sf-s{font-weight:700;font-size:108px;letter-spacing:-.02em;line-height:1}
+.m-jahr .sf-s img{display:block;width:78px;height:78px;margin:0 4px;border-radius:50%}
+.m-wintercup .sf-s{flex-direction:column;font-weight:700;font-style:italic;font-size:54px;line-height:.92;text-transform:uppercase;padding-left:14px}
+.m-wintercup small{font-size:21px;line-height:1;margin-top:12px;background:#fff;color:#e2001a;padding:6px 11px;font-style:normal}
+.sf-n{position:absolute;z-index:3;right:12px;bottom:12px;display:flex;align-items:center;gap:2px;background:#fff;color:#262626;border-radius:999px;box-shadow:0 1px 6px rgba(0,0,0,.35);font-weight:700;font-size:15px}
+.sf-n button{width:44px;height:44px;border:0;background:none;color:#e2001a;font-size:28px;line-height:1;cursor:pointer;border-radius:50%;padding:0}
+.sf-n button:hover{background:#f5f3f1}
+.sf-n span{min-width:50px;text-align:center;white-space:nowrap}
+/* Motiv mit Foto dahinter: Foto fuellt den Kreis, roter Verlauf macht die Schrift lesbar */
+.mit-bild .sf-s,.mit-n.mit-bild:not(.sf-foto) .sf-s{transform:none}
+.m-wintercup.mit-bild .sf-s{padding:0 0 0 14px;background-blend-mode:normal}
+.mit-bild .sf-s::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(150,0,20,.32),rgba(150,0,20,.62))}
+.mit-bild .sf-s>*{position:relative;text-shadow:0 1px 6px rgba(90,0,10,.6)}.mit-bild small{text-shadow:none!important}
+.mit-n.mit-bild .sf-s{padding-bottom:52px!important}
+/* Schrift auf dem Foto: Name und Datum ueber den Pfeilen, Motiv oben bleibt frei */
+.m-schrift.mit-bild .sf-s::before{background:linear-gradient(rgba(120,0,16,0) 40%,rgba(150,0,20,.78) 64%,rgba(150,0,20,.9))}
+.m-schrift.mit-bild .sf-w{position:absolute;left:14px;right:12px;bottom:66px;display:flex;flex-direction:column;align-items:center}
+.sf-w b{font-size:40px;line-height:.95;font-weight:700;font-style:italic;text-transform:uppercase;letter-spacing:-.01em}
+.sf-w small{font-size:19px;line-height:1;font-weight:700;margin-top:5px;background:#fff;color:#e2001a;padding:5px 10px;text-transform:uppercase;white-space:nowrap}
+/* Platz fuer die Pfeile: Motive ruecken hoch, Fotos bleiben */
+.mit-n:not(.sf-foto) .sf-s{transform:translateY(-22px)}
+.m-wintercup.mit-n .sf-s{transform:translateY(-30px)}
+@media (min-width:601px) and (max-width:991px){.sf{height:204px}.sf-i{padding-top:12px;padding-bottom:12px}.m-wintercup.mit-n .sf-s{font-size:44px}.m-wintercup small{font-size:18px;margin-top:9px;padding:5px 9px}.m-signet.mit-n .sf-s{background-size:auto 124px}}
+/* PC: neben der Ueberschrift statt darunter, dadurch ohne Scrollen sichtbar */
+@media (min-width:992px){
+.fs-start .tm-band-l{display:grid;grid-template-columns:minmax(0,1fr) 590px;column-gap:32px;grid-template-rows:auto auto auto 1fr}
+.fs-start .tm-band-l>*{grid-column:1}
+.fs-start .tm-band-l>.sf{grid-column:2;grid-row:1/5;margin:4px 0;align-self:center}
+}
+@media (max-width:600px){
+.sf{height:192px}
+.sf-i{width:64%;padding:8px 0 8px 14px}
+.sf-t{font-size:22px}
+.sf-d{font-size:14px;line-height:1.35;margin:5px 0 10px}
+.sf a.sf-b{font-size:15px;padding:9px 15px}
+.sf a.sf-b::after{width:157%}
+.sf-m{right:-245px;width:360px;height:360px}
+.sf-s,.sf-foto .sf-s{top:76px;left:0;width:112px;height:198px}
+.m-herzen .fs-h1{left:14px;top:62px;font-size:54px}.m-herzen .fs-h2,.m-herzen .fs-h3{left:54px;top:82px;font-size:46px}
+.m-signet .sf-s{background-size:78px auto;background-position:64% 42%}
+.m-zehn .sf-s{font-size:44px;padding-left:10px}.m-jahr .sf-s{font-size:35px;padding-left:4px}.m-jahr .sf-s img{width:34px;height:34px;margin:0 2px}
+.m-wintercup .sf-s{font-size:25px;padding-left:12px}.m-wintercup small{font-size:11px;padding:4px 5px;margin-top:8px}
+.m-wintercup .sf-s{padding-left:4px}
+[data-id=foerdertafel] .sf-s{background-size:auto 128%;background-position:50% 100%!important}
+.sf-n{right:6px;bottom:6px;font-size:13px}.sf-n button{width:40px;height:44px}.sf-n span{min-width:32px}
+}
+/* angesprungenes Element kurz hervorheben */
+@keyframes sf-da{0%,60%{box-shadow:0 0 0 5px #e2001a}100%{box-shadow:0 0 0 5px rgba(226,0,26,0)}}
+.sf-da{animation:sf-da 2.4s ease-out 1}
+@media (prefers-reduced-motion:reduce){.sf-da{animation:none;outline:5px solid #e2001a}}
+@media (min-width:601px) and (max-width:760px){.sf{height:222px}}
+@media (max-width:374px){.sf-t{font-size:20px}.sf-i{padding-left:12px}}
+
+@media (min-width:601px) and (max-width:991px){.m-schrift.mit-bild .sf-w{bottom:79px}.sf-w b{font-size:38px}.sf-w small{font-size:17px;margin-top:5px;padding:4px 9px}}
+@media (max-width:600px){.m-schrift.mit-bild .sf-w{left:1px;right:8px;bottom:60px}.sf-w b{font-size:20px}.sf-w small{font-size:12px;margin-top:3px;padding:3px 6px}}
+/* bis die Themen da sind (hoechstens 3 Sekunden) bleibt die Flaeche weiss, damit nichts umspringt */
+.sf-laedt>*{visibility:hidden}
+</style>
 <div class="tm fs-start">
 <div class="tm-box">
 <div class="tm-fotobox"><img class="tm-foto" src="bilder/2026_fototag-tribuene.jpg" srcset="bilder/2026_fototag-tribuene-m.jpg 800w, bilder/2026_fototag-tribuene.jpg 1478w" sizes="(max-width: 820px) 100vw, 1200px" fetchpriority="high" alt="Alle Jugendmannschaften auf der Tribüne der ExxonMobil Arena"><div class="tm-fotonote">Unsere Jugend beim Fototag 2026</div></div>
@@ -550,7 +622,55 @@ Auf den echten Seiten und in der GitHub-Vorschau passiert nichts. Kein Kleiner-Z
 <h1>Fußball beim TSV Großenkneten</h1>
 <div class="fs-claim">Mitspielen. Mitfiebern. Mitmachen.</div>
 <div class="fs-text">Bei uns kicken über 300 Spieler, davon rund 210 Kinder und Jugendliche in 11 Teams lückenlos von der U5 bis zur U19, viele davon in unserer JSG mit dem FC Huntlosen.</div>
-<div class="fs-ehren"><div class="fs-ehren-t">Ehrenamt ist unbezahlbar.</div><div class="fs-ehren-s">Danke für euren Einsatz!</div><div class="fs-ehren-d">Danke an alle Trainer, Helfer, Eltern und Unterstützer. Für jede Stunde, jede Minute und jeden Handgriff, mit dem ihr bei uns den Ball am Rollen haltet. Ohne euch gäbe es hier keinen Fußball.</div><div class="fs-ehren-h" aria-hidden="true"><i class="fa fa-heart fs-h1"></i><i class="fa fa-heart fs-h2w"></i><i class="fa fa-heart-o fs-h2r"></i></div></div>
+<div class="sf" id="schaufenster" role="region" aria-label="Schaufenster Fußball"><div class="sf-k"><div class="sf-i"><div class="sf-t">Ehrenamt ist unbezahlbar.</div><div class="sf-d">Danke an alle Trainer, Helfer, Eltern und Unterstützer. Ohne euch gäbe es hier keinen Fußball.</div><a class="sf-b" href="fussballseite.html#mitmachen">Selbst mitmachen</a></div><div class="sf-m m-herzen" aria-hidden="true"><div class="sf-f"><div class="sf-s"><i class="fa fa-heart fs-h1"></i><i class="fa fa-heart fs-h2"></i><i class="fa fa-heart-o fs-h3"></i></div></div></div></div></div><script>
+(function(){
+var B='https://myhometsv.github.io/fussball-widgets/schaufenster/',box=document.getElementById('schaufenster'),MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+if(!box)return;if(!window.fetch)return;
+box.classList.add('sf-laedt');
+var fertig=false,uhr=setTimeout(ersatz,3000);
+function ersatz(){fertig=true;clearTimeout(uhr);box.classList.remove('sf-laedt')}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function tx(s,x){s.appendChild(document.createTextNode(x))}
+function heute(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var MOT={
+herzen:function(s){['fa fa-heart fs-h1','fa fa-heart fs-h2','fa fa-heart-o fs-h3'].forEach(function(k){s.appendChild(el('i',k))})},
+signet:function(s){s.style.backgroundImage="url('"+B+"bilder/kinderschutz-signet.png')"},
+jahr:function(s,t){var j=String(t.ende).slice(0,4),w=el('img');w.src=B+'bilder/tsv-wappen.png';w.alt='';tx(s,j.charAt(0));s.appendChild(w);tx(s,j.slice(2))},
+schrift:function(s,t){var w=el('div','sf-w');w.appendChild(el('b','',t.schrift));w.appendChild(el('small','',t.schild));s.appendChild(w)},
+zehn:function(s){tx(s,'10\u00a0€')},
+wintercup:function(s,t){s.appendChild(el('span','','Winter'));s.appendChild(el('span','','Cup'));s.appendChild(el('small','','bis '+Number(t.ende.slice(8))+'. '+MON[Number(t.ende.slice(5,7))-1]))}};
+function karte(t,n){
+var k=el('div','sf-k'),i=el('div','sf-i'),a=el('a','sf-b',t.knopf),mo=MOT[t.motiv],f=el('div','sf-f'),s=el('div','sf-s');
+k.setAttribute('data-id',t.id);i.appendChild(el('div','sf-t',t.titel));i.appendChild(el('div','sf-d',t.text));
+if(t.ziel.charAt(0)==='#')a.href=location.pathname+location.search+t.ziel;else{a.href=t.ziel;a.target='_blank';a.rel='noopener'}
+i.appendChild(a);k.appendChild(i);
+var m=el('div','sf-m '+(mo?'m-'+t.motiv+(t.bild?' mit-bild':''):'sf-foto')+(n?' mit-n':''));m.setAttribute('aria-hidden','true');
+if(t.bild){s.style.backgroundImage="url('"+B+t.bild+"')";s.style.backgroundPosition=t.lage||'50% 50%'}
+if(mo)mo(s,t);
+f.appendChild(s);m.appendChild(f);k.appendChild(m);return k}
+function aktiv(D,tag){return D.themen.filter(function(t){if(t.status!=='an')return false;if(t.start)if(t.start>tag)return false;if(t.ende)if(tag>t.ende)return false;return true})}
+/* zieht Themen nacheinander: Prioritaet 1 hat Gewicht 4, 2 hat 2, 3 hat 1; "zuerst": true steht immer vorn, "immer": true zeigt nur dieses Thema */
+function losen(D,tag){var r=aktiv(D,tag),aus=[],fest=r.filter(function(t){return t.immer===true});if(fest.length)return[fest[0]];
+aus=r.filter(function(t){return t.zuerst===true});r=r.filter(function(t){return t.zuerst!==true});
+for(var n=Math.min(r.length,(D.blaettern_max||5)-aus.length);n>0;n--){var g=r.map(function(t){return D.gewicht[t.prio]||1}),z=Math.random()*g.reduce(function(a,b){return a+b},0),i=0;
+while(z>=g[i]){z-=g[i];i++}aus.push(r[i]);r.splice(i,1)}return aus}
+function zeigen(liste){var n=liste.length>1,b=el('div','sf-bahn');liste.forEach(function(t){b.appendChild(karte(t,n))});
+box.textContent='';box.appendChild(b);
+b.addEventListener('click',function(e){var a=e.target.closest('a.sf-b');if(!a)return;if(a.target)return;var o=document.getElementById(a.hash.slice(1));if(!o)return;o.classList.remove('sf-da');void o.offsetWidth;o.classList.add('sf-da')});
+if(!n)return;
+var N=el('div','sf-n'),v=el('button','','‹'),w=el('button','','›'),s=el('span');v.type=w.type='button';v.setAttribute('aria-label','Vorheriges Thema');w.setAttribute('aria-label','Nächstes Thema');s.setAttribute('aria-live','polite');
+function nr(){return Math.round(b.scrollLeft/(b.clientWidth||1))}
+function st(){var p=nr();s.textContent=(p+1)+' / '+liste.length;[].forEach.call(b.children,function(k,i){k.inert=i!==p})}
+function zu(d){var p=(nr()+d+liste.length)%liste.length;b.scrollTo({left:p*b.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+v.onclick=function(){zu(-1)};w.onclick=function(){zu(1)};b.addEventListener('scroll',st,{passive:true});N.appendChild(v);N.appendChild(s);N.appendChild(w);box.appendChild(N);st()}
+fetch(B+'themen.json?t='+Math.floor(Date.now()/600000)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(D){
+if(fertig)return;
+var w=/[?]schaufenster=([a-z0-9,-]+)/.exec(location.search),l=w?w[1].split(',').map(function(i){return D.themen.filter(function(t){return t.id===i})[0]}).filter(Boolean):[];
+if(!l.length)l=losen(D,heute());
+if(l.length)zeigen(l);
+ersatz()}).catch(ersatz);
+})();
+</script>
 </div></div>
 </div>
 </div>
@@ -755,7 +875,7 @@ if(auf)auf.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key==
 <div class="mm-hero"><div class="mm-ht"><div class="mm-kk">Fußball beim TSV</div>
 <div class="mm-h1">Jedes Bild in unserem Wappen ist einer von uns. Fehlt nur noch deins.</div>
 <div class="mm-hd">Spieler, Trainer, Helfer, Handwerker: In unserer Fußballabteilung zählt jeder Beitrag.</div></div></div>
-<div class="mm-grid"><div class="mm-k mm-rot"><div class="mm-b" style="background-image:url('bilder/2026_mm-spielen.jpg')"></div><div class="mm-i"><div class="mm-kk">Auf dem Platz</div><div class="mm-t">Spielen</div><div class="mm-d">Von der Ballschule bis zur Ü32: 16 Mannschaften für jedes Alter. Komm einfach zum Probetraining.</div><div class="mm-f"><i class="fa fa-clock-o"></i><span>Einfach mal mittrainieren, ohne Verpflichtung.</span></div><div class="mm-f"><i class="fa fa-star"></i><span>Aus der eigenen Jugend bis in die Bezirksliga.</span></div><div class="mm-fuss"><label class="tm-btnw mm-btn" for="pop-probetraining" role="button" tabindex="0">Probetraining anfragen</label></div></div></div><div class="mm-k"><div class="mm-b" style="background-image:url('bilder/2026_mm-tsv-luftbild.jpg')"></div><div class="mm-i"><div class="mm-kk">An der Seitenlinie</div><div class="mm-t">Trainer werden</div><span class="mm-chip"><i class="fa fa-graduation-cap"></i> Lizenz zahlt der Verein</span><div class="mm-d">Gib weiter, was du kannst, allein oder im Trainergespann. Einstieg auch als Co- oder Helfertrainer.</div><div class="mm-f"><i class="fa fa-clock-o"></i><span>Ein bis zwei Trainings pro Woche, dazu die Spiele.</span></div><div class="mm-f"><i class="fa fa-star"></i><span>Ausbildung, Fortbildungen und Lizenz zahlt der Verein.</span></div><div class="mm-fuss"><label class="tm-btn mm-btn" for="pop-trainer" role="button" tabindex="0">Trainer werden</label></div></div></div><div class="mm-k"><div class="mm-b" style="background-image:url('bilder/2026_mm-huettenteam2.jpg')"></div><div class="mm-i"><div class="mm-kk">Am Spieltag und mit Werkzeug</div><div class="mm-t">Mit anpacken</div><div class="mm-d">Hütte am Spieltag, Wintercup und Feste. Oder als Handwerker für Platz, Tore, Hütte und bald den Neubau.</div><div class="mm-f"><i class="fa fa-clock-o"></i><span>Schon ein Nachmittag hilft.</span></div><div class="mm-f"><i class="fa fa-star"></i><span>Seit 1908 selbst angepackt.</span></div><div class="mm-fuss"><label class="tm-btn mm-btn" for="pop-handwerker" role="button" tabindex="0">Mit anpacken</label></div></div></div><div class="mm-k"><div class="mm-b" style="background-image:url('bilder/2026_mm-ehrenamt3.jpg')"></div><div class="mm-i"><div class="mm-kk">Hinter den Kulissen</div><div class="mm-t">Mitgestalten</div><div class="mm-d">Organisation, Social Media, Fotos, Vorstand oder deine eigene Idee.</div><div class="mm-f"><i class="fa fa-clock-o"></i><span>So viel du magst.</span></div><div class="mm-f"><i class="fa fa-star"></i><span>Du gestaltest mit, wie Fußball in Großenkneten aussieht.</span></div><div class="mm-fuss"><label class="tm-btn mm-btn" for="pop-ehrenamt" role="button" tabindex="0">Mitgestalten</label></div></div></div></div>
+<div class="mm-grid"><div id="sf-spielen" class="mm-k mm-rot"><div class="mm-b" style="background-image:url('bilder/2026_mm-spielen.jpg')"></div><div class="mm-i"><div class="mm-kk">Auf dem Platz</div><div class="mm-t">Spielen</div><div class="mm-d">Von der Ballschule bis zur Ü32: 16 Mannschaften für jedes Alter. Komm einfach zum Probetraining.</div><div class="mm-f"><i class="fa fa-clock-o"></i><span>Einfach mal mittrainieren, ohne Verpflichtung.</span></div><div class="mm-f"><i class="fa fa-star"></i><span>Aus der eigenen Jugend bis in die Bezirksliga.</span></div><div class="mm-fuss"><label class="tm-btnw mm-btn" for="pop-probetraining" role="button" tabindex="0">Probetraining anfragen</label></div></div></div><div class="mm-k"><div class="mm-b" style="background-image:url('bilder/2026_mm-tsv-luftbild.jpg')"></div><div class="mm-i"><div class="mm-kk">An der Seitenlinie</div><div class="mm-t">Trainer werden</div><span class="mm-chip"><i class="fa fa-graduation-cap"></i> Lizenz zahlt der Verein</span><div class="mm-d">Gib weiter, was du kannst, allein oder im Trainergespann. Einstieg auch als Co- oder Helfertrainer.</div><div class="mm-f"><i class="fa fa-clock-o"></i><span>Ein bis zwei Trainings pro Woche, dazu die Spiele.</span></div><div class="mm-f"><i class="fa fa-star"></i><span>Ausbildung, Fortbildungen und Lizenz zahlt der Verein.</span></div><div class="mm-fuss"><label class="tm-btn mm-btn" for="pop-trainer" role="button" tabindex="0">Trainer werden</label></div></div></div><div class="mm-k"><div class="mm-b" style="background-image:url('bilder/2026_mm-huettenteam2.jpg')"></div><div class="mm-i"><div class="mm-kk">Am Spieltag und mit Werkzeug</div><div class="mm-t">Mit anpacken</div><div class="mm-d">Hütte am Spieltag, Wintercup und Feste. Oder als Handwerker für Platz, Tore, Hütte und bald den Neubau.</div><div class="mm-f"><i class="fa fa-clock-o"></i><span>Schon ein Nachmittag hilft.</span></div><div class="mm-f"><i class="fa fa-star"></i><span>Seit 1908 selbst angepackt.</span></div><div class="mm-fuss"><label class="tm-btn mm-btn" for="pop-handwerker" role="button" tabindex="0">Mit anpacken</label></div></div></div><div class="mm-k"><div class="mm-b" style="background-image:url('bilder/2026_mm-ehrenamt3.jpg')"></div><div class="mm-i"><div class="mm-kk">Hinter den Kulissen</div><div class="mm-t">Mitgestalten</div><div class="mm-d">Organisation, Social Media, Fotos, Vorstand oder deine eigene Idee.</div><div class="mm-f"><i class="fa fa-clock-o"></i><span>So viel du magst.</span></div><div class="mm-f"><i class="fa fa-star"></i><span>Du gestaltest mit, wie Fußball in Großenkneten aussieht.</span></div><div class="mm-fuss"><label class="tm-btn mm-btn" for="pop-ehrenamt" role="button" tabindex="0">Mitgestalten</label></div></div></div></div>
 </div></div>
 <style>.z2>*{min-width:0}.z2{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:22px;font-family:'Roboto Condensed',Arial,sans-serif;align-items:start}
 .z2-story{position:relative;aspect-ratio:4/5;background:#111;overflow:hidden;outline:none}
@@ -1010,7 +1130,7 @@ document.querySelectorAll(".zd-start,[data-zd]").forEach(function(b){ b.addEvent
 </style>
 <div class="tm uw" id="partner"><h2 class="tm-h2">Unterstützer werden</h2>
 <div class="uw-box">
-<div class="uw-spende">
+<div class="uw-spende" id="sf-spenden">
 <div class="uw-sp-bild" style="background-image:url('bilder/2026_uw-spenden.jpg')"><div class="uw-sp-zahl"><b>210</b><span>Kinder und Jugendliche<br>spielen beim TSV Fußball</span></div></div>
 <div class="uw-sp-in">
 <div class="uw-sp-kopf"><h3 class="uw-sp-t">Spende für unsere Jugend</h3><span class="uw-chip">In einer Minute erledigt</span></div>
@@ -1023,7 +1143,7 @@ document.querySelectorAll(".zd-start,[data-zd]").forEach(function(b){ b.addEvent
 <p class="uw-sicher uw-quittung"><i class="fa fa-file-text-o" aria-hidden="true"></i> Spendenbescheinigung? Einfach beim Bezahlen deine Anschrift eintragen.</p>
 </div></div>
 <div class="uw-zw">Mit deinem Namen oder Logo dabei</div>
-<div class="uw-karten"><div class="uw-k"><div class="uw-bild" style="background-image:url('bilder/2026_uw-foerdertafel2.jpg')"></div><span class="uw-chip"><i class="fa fa-users"></i> Für alle</span><h3 class="uw-k-t">Fördertafel</h3><p class="uw-k-d">Dein Name oder Logo auf einem Feld unserer Tafel an der Tribüne. Allein, mit der Familie, dem Kegelclub oder der Straße.</p><p class="uw-dank"><span class="uw-preis">ab 40 € im Jahr</span> · dein Feld direkt an der Tribüne</p><div class="uw-k-fuss"><a class="uw-btn" href="https://tsv-foerdertafel.de" target="_blank" rel="noopener">Feld sichern</a></div></div><div class="uw-k"><div class="uw-bild" style="background-image:url('bilder/2026_uw-trikot3.jpg')"></div><span class="uw-chip firma"><i class="fa fa-building"></i> Für Firmen</span><h3 class="uw-k-t">Mannschaft ausstatten</h3><p class="uw-k-d">Trikots, Trainingsanzüge oder Regenjacken für eine Jugend- oder Herrenmannschaft. Einmalig oder dauerhaft.</p><p class="uw-dank"><b>Unser Dank:</b> dein Logo auf der Kleidung, ein Dankeschön-Beitrag auf Instagram und dein Logo im Laufband</p><div class="uw-k-fuss"><label class="uw-btn" for="pop-sponsor" role="button" tabindex="0">Mannschaft ausstatten</label></div></div><div class="uw-k"><div class="uw-bild" style="background-image:url('bilder/2026_uw-nwf.jpg')"></div><span class="uw-chip firma"><i class="fa fa-building"></i> Für Firmen</span><h3 class="uw-k-t">Nachwuchsförderer</h3><p class="uw-k-d">Du unterstützt dauerhaft die ganze Jugend: gute Trainer, neue Bälle und Turniere für alle Teams.</p><p class="uw-dank"><b>Unser Dank:</b> dein Logo auf der Nachwuchsförderer-Tafel und den Jugendseiten, Vorstellung auf Instagram</p><div class="uw-k-fuss"><label class="uw-btn" for="pop-nwf-anfrage" role="button" tabindex="0">Nachwuchsförderer werden</label></div></div><div class="uw-k"><div class="uw-bild" style="background-image:url('bilder/2026_uw-bande.jpg')"></div><span class="uw-chip firma"><i class="fa fa-building"></i> Für Firmen</span><h3 class="uw-k-t">Bandenwerbung</h3><p class="uw-k-d">Deine Bande im Stadion Am Esch, bei jedem Heimspiel und im Training im Blick. Organisiert vom Gesamtverein.</p><p class="uw-dank"><b>Unser Dank:</b> ein Dankeschön-Beitrag auf Instagram</p><div class="uw-k-fuss"><a class="uw-btn" href="https://tsv-bandenwerbung.de/" target="_blank" rel="noopener">Zur Bandenwerbung</a></div></div></div>
+<div class="uw-karten"><div id="sf-foerdertafel" class="uw-k"><div class="uw-bild" style="background-image:url('bilder/2026_uw-foerdertafel2.jpg')"></div><span class="uw-chip"><i class="fa fa-users"></i> Für alle</span><h3 class="uw-k-t">Fördertafel</h3><p class="uw-k-d">Dein Name oder Logo auf einem Feld unserer Tafel an der Tribüne. Allein, mit der Familie, dem Kegelclub oder der Straße.</p><p class="uw-dank"><span class="uw-preis">ab 40 € im Jahr</span> · dein Feld direkt an der Tribüne</p><div class="uw-k-fuss"><a class="uw-btn" href="https://tsv-foerdertafel.de" target="_blank" rel="noopener">Feld sichern</a></div></div><div id="sf-ausstatten" class="uw-k"><div class="uw-bild" style="background-image:url('bilder/2026_uw-trikot3.jpg')"></div><span class="uw-chip firma"><i class="fa fa-building"></i> Für Firmen</span><h3 class="uw-k-t">Mannschaft ausstatten</h3><p class="uw-k-d">Trikots, Trainingsanzüge oder Regenjacken für eine Jugend- oder Herrenmannschaft. Einmalig oder dauerhaft.</p><p class="uw-dank"><b>Unser Dank:</b> dein Logo auf der Kleidung, ein Dankeschön-Beitrag auf Instagram und dein Logo im Laufband</p><div class="uw-k-fuss"><label class="uw-btn" for="pop-sponsor" role="button" tabindex="0">Mannschaft ausstatten</label></div></div><div class="uw-k"><div class="uw-bild" style="background-image:url('bilder/2026_uw-nwf.jpg')"></div><span class="uw-chip firma"><i class="fa fa-building"></i> Für Firmen</span><h3 class="uw-k-t">Nachwuchsförderer</h3><p class="uw-k-d">Du unterstützt dauerhaft die ganze Jugend: gute Trainer, neue Bälle und Turniere für alle Teams.</p><p class="uw-dank"><b>Unser Dank:</b> dein Logo auf der Nachwuchsförderer-Tafel und den Jugendseiten, Vorstellung auf Instagram</p><div class="uw-k-fuss"><label class="uw-btn" for="pop-nwf-anfrage" role="button" tabindex="0">Nachwuchsförderer werden</label></div></div><div class="uw-k"><div class="uw-bild" style="background-image:url('bilder/2026_uw-bande.jpg')"></div><span class="uw-chip firma"><i class="fa fa-building"></i> Für Firmen</span><h3 class="uw-k-t">Bandenwerbung</h3><p class="uw-k-d">Deine Bande im Stadion Am Esch, bei jedem Heimspiel und im Training im Blick. Organisiert vom Gesamtverein.</p><p class="uw-dank"><b>Unser Dank:</b> ein Dankeschön-Beitrag auf Instagram</p><div class="uw-k-fuss"><a class="uw-btn" href="https://tsv-bandenwerbung.de/" target="_blank" rel="noopener">Zur Bandenwerbung</a></div></div></div>
 </div></div><script>
 /* Spenden-Fenster (Stefan 15.12.2026): am PC oeffnet Stripe in einem kleinen Fenster ueber der TSV-Seite, am Handy wie gehabt in neuem Tab.
    Stripe laesst sich nicht in die Seite einbetten. Ohne "kleiner als" und ohne kaufmaennisches Und (Contao). */

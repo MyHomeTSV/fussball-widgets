@@ -95,6 +95,10 @@ In Contao als iframe, Höhe 158 px: `<iframe src="https://myhometsv.github.io/fu
 
 Regeln von `aus_excel.py`: je Firma ein Kasten (mehrere Zeilen derselben Firma werden zusammengefasst), Zeile darunter „Was · Mannschaft · Jahr“. Nicht ins Band kommen „Nachwuchsförderer (Kollektiv)“ (die stehen auf der Tafel) und alte Einträge ohne Logo „vor dem Zwei-Jahres-Zeitraum“. Optionale Spalten in der Excel: „Im Band“ (ja/nein) und „Zeile im Band“ (eigener Text).
 
+## Schaufenster Fußball (seit 26.12.2026)
+
+Wechselnde Themen oben auf der Fußballseite. Themen und Bilder liegen in `schaufenster/`, Pflege siehe `schaufenster/README.md`.
+
 ## Pflege
 
 - Herren-Tabellen (1., 2., 3. Herren): zu jeder neuen Saison im Sommer bei fussball.de (Vereinskonto, Meine Widgets) neu anlegen, Website `https://myhometsv.github.io/fussball-widgets/`, und die neue id in `widgets.json` eintragen.
