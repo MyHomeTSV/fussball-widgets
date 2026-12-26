@@ -1,7 +1,7 @@
 {
- "abgerufen": "2026-12-25",
+ "abgerufen": "2026-12-26",
  "von": "2027-01-25",
- "bis": "2027-04-16",
+ "bis": "2027-04-17",
  "termine": [
   {
    "datum": "2027-01-31",
@@ -782,6 +782,30 @@
    "ort": "Kunstrasenplatz, Sandkrug, A-Platz (Kunstrasen/Flut), Am Sportplatz 21, 26209 Hatten",
    "status": "",
    "link": "https://www.fussball.de/spiel/sg-swo-grossenkneten-ue40-sg-westerloy-ocholt-ue40/-/spiel/031K0ECTS4000000VS5489BTVSRD0UH9",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-17",
+   "zeit": "18:30",
+   "art": "Herren",
+   "wettbewerb": "2.Kreisklasse",
+   "mannschaft": "3. Herren",
+   "reihenfolge": 3,
+   "fd_name": "TSV Grossenkneten III",
+   "team_id": "02FV1LGPGG000000VS5489B2VTU9O096",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "GW Kleinenkneten",
+    "logo": "00ES8GN80K000067VV0AG08LVUPGND5I",
+    "team": "011MIAHQJK000000VTVG0001VTR8C1K7"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-iii-gw-kleinenkneten/-/spiel/0317D058K0000000VS5489BUVSBBVPEU",
    "turnier": false
   }
  ]
