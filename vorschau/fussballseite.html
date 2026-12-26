@@ -560,24 +560,26 @@ Auf den echten Seiten und in der GitHub-Vorschau passiert nichts. Kein Kleiner-Z
 .m-jahr .sf-s img{display:block;width:78px;height:78px;margin:0 4px;border-radius:50%}
 .m-wintercup .sf-s{flex-direction:column;font-weight:700;font-style:italic;font-size:54px;line-height:.92;text-transform:uppercase;padding-left:14px}
 .m-wintercup small{font-size:21px;line-height:1;margin-top:12px;background:#fff;color:#e2001a;padding:6px 11px;font-style:normal}
-.sf-n{position:absolute;z-index:3;right:12px;bottom:12px;display:flex;align-items:center;gap:2px;background:#fff;color:#262626;border-radius:999px;box-shadow:0 1px 6px rgba(0,0,0,.35);font-weight:700;font-size:15px}
-.sf-n button{width:44px;height:44px;border:0;background:none;color:#e2001a;font-size:28px;line-height:1;cursor:pointer;border-radius:50%;padding:0}
+.sf-n{position:absolute;z-index:3;right:10px;bottom:10px;height:24px;display:flex;align-items:center;background:#fff;color:#262626;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.3);font-weight:700;font-size:12px;line-height:1}
+.sf-n button{position:relative;width:24px;height:24px;border:0;background:none;color:#e2001a;font-size:18px;line-height:1;cursor:pointer;border-radius:50%;padding:0 0 2px}
+/* sichtbar klein, die Flaeche zum Antippen bleibt gross */
+.sf-n button::before{content:"";position:absolute;top:-14px;bottom:-10px;left:-14px;right:-6px}.sf-n button:last-child::before{left:-6px;right:-14px}
 .sf-n button:hover{background:#f5f3f1}
-.sf-n span{min-width:50px;text-align:center;white-space:nowrap}
+.sf-n span{min-width:26px;text-align:center;white-space:nowrap}
 /* Motiv mit Foto dahinter: Foto fuellt den Kreis, roter Verlauf macht die Schrift lesbar */
 .mit-bild .sf-s,.mit-n.mit-bild:not(.sf-foto) .sf-s{transform:none}
 .m-wintercup.mit-bild .sf-s{padding:0 0 0 14px;background-blend-mode:normal}
 .mit-bild .sf-s::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(150,0,20,.32),rgba(150,0,20,.62))}
 .mit-bild .sf-s>*{position:relative;text-shadow:0 1px 6px rgba(90,0,10,.6)}.mit-bild small{text-shadow:none!important}
-.mit-n.mit-bild .sf-s{padding-bottom:52px!important}
+.mit-n.mit-bild .sf-s{padding-bottom:36px!important}
 /* Schrift auf dem Foto: Name und Datum ueber den Pfeilen, Motiv oben bleibt frei */
 .m-schrift.mit-bild .sf-s::before{background:linear-gradient(rgba(120,0,16,0) 40%,rgba(150,0,20,.78) 64%,rgba(150,0,20,.9))}
-.m-schrift.mit-bild .sf-w{position:absolute;left:14px;right:12px;bottom:66px;display:flex;flex-direction:column;align-items:center}
+.m-schrift.mit-bild .sf-w{position:absolute;left:14px;right:12px;bottom:50px;display:flex;flex-direction:column;align-items:center}
 .sf-w b{font-size:40px;line-height:.95;font-weight:700;font-style:italic;text-transform:uppercase;letter-spacing:-.01em}
 .sf-w small{font-size:19px;line-height:1;font-weight:700;margin-top:5px;background:#fff;color:#e2001a;padding:5px 10px;text-transform:uppercase;white-space:nowrap}
 /* Platz fuer die Pfeile: Motive ruecken hoch, Fotos bleiben */
-.mit-n:not(.sf-foto) .sf-s{transform:translateY(-22px)}
-.m-wintercup.mit-n .sf-s{transform:translateY(-30px)}
+.mit-n:not(.sf-foto) .sf-s{transform:translateY(-12px)}
+.m-wintercup.mit-n .sf-s{transform:translateY(-18px)}
 @media (min-width:601px) and (max-width:991px){.sf{height:204px}.sf-i{padding-top:12px;padding-bottom:12px}.m-wintercup.mit-n .sf-s{font-size:44px}.m-wintercup small{font-size:18px;margin-top:9px;padding:5px 9px}.m-signet.mit-n .sf-s{background-size:auto 124px}}
 /* PC: neben der Ueberschrift statt darunter, dadurch ohne Scrollen sichtbar */
 @media (min-width:992px){
@@ -600,7 +602,7 @@ Auf den echten Seiten und in der GitHub-Vorschau passiert nichts. Kein Kleiner-Z
 .m-wintercup .sf-s{font-size:25px;padding-left:12px}.m-wintercup small{font-size:11px;padding:4px 5px;margin-top:8px}
 .m-wintercup .sf-s{padding-left:4px}
 [data-id=foerdertafel] .sf-s{background-size:auto 128%;background-position:50% 100%!important}
-.sf-n{right:6px;bottom:6px;font-size:13px}.sf-n button{width:40px;height:44px}.sf-n span{min-width:32px}
+.sf-n{right:6px;bottom:7px;height:22px;font-size:11px}.sf-n button{width:22px;height:22px;font-size:17px}.sf-n span{min-width:22px}
 }
 /* angesprungenes Element kurz hervorheben */
 @keyframes sf-da{0%,60%{box-shadow:0 0 0 5px #e2001a}100%{box-shadow:0 0 0 5px rgba(226,0,26,0)}}
@@ -609,8 +611,8 @@ Auf den echten Seiten und in der GitHub-Vorschau passiert nichts. Kein Kleiner-Z
 @media (min-width:601px) and (max-width:760px){.sf{height:222px}}
 @media (max-width:374px){.sf-t{font-size:20px}.sf-i{padding-left:12px}}
 
-@media (min-width:601px) and (max-width:991px){.m-schrift.mit-bild .sf-w{bottom:79px}.sf-w b{font-size:38px}.sf-w small{font-size:17px;margin-top:5px;padding:4px 9px}}
-@media (max-width:600px){.m-schrift.mit-bild .sf-w{left:1px;right:8px;bottom:60px}.sf-w b{font-size:20px}.sf-w small{font-size:12px;margin-top:3px;padding:3px 6px}}
+@media (min-width:601px) and (max-width:991px){.m-schrift.mit-bild .sf-w{bottom:64px}.sf-w b{font-size:38px}.sf-w small{font-size:17px;margin-top:5px;padding:4px 9px}}
+@media (max-width:600px){.m-schrift.mit-bild .sf-w{left:1px;right:8px;bottom:46px}.sf-w b{font-size:20px}.sf-w small{font-size:12px;margin-top:3px;padding:3px 6px}}
 /* bis die Themen da sind (hoechstens 3 Sekunden) bleibt die Flaeche weiss, damit nichts umspringt */
 .sf-laedt>*{visibility:hidden}
 </style>
