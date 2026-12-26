@@ -1,0 +1,26 @@
+name: Wochenvergleich testen
+
+# Prueft bei jeder Aenderung am Wochenvergleich, ob er Fehler noch findet und bei richtigen Daten still bleibt.
+# Es wird nichts bei fussball.de abgerufen.
+
+on:
+  push:
+    paths:
+      - "vergleich/vergleich.py"
+      - "vergleich/test/**"
+      - ".github/workflows/vergleich-tests.yml"
+  pull_request:
+    paths:
+      - "vergleich/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testfaelle ausfuehren
+        run: python3 -m unittest discover -s vergleich/test -v

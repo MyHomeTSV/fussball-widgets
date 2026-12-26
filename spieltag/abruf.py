@@ -309,17 +309,24 @@ TURNIER = re.compile(r"turnier|futsal|hallen|festival|spielfest", re.I)
 
 def termine_bauen(spiele, regeln, art_namen, orte, unbekannt):
     einzel = []
+    paare = []
     for s in spiele:
         wir_heim, wir_gast = ist_unser(s["heim"]), ist_unser(s["gast"])
         if not (wir_heim or wir_gast):
             continue
+        paare.append((s, wir_heim, wir_gast))
+        if wir_heim and wir_gast and TURNIER.search(s["wettbewerb"]):
+            # Turnierspiel zweier eigener Mannschaften: auch aus Sicht der Gastmannschaft zaehlen,
+            # sonst fehlt es auf deren Turnierkarte (Stefan 26.12.2026). Einzelspiele bleiben eine Karte.
+            paare.append((s, False, True))
+    for s, wir_heim, wir_gast in paare:
         unser = s["heim"] if wir_heim else s["gast"]
         gegner = s["gast"] if wir_heim else s["heim"]
         mannschaft = mannschaft_zuordnen(s["art"], unser["name"], regeln, art_namen, unbekannt, s["wettbewerb"])
         gegner_info = {"name": gegner["name"], "logo": gegner["verein_id"], "team": gegner["team_id"]}
-        if wir_heim and wir_gast:  # zwei eigene Mannschaften gegeneinander
-            m2 = mannschaft_zuordnen(s["art"], s["gast"]["name"], regeln, art_namen, unbekannt, s["wettbewerb"])
-            gegner_info = {"name": m2["name"], "logo": s["gast"]["verein_id"], "team": s["gast"]["team_id"]}
+        if ist_unser(gegner):  # zwei eigene Mannschaften gegeneinander
+            m2 = mannschaft_zuordnen(s["art"], gegner["name"], regeln, art_namen, unbekannt, s["wettbewerb"])
+            gegner_info["name"] = m2["name"]
         einzel.append({
             "datum": s["datum"], "zeit": s["zeit"], "art": s["art"], "wettbewerb": s["wettbewerb"],
             "mannschaft": mannschaft["name"], "reihenfolge": mannschaft["reihenfolge"],

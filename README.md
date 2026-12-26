@@ -67,9 +67,21 @@ Deshalb stößt ein Flow im Office 365 des TSV die Abrufe zu festen Zeiten an, s
 Mails an das Sammelpostfach der Abteilungsleitung kommen nur, wenn wirklich jemand entscheiden muss:
 - Störung eines Abrufs bzw. wieder in Ordnung,
 - eine unbekannte Mannschaft spielt eine **Meisterschaft** (neue Mannschaft oder Umbenennung zur Saison),
-- eine bekannte Mannschaft fehlt in der Vereinsliste, eine Tabelle pausiert ungewöhnlich lange.
+- eine bekannte Mannschaft fehlt in der Vereinsliste, eine Tabelle pausiert ungewöhnlich lange,
+- der Wochenvergleich mit fussball.de findet Abweichungen (siehe unten) oder ist seit über zwei Wochen nicht gelaufen.
 
 Still (ohne Mail) behandelt werden Hallen-, Turnier-, Freundschafts- und Pokaleinträge, für die fussball.de eigene
 „Mannschaften“ anlegt: Die Startseite zeigt sie unter der Altersklasse (z. B. „C-Jugend U15“), die Mannschaftsseite nur,
 wenn es in der Altersklasse genau eine Seite gibt. Sie stehen in `spieltag/status.json` unter `ohne_zuordnung_still`
 bzw. in `tabellen/status.json` unter `uebergangen` (dort nach 4 Wochen neu geprüft).
+
+## Wochenvergleich mit fussball.de (seit 26.12.2026)
+
+Prüft einmal in der Woche, ob Spielpläne und Tabellen der Homepage stimmen, damit ein Fehler nicht wochenlang unbemerkt bleibt.
+
+- Läuft montags direkt nach „Tabellen holen“ (ca. 22:50 Uhr), Ablauf `.github/workflows/vergleich.yml`, Skript `vergleich/vergleich.py`. Braucht keine eigene Uhrzeit im Taktgeber.
+- Verglichen werden alle künftigen Spiele (Datum, Uhrzeit, Gegner, Absagen, Turniere, richtige Mannschaftsseite), jede Zeile jeder Tabelle und ob die Homepage den neuesten Stand ausliefert.
+- Er liest bei fussball.de andere Seiten als die Abrufe und nutzt einen eigenen Leser, damit er nicht dieselben Fehler macht.
+- Bei Abweichungen holt er die Daten frisch und vergleicht noch einmal. Nur was dann noch falsch ist, wird gemeldet. An der Homepage ändert er nichts.
+- Ergebnis: `vergleich/bericht.json`. Bei Abweichungen beginnt der Commit mit „HINWEIS Tabellen: Wochenvergleich …“, der vorhandene Flow „Fußballseite: Störungen melden“ schickt daraus die Mail (Betreff „Tabellen Fußballseite: Hinweis“, auch wenn es um Spielpläne geht). Der Flow wurde dafür nicht geändert.
+- Von Hand starten: Actions > „Wochenvergleich mit fussball.de“ > Run workflow.

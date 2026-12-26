@@ -271,7 +271,8 @@ class GanzerLauf(unittest.TestCase):
             json.dump(self.liste, f)
         self.pfade = mock.patch.multiple(abruf, LISTE=os.path.join(d, "mannschaften.json"),
                                          DATEN=os.path.join(d, "daten"), STATUS=os.path.join(d, "status.json"),
-                                         ROH=os.path.join(d, "roh"), LOGOS=os.path.join(d, "logos"))
+                                         ROH=os.path.join(d, "roh"), LOGOS=os.path.join(d, "logos"),
+                                         VERGLEICH=os.path.join(d, "bericht.json"))
         self.pfade.start()
         os.makedirs(os.path.join(d, "daten"))
         self.verhalten = {}   # team_id -> "ok" | "pause" | "fehler"
@@ -315,6 +316,14 @@ class GanzerLauf(unittest.TestCase):
         for k in ("erste", "zweite"):
             self.assertTrue(s["mannschaften"][k]["bestaetigt"])
             self.assertTrue(os.path.exists(os.path.join(abruf.DATEN, f"{k}.json")))
+
+    def test_ausgefallener_wochenvergleich_wird_gemeldet(self):
+        for tage, erwartet in ((8, 0), (20, 1)):
+            tag = (dt.datetime.now(abruf.ZEITZONE) - dt.timedelta(days=tage)).isoformat()
+            with open(abruf.VERGLEICH, "w", encoding="utf-8") as f:
+                json.dump({"geprueft": tag}, f)
+            self.start("abend")
+            self.assertEqual(len(self.status()["hinweise"]), erwartet)
 
     def test_abends_nur_mit_punktspiel(self):
         self.start("alle")

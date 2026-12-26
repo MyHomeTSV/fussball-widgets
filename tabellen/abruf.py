@@ -47,6 +47,8 @@ DATEN = os.path.join(ORDNER, "daten")
 STATUS = os.path.join(ORDNER, "status.json")
 ROH = os.path.join(ORDNER, "test", "roh")
 LOGOS = os.path.join(ORDNER, "logos")
+VERGLEICH = os.path.join(ORDNER, "..", "vergleich", "bericht.json")
+VERGLEICH_HOECHSTENS_TAGE = 15   # ein ausgefallener Montag ist noch kein Grund fuer eine Mail
 
 
 # ---------------------------------------------------------------- fussball.de abfragen
@@ -631,6 +633,14 @@ def main():
             tage = (jetzt - dt.datetime.fromisoformat(st["pause_seit"])).days
             if tage > PAUSE_HOECHSTENS_TAGE:
                 hinweise.append(f"{mannschaften[k]['name']}: seit {tage} Tagen keine laufende Meisterschaft bei fussball.de")
+    # Der Wochenvergleich (vergleich/) laeuft montags nach diesem Abruf. Bleibt er aus, faellt es hier auf.
+    # Text ohne Tageszahl, damit nur eine Mail kommt und nicht jeden Tag eine neue.
+    try:
+        letzter = json_lesen(VERGLEICH, {}).get("geprueft", "")[:10]
+        if letzter and (heute - dt.date.fromisoformat(letzter)).days > VERGLEICH_HOECHSTENS_TAGE:
+            hinweise.append(f"Wochenvergleich mit fussball.de ist seit {dt.date.fromisoformat(letzter):%d.%m.%Y} nicht mehr gelaufen")
+    except ValueError:
+        pass
     status["stoerung"] = bool(stoerung)
     status["stoerung_text"] = "; ".join(stoerung)[:400]
     status["hinweise"] = sorted(hinweise)

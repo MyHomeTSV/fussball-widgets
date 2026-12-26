@@ -448,6 +448,30 @@ class EchteAntworten(unittest.TestCase):
                     self.assertTrue(x["gegner"])
 
 
+class EigeneGegeneinander(unittest.TestCase):
+    """Zwei eigene Mannschaften im selben Turnier: ihr Spiel gegeneinander zaehlt bei beiden (Stefan 26.12.2026)."""
+    U8_1 = ("TSV Grossenkneten U8 I", TSV, "02UK7DT85K000000VS5489BRVS0D3BPJ")
+    U8_2 = ("TSV Grossenkneten U8 II", TSV, "02UK7DR53C000000VS5489BRVS0D3BPJ")
+
+    def karten(self, wettbewerb="Kreisturnier"):
+        spiele = [(1, "10:01", self.U8_2, mannschaft(1)), (2, "10:10", self.U8_1, mannschaft(1)),
+                  (3, "12:34", self.U8_2, self.U8_1)]
+        return termine(*[tspiel(nr, z, h, g, wettbewerb=wettbewerb).replace("D-Junioren", "F-Junioren")
+                         for nr, z, h, g in spiele])
+
+    def test_turnierspiel_zaehlt_bei_beiden(self):
+        k = {t["mannschaft"]: t for t in self.karten()}
+        self.assertEqual(sorted(k), ["F-Jugend U8 I", "F-Jugend U8 II"])
+        for name, anderer, von in (("F-Jugend U8 I", self.U8_2, "10:10"), ("F-Jugend U8 II", self.U8_1, "10:01")):
+            self.assertEqual((k[name]["spiele"], k[name]["zeit"], k[name]["bis"]), (2, von, "12:34"))
+            eigene = [g["name"] for g in k[name]["gegner"] if g["team"] == anderer[2]]
+            self.assertEqual(eigene, ["F-Jugend " + anderer[0].split(" ", 2)[2]])
+
+    def test_einzelspiel_bleibt_eine_karte(self):
+        k = self.karten("Kreisfreundschaftsspiele")
+        self.assertEqual(len(k), 3)
+
+
 if __name__ == "__main__":
     unittest.main()
 
