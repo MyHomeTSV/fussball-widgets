@@ -42,7 +42,7 @@ ZEITZONE = ZoneInfo("Europe/Berlin")
 BASIS = "https://www.fussball.de"
 SEITEN = "https://myhometsv.github.io/fussball-widgets"
 PAUSE = 2                # Sekunden zwischen zwei Abrufen (hoeflich bleiben)
-FAELLIG_AB_TAGEN = 6
+FAELLIG_AB_TAGEN = 2     # nicht zweimal am selben Abend; ein Lauf von Hand am Wochenende verhindert den Montag nicht
 KOPF = {"User-Agent": "Mozilla/5.0 (TSV Grossenkneten Homepage; Wochenvergleich)", "Accept-Language": "de-DE,de;q=0.9"}
 ZAHLEN = ("platz", "spiele", "g", "u", "v", "tore", "gegentore", "diff", "punkte")
 

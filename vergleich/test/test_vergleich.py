@@ -120,6 +120,7 @@ class Ablauf(unittest.TestCase):
     def test_nur_einmal_pro_woche_nach_allen_tabellen(self):
         self.assertTrue(self.faellig("alle", "2027-01-04T23:00:00+01:00"))
         self.assertTrue(self.faellig("alle", None))
+        self.assertTrue(self.faellig("alle", "2027-01-09T12:00:00+01:00"))   # samstags von Hand gestartet
         self.assertFalse(self.faellig("alle", "2027-01-11T22:50:00+01:00"))
         self.assertFalse(self.faellig("abend", "2027-01-04T23:00:00+01:00"))
 
