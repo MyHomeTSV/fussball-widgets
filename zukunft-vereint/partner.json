@@ -1,0 +1,77 @@
+{
+ "stand": "26.12.2026",
+ "partner": [
+  {
+   "name": "MUG Investment GmbH",
+   "logo": "logos/mug-investment-gmbh.png"
+  },
+  {
+   "name": "Lindemann Pannemann & Partner",
+   "logo": "logos/lindemann-pannemann-partner.png"
+  },
+  {
+   "name": "Treppenmeister Wintermann",
+   "logo": "logos/treppenmeister-wintermann.png"
+  },
+  {
+   "name": "Riehemann Reinigungstechnik",
+   "logo": "logos/riehemann-reinigungstechnik.png"
+  },
+  {
+   "name": "Meyer Fensterwerke",
+   "logo": "logos/meyer-fensterwerke.png"
+  },
+  {
+   "name": "B & U Gebäudetechnik",
+   "logo": "logos/b-u-gebaeudetechnik.png"
+  },
+  {
+   "name": "Vagts Haustechnik",
+   "logo": "logos/vagts-haustechnik.png"
+  },
+  {
+   "name": "Versicherungsmakler Werner Behrens",
+   "logo": "logos/versicherungsmakler-werner-behrens.png"
+  },
+  {
+   "name": "SRP Elektrotechnik",
+   "logo": "logos/srp-elektrotechnik.png"
+  },
+  {
+   "name": "Bruckert Bauunternehmung",
+   "logo": "logos/bruckert-bauunternehmung.png"
+  },
+  {
+   "name": "EDEKA Boekhoff",
+   "logo": "logos/edeka-boekhoff.png"
+  },
+  {
+   "name": "RWG Bissel-Halenhorst",
+   "logo": "logos/rwg-bissel-halenhorst.png"
+  },
+  {
+   "name": "BUTT Verladerampen und Industrietore",
+   "logo": "logos/butt-verladerampen-und-industrietore.png"
+  },
+  {
+   "name": "Zimmerei Melle",
+   "logo": "logos/zimmerei-melle.png"
+  },
+  {
+   "name": "ReiseBeratung Insa Kämper",
+   "logo": "logos/reiseberatung-insa-kaemper.png"
+  },
+  {
+   "name": "Autohaus Kowski",
+   "logo": "logos/autohaus-kowski.png"
+  },
+  {
+   "name": "MS Chickenfeed",
+   "logo": "logos/ms-chickenfeed.png"
+  },
+  {
+   "name": "Zimmerei Borchers",
+   "logo": "logos/zimmerei-borchers.png"
+  }
+ ]
+}

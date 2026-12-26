@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zukunft vereint – Danke an unsere Partner und Unterstützer</title>
+<!-- Logo-Laufband für die Kachel „Zukunft vereint“ auf der TSV-Startseite (tsv-grossenkneten.de).
+     Neues Logo: Bild in logos/ ablegen und in partner.json eintragen. Sofort live. -->
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+#spur{display:flex;align-items:center;height:100%;width:max-content;animation:lauf var(--dauer,70s) linear infinite}
+#spur span{flex:none;width:168px;height:100%;margin-right:26px;display:flex;align-items:center;justify-content:center}
+#spur img{display:block;max-width:100%;max-height:min(58px,96%)}
+@keyframes lauf{to{transform:translateX(-50%)}}
+@media (max-width:600px){#spur span{width:96px;margin-right:16px}}
+@media (prefers-reduced-motion:reduce){#spur{animation:none}}
+</style>
+</head>
+<body>
+<div id="spur"></div>
+<script>
+fetch('partner.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+  var s=document.getElementById('spur');
+  [0,1].forEach(function(runde){d.partner.forEach(function(p){
+    var k=document.createElement('span'),i=document.createElement('img');
+    i.src=p.logo;i.alt=runde?'':p.name;if(runde)k.setAttribute('aria-hidden','true');
+    k.appendChild(i);s.appendChild(k)})});
+  s.style.setProperty('--dauer',Math.round(s.scrollWidth/2/(window.innerWidth>600?38:22))+'s');
+});
+</script>
+</body>
+</html>
