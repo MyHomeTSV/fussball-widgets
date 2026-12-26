@@ -1,0 +1,67 @@
+name: Wochenvergleich mit fussball.de
+
+# Prueft einmal in der Woche, ob Spielplaene und Tabellen der Homepage mit fussball.de uebereinstimmen (Stefan 26.12.2026).
+# Startet nach jedem "Tabellen holen", tut aber nur etwas, wenn dabei alle Tabellen geholt wurden (montags ca. 22:45 Uhr)
+# und der letzte Vergleich mindestens 6 Tage her ist. An der Homepage aendert er nichts.
+
+on:
+  workflow_run:
+    workflows: ["Tabellen holen"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:        # von Hand starten: Actions > Wochenvergleich mit fussball.de > Run workflow (laeuft dann immer)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vergleich
+  cancel-in-progress: false
+
+jobs:
+  vergleichen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Ist ein Vergleich dran?
+        id: dran
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "ja=ja" >> "$GITHUB_OUTPUT"
+          else echo "ja=$(python3 vergleich/vergleich.py --faellig)" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Vergleichen
+        if: steps.dran.outputs.ja == 'ja'
+        run: |
+          rc=0; python3 vergleich/vergleich.py --veroeffentlicht --schreiben || rc=$?
+          if [ "$rc" = "3" ]; then
+            echo "Abweichungen gefunden: Daten frisch holen und noch einmal vergleichen."
+            python3 spieltag/abruf.py
+            python3 tabellen/abruf.py --modus alle || true
+            rc=0; python3 vergleich/vergleich.py --wiederholung --schreiben || rc=$?
+            # Die frischen Daten dienen nur dem Vergleich. Gespeichert werden sie vom naechsten normalen Abruf.
+            git checkout -q -- spieltag tabellen
+            git clean -fdq spieltag tabellen
+          fi
+          [ "$rc" = "0" ] || [ "$rc" = "3" ]
+
+      - name: Bericht speichern
+        if: steps.dran.outputs.ja == 'ja'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vergleich/bericht.json
+          # Text der Aenderung = Signal fuer den Flow "Fussballseite: Stoerungen melden" in Office 365:
+          #   HINWEIS Tabellen: Wochenvergleich ...           = Abweichungen, es kommt eine Mail
+          #   Wochenvergleich mit fussball.de: alles stimmt   = keine Mail
+          text="$(python3 vergleich/vergleich.py --meldung)"
+          echo "$text"
+          git commit -m "$text"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
