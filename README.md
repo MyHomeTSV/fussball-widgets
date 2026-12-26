@@ -83,5 +83,5 @@ Prüft einmal in der Woche, ob Spielpläne und Tabellen der Homepage stimmen, da
 - Verglichen werden alle künftigen Spiele (Datum, Uhrzeit, Gegner, Absagen, Turniere, richtige Mannschaftsseite), jede Zeile jeder Tabelle und ob die Homepage den neuesten Stand ausliefert.
 - Er liest bei fussball.de andere Seiten als die Abrufe und nutzt einen eigenen Leser, damit er nicht dieselben Fehler macht.
 - Bei Abweichungen holt er die Daten frisch und vergleicht noch einmal. Nur was dann noch falsch ist, wird gemeldet. An der Homepage ändert er nichts.
-- Ergebnis: `vergleich/bericht.json`. Bei Abweichungen beginnt der Commit mit „HINWEIS Tabellen: Wochenvergleich …“, der vorhandene Flow „Fußballseite: Störungen melden“ schickt daraus die Mail (Betreff „Tabellen Fußballseite: Hinweis“, auch wenn es um Spielpläne geht). Der Flow wurde dafür nicht geändert.
+- Ergebnis: `vergleich/bericht.json`. Bei Abweichungen beginnt der Commit mit „HINWEIS Tabellen: Wochenvergleich …“, der vorhandene Flow „Fußballseite: Störungen melden“ schickt daraus die Mail (Betreff „Tabellen Fußballseite: Hinweis“, auch wenn es um Spielpläne geht). Der Flow wurde dafür nicht geändert. Mailweg mit einer Testmail geprüft am 26.12.2026.
 - Von Hand starten: Actions > „Wochenvergleich mit fussball.de“ > Run workflow.
