@@ -99,6 +99,10 @@ Regeln von `aus_excel.py`: je Firma ein Kasten (mehrere Zeilen derselben Firma w
 
 Wechselnde Themen oben auf der Fußballseite. Themen und Bilder liegen in `schaufenster/`, Pflege siehe `schaufenster/README.md`.
 
+## Laufband „Zukunft vereint“ (seit 26.12.2026)
+
+Logos der Partner und Unterstützer der Spendenaktion, unten in der Kachel „Zukunft vereint“ auf der Startseite des Gesamtvereins (tsv-grossenkneten.de, Karussell). Liegt in `zukunft-vereint/`, eigene Liste, unabhängig vom Laufband der Fußballseite (`partner/`). Neues Logo: Bild (höchstens 420 × 150 Pixel, weißer Hintergrund) in `zukunft-vereint/logos/` ablegen und in `zukunft-vereint/partner.json` eintragen, sofort live. Die Startseite nutzt außerdem `schaufenster/bilder/ortspokal.jpg`, `wintercup-eisbaer2.jpg` und `uw-foerdertafel-nah.jpg`: diese Dateien nicht löschen oder umbenennen.
+
 ## Pflege
 
 - Herren-Tabellen (1., 2., 3. Herren): zu jeder neuen Saison im Sommer bei fussball.de (Vereinskonto, Meine Widgets) neu anlegen, Website `https://myhometsv.github.io/fussball-widgets/`, und die neue id in `widgets.json` eintragen.
