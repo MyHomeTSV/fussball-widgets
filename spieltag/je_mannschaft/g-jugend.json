@@ -92,6 +92,11 @@
      "team": "02IFDI0TF8000000VS5489B1VUG7QVAU"
     },
     {
+     "name": "G-Jugend U7 I",
+     "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+     "team": "02SE4B7E9G000000VS5489B1VU836J1O"
+    },
+    {
      "name": "Bookholzberger TB U7 I",
      "logo": "00ES8GN80K00005UVV0AG08LVUPGND5I",
      "team": "02SE48GSPS000000VS5489B1VU836J1O"
@@ -140,7 +145,7 @@
    "status": "",
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-u7-ii-sv-achternmeer-u7-i/-/spiel/032TLI9O2G000000VS5489BTVV1E3JJR",
    "turnier": true,
-   "spiele": 9,
+   "spiele": 10,
    "bis": "12:34",
    "turnier_von": "10:01",
    "turnier_bis": "12:43",
