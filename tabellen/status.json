@@ -83,10 +83,11 @@
     }
   },
   "letzter_lauf": {
-    "zeit": "2026-12-26T12:03:43+01:00",
-    "modus": "alle",
+    "zeit": "2026-12-26T22:45:12+01:00",
+    "modus": "abend",
     "fehler": "",
-    "ok": 11,
+    "punktspiele": [],
+    "ok": 0,
     "pause": 0,
     "fehlgeschlagen": 0
   },
