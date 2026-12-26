@@ -131,6 +131,11 @@
      "name": "TuS Heidkrug U8 II",
      "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
      "team": "02ENC4MU0S000000VS5489B1VU24SJ9U"
+    },
+    {
+     "name": "F-Jugend U8 II",
+     "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+     "team": "02UK7DR53C000000VS5489BRVS0D3BPJ"
     }
    ],
    "ort_kennzeichen": {
@@ -141,8 +146,8 @@
    "status": "",
    "link": "https://www.fussball.de/spiel/sv-achternmeer-u8-i-tsv-grossenkneten-u8-i/-/spiel/032TL6S610000000VS5489BTVV1E3JJR",
    "turnier": true,
-   "spiele": 9,
-   "bis": "12:16",
+   "spiele": 10,
+   "bis": "12:34",
    "turnier_von": "10:01",
    "turnier_bis": "12:43",
    "team": "U8 I"
