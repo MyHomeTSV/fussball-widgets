@@ -1,7 +1,7 @@
 {
  "mannschaft": "2. Herren",
- "stand": "2026-12-26",
- "bis": "2027-04-17",
+ "stand": "2026-12-27",
+ "bis": "2027-04-18",
  "termine": [
   {
    "datum": "2027-02-06",
@@ -201,6 +201,26 @@
    "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
    "status": "",
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-ii-tv-munderloh-ii/-/spiel/0317CT6FP8000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-18",
+   "zeit": "11:00",
+   "art": "Herren",
+   "wettbewerb": "1.Kreisklasse",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "TV Jahn Delmenhorst II",
+    "logo": "00ES8GN7U4000046VV0AG08LVUPGND5I",
+    "team": "011MIB0ETK000000VTVG0001VTR8C1K7"
+   },
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Delmenhorst"
+   },
+   "ort": "Rasenplatz, Platz B - Nebenplatz -, Blücherweg 3, 27755 Delmenhorst",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tv-jahn-delmenhorst-ii-tsv-grossenkneten-ii/-/spiel/0317CT6F6O000000VS5489BUVSBBVPEU",
    "turnier": false
   }
  ],
