@@ -1,8 +1,8 @@
 {
   "_hinweis": "Ergebnis des Wochenvergleichs mit fussball.de. Leere Listen = alles stimmt. Abweichungen meldet der Stoerungs-Flow in Office 365 per Mail.",
-  "geprueft": "2026-12-26T12:01:01+01:00",
+  "geprueft": "2026-12-28T02:44:56+01:00",
   "umfang": {
-    "spiele": 108,
+    "spiele": 110,
     "tabellen": 11,
     "tabellenzeilen": 105,
     "mannschaften": 30
