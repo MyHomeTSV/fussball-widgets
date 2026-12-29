@@ -9,7 +9,7 @@ die eigene Liste **„Nächste Spiele“** von GitHub (`spieltag/mannschaft.html
 die **eigene Tabelle** (`tabellen/?m=…&v=d`). Die Daten holt GitHub selbst bei fussball.de; Widgets müssen nicht mehr pro
 Saison oder Runde angelegt werden.
 
-Die Blöcke in `vorschau/<seite>.html` sind schon umgestellt. **Bitte so übernehmen und beim nächsten Neubau der Seiten nicht
+Die Blöcke in `<seite>.html` (Vorschau, seit 29.12.2026 nur noch im SharePoint unter `04_Code/Vorschau/`) sind schon umgestellt. **Bitte so übernehmen und beim nächsten Neubau der Seiten nicht
 überschreiben** – also die Vorlage/den Baukasten (Generator, Mannschaftsdaten, Contao-Code) so anpassen, dass ein Neubau genau
 diesen Stand erzeugt.
 
@@ -94,8 +94,8 @@ Dieselben Blöcke und dasselbe CSS kommen später so in die Contao-Elemente der 
 
 ## 7. Prüfen nach dem Übernehmen
 1. Generator/Vorlage anpassen, Seiten neu bauen.
-2. `git diff vorschau/` – die Blöcke „Spiele und Tabelle“/„Spiele“, das Skript und das CSS dürfen sich gegenüber diesem Stand
+2. Die neu gebauten Seiten in `04_Code/Vorschau/` (SharePoint) mit der vorigen Fassung vergleichen – die Blöcke „Spiele und Tabelle“/„Spiele“, das Skript und das CSS dürfen sich gegenüber diesem Stand
    nicht ändern.
-3. Eine Seite mit Tabelle und eine ohne (z. B. F-Jugend mit Filter) am PC und in `vorschau/handy.html` ansehen.
+3. Eine Seite mit Tabelle und eine ohne (z. B. F-Jugend mit Filter) am PC und in `04_Code/Vorschau/handy.html` ansehen.
 
 Ausführlich: `WIDGETS.md`, Abschnitte „Eigene Tabellen“ und „Nächste Spiele“.
