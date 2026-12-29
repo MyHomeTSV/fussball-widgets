@@ -33,20 +33,38 @@ import re
 import sys
 import unicodedata
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ORDNER = Path(__file__).resolve().parent
 DATEN = ORDNER / "paesse.json"      # nur Schlüssel und Ablaufdatum, keine Namen, keine Mails
 STATUS = ORDNER / "status.json"
-VORSCHAU = ORDNER.parent / "vorschau"    # dort stehen alle Fußballseiten mit ihren Karten-Schlüsseln
 CSS = ORDNER / "chips.css"
-SEITEN_CACHE = ORDNER / "seiten_schluessel.json"   # Schlüssel der weiteren Seiten vom letzten erfolgreichen Abruf
+SEITEN_CACHE = ORDNER / "seiten_schluessel.json"   # Schlüssel je Seite vom letzten erfolgreichen Abruf
 
-# Weitere öffentliche Seiten, auf denen Personen mit ihrer Rolle stehen (nicht im Repo gebaut).
-# Wer dort mit Chip-Schlüssel (ks-…) steht, gilt als zugeordnet. Weitere Seiten einfach ergänzen.
-WEITERE_SEITEN = {
-    "Kinderschutz-Seite": "https://tsv-grossenkneten.de/kinderschutzkonzeptfussball",
+# Öffentliche Seiten, auf denen Personen mit ihrer Rolle stehen. Wer dort mit Chip-Schlüssel (ks-…) steht,
+# gilt als zugeordnet. Neue Mannschaftsseite oder weitere Seite: einfach hier ergänzen.
+HOMEPAGE = "https://tsv-grossenkneten.de/"
+SEITEN = {
+    "Fußball-Startseite": HOMEPAGE + "fussball",
+    "1. Herren": HOMEPAGE + "erste-herren",
+    "2. Herren": HOMEPAGE + "zweite-herren",
+    "3. Herren": HOMEPAGE + "id-3-herren",
+    "Ü32": HOMEPAGE + "alte-herren",
+    "Ü48": HOMEPAGE + "ue48",
+    "A-Jugend": HOMEPAGE + "a1",
+    "B-Jugend": HOMEPAGE + "b1",
+    "1. C-Jugend": HOMEPAGE + "c1",
+    "2. C-Jugend": HOMEPAGE + "id-2-c-jugend",
+    "1. D-Jugend": HOMEPAGE + "d1",
+    "2. D-Jugend": HOMEPAGE + "d2",
+    "1. E-Jugend": HOMEPAGE + "e1",
+    "2. E-Jugend": HOMEPAGE + "e2",
+    "F-Jugend": HOMEPAGE + "f1",
+    "G-Jugend": HOMEPAGE + "f2",
+    "Bambini": HOMEPAGE + "g1",
+    "Kinderschutz-Seite": HOMEPAGE + "kinderschutzkonzeptfussball",
 }
 
 SALZ = "TSV-Grossenkneten-Kinderschutz-Pass:"
@@ -160,31 +178,35 @@ def _ks_keys(text: str) -> set:
     return set(re.findall(r"\bks-(?:hat-)?([0-9a-f]{12})\b", text))
 
 
-def seiten_schluessel() -> set:
-    """Schlüssel von den weiteren Seiten (live abgerufen). Klappt der Abruf nicht, gilt der letzte
-    erfolgreiche Stand, damit ein kurzer Ausfall der Homepage keinen falschen Hinweis auslöst."""
-    cache = lade(SEITEN_CACHE, {})
-    neu = {}
-    for name, url in WEITERE_SEITEN.items():
-        try:
-            anfrage = urllib.request.Request(url, headers={"User-Agent": "fussball-widgets-kinderschutz"})
-            with urllib.request.urlopen(anfrage, timeout=30) as antwort:
-                text = antwort.read().decode("utf-8", errors="ignore")
-            neu[name] = sorted(_ks_keys(text))
-        except Exception as e:
-            print(f"{name} nicht abrufbar ({e}), letzter Stand gilt.")
-            neu[name] = cache.get(name, [])
-    if neu != cache:
-        SEITEN_CACHE.write_text(json.dumps(neu, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return {k for keys in neu.values() for k in keys}
+def _seite_lesen(url: str) -> list:
+    """Schlüssel einer öffentlichen Seite. Eine Seite ganz ohne Schlüssel (z. B. Wartungsseite) zählt als Fehler."""
+    anfrage = urllib.request.Request(url, headers={"User-Agent": "fussball-widgets-kinderschutz"})
+    with urllib.request.urlopen(anfrage, timeout=20) as antwort:
+        keys = _ks_keys(antwort.read().decode("utf-8", errors="ignore"))
+    if not keys:
+        raise ValueError("keine Schlüssel gefunden")
+    return sorted(keys)
 
 
 def karten_schluessel() -> set:
-    """Alle Schlüssel, die auf den Fußballseiten (Vorschau) oder den weiteren Seiten an einer Karte stehen."""
-    keys = set()
-    for f in VORSCHAU.glob("*.html"):
-        keys |= _ks_keys(f.read_text(encoding="utf-8", errors="ignore"))
-    return keys | seiten_schluessel()
+    """Alle Schlüssel, die auf den Fußballseiten an einer Karte stehen (live abgerufen). Klappt der Abruf einer
+    Seite nicht, gilt für sie der letzte erfolgreiche Stand, damit ein kurzer Ausfall der Homepage keinen
+    falschen Hinweis auslöst."""
+    cache = lade(SEITEN_CACHE, {})
+
+    def holen(eintrag):
+        name, url = eintrag
+        try:
+            return name, _seite_lesen(url)
+        except Exception as e:
+            print(f"{name} nicht abrufbar ({e}), letzter Stand gilt.")
+            return name, cache.get(name, [])
+
+    with ThreadPoolExecutor(max_workers=4) as gruppe:
+        neu = dict(gruppe.map(holen, SEITEN.items()))
+    if neu != cache:
+        SEITEN_CACHE.write_text(json.dumps(neu, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return {k for keys in neu.values() for k in keys}
 
 
 def ist_gueltig(pass_: dict, stichtag: dt.date) -> bool:

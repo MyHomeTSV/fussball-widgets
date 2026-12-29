@@ -22,12 +22,14 @@ Auf den Mannschaftsseiten bekommt jede Trainerkarte mit TSV-Mailadresse einen ve
 4. **Hinweis „ohne_karte“** in `status.json`: gültige Pässe, zu denen auf der Homepage keine Zuordnung passt
    (Tippfehler, zweiter Vorname, anderer Spitzname, steht auf keiner Seite). Keine Störung, sondern Routine:
    in `mannschaften.json` bei der Person `"ks_namen": ["…"]` oder `"ks_mail": "…"` ergänzen und neu bauen.
-   - Geprüft werden die Fußballseiten in `vorschau/` (Trainerkarten, Vorstand auf der Startseite) und die
-     weiteren Seiten in `WEITERE_SEITEN` in `abgleich.py` (seit 21.12.2026: die Kinderschutz-Seite
-     https://tsv-grossenkneten.de/kinderschutzkonzeptfussball mit den Ansprechpartnern). Diese Seiten werden
-     bei jedem Lauf live gelesen. Zählt jeder Chip-Schlüssel `ks-…`. Klappt der Abruf nicht, gilt der letzte Stand aus
-     `seiten_schluessel.json` (nur Schlüssel), damit ein Ausfall der Homepage keinen falschen Hinweis auslöst.
-     Weitere Seiten einfach in `WEITERE_SEITEN` ergänzen.
+   - Geprüft werden die echten Seiten der Homepage: Fußball-Startseite (Vorstand), alle 16 Mannschaftsseiten
+     (Trainerkarten) und die Kinderschutz-Seite (Ansprechpartner). Die Adressen stehen in `SEITEN` in `abgleich.py`
+     (seit 29.12.2026, vorher der Ordner `vorschau/`, den es hier nicht mehr gibt). Die Seiten werden bei jedem Lauf
+     live gelesen. Es zählt jeder Chip-Schlüssel `ks-…`. Ist eine Seite nicht erreichbar oder enthält sie gar keinen
+     Schlüssel (z. B. Wartungsseite), gilt für sie der letzte Stand aus `seiten_schluessel.json` (nur Schlüssel), damit
+     ein Ausfall der Homepage keinen falschen Hinweis auslöst.
+     Neue Mannschaftsseite oder weitere Seite: einfach in `SEITEN` ergänzen.
+   - Eine Änderung an Namen oder Mails wirkt erst, wenn sie in Contao live ist.
    - `ohne_karte_nr` nennt die Passnummern dazu (keine Namen, das Repo ist öffentlich). Dafür schickt der Flow
      „Homepage-Abgleich“ seit 21.12.2026 im Signal zusätzlich `"nr": "KSP-…"` mit; `paesse.json` speichert sie.
    - Steigt die Zahl, lautet der Commit-Text z. B. `HINWEIS Kinderschutz-Pass: 1 gültiger Pass ohne Zuordnung auf der
