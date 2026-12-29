@@ -1,8 +1,8 @@
 name: Wochenvergleich mit fussball.de
 
 # Prueft einmal in der Woche, ob Spielplaene und Tabellen der Homepage mit fussball.de uebereinstimmen (Stefan 26.12.2026).
-# Startet nach jedem "Tabellen holen", tut aber nur etwas, wenn dabei alle Tabellen geholt wurden (montags ca. 22:45 Uhr)
-# und der letzte Vergleich mindestens 2 Tage her ist. An der Homepage aendert er nichts.
+# Startet nach jedem "Tabellen holen", tut aber nur montags ab 20 Uhr etwas, wenn dabei alle Tabellen geholt wurden
+# (ca. 22:45 Uhr), und nur einmal am Abend. An der Homepage aendert er nichts.
 
 on:
   workflow_run:

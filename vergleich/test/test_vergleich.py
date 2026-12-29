@@ -107,7 +107,7 @@ class Lesen(unittest.TestCase):
 class Ablauf(unittest.TestCase):
     montag = dt.datetime(2027, 1, 11, 23, 0, tzinfo=v.ZEITZONE)
 
-    def faellig(self, modus, geprueft):
+    def faellig(self, modus, geprueft, jetzt=None):
         def lesen(ordner, datei):
             if ordner == "tabellen":
                 return {"letzter_lauf": {"modus": modus}}
@@ -115,7 +115,7 @@ class Ablauf(unittest.TestCase):
                 raise FileNotFoundError
             return {"geprueft": geprueft}
         with mock.patch.object(v, "lesen", lesen):
-            return v.faellig(self.montag)
+            return v.faellig(jetzt or self.montag)
 
     def test_nur_einmal_pro_woche_nach_allen_tabellen(self):
         self.assertTrue(self.faellig("alle", "2027-01-04T23:00:00+01:00"))
@@ -123,6 +123,12 @@ class Ablauf(unittest.TestCase):
         self.assertTrue(self.faellig("alle", "2027-01-09T12:00:00+01:00"))   # samstags von Hand gestartet
         self.assertFalse(self.faellig("alle", "2027-01-11T22:50:00+01:00"))
         self.assertFalse(self.faellig("abend", "2027-01-04T23:00:00+01:00"))
+
+    def test_verspaeteter_abruf_vom_sonntag_ersetzt_den_montagabend_nicht(self):
+        """So passiert am 28.12.2026: Reserve-Abruf Montag 2:44 Uhr, danach fiel der Abend aus."""
+        self.assertFalse(self.faellig("alle", "2027-01-04T23:00:00+01:00", self.montag.replace(hour=2)))
+        self.assertTrue(self.faellig("alle", "2027-01-11T02:44:00+01:00"))
+        self.assertFalse(self.faellig("alle", None, self.montag + dt.timedelta(days=1)))
 
     def test_fussballde_nicht_erreichbar_wird_gemeldet(self):
         def holen(url):

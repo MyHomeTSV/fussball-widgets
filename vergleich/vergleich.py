@@ -42,7 +42,7 @@ ZEITZONE = ZoneInfo("Europe/Berlin")
 BASIS = "https://www.fussball.de"
 SEITEN = "https://myhometsv.github.io/fussball-widgets"
 PAUSE = 2                # Sekunden zwischen zwei Abrufen (hoeflich bleiben)
-FAELLIG_AB_TAGEN = 2     # nicht zweimal am selben Abend; ein Lauf von Hand am Wochenende verhindert den Montag nicht
+FAELLIG_AB_UHR = 20      # montags erst abends: der verspaetete Reserve-Abruf vom Sonntag laeuft oft Montag frueh gegen 2:45 Uhr
 KOPF = {"User-Agent": "Mozilla/5.0 (TSV Grossenkneten Homepage; Wochenvergleich)", "Accept-Language": "de-DE,de;q=0.9"}
 ZAHLEN = ("platz", "spiele", "g", "u", "v", "tore", "gegentore", "diff", "punkte")
 
@@ -280,12 +280,12 @@ def veroeffentlicht(holen=laden, versuche=10, warten=60):
 
 
 def faellig(jetzt):
-    """Montags nach dem Abruf aller Tabellen; faellt ein Montag aus, nach dem naechsten vollstaendigen Abruf."""
-    lauf = lesen("tabellen", "status.json").get("letzter_lauf", {})
-    if lauf.get("modus") != "alle":
+    """Einmal je Montagabend, nach dem Abruf aller Tabellen. Laeufe von Hand davor zaehlen nicht."""
+    ab = jetzt.replace(hour=FAELLIG_AB_UHR, minute=0, second=0, microsecond=0)
+    if jetzt.weekday() != 0 or jetzt < ab or lesen("tabellen", "status.json").get("letzter_lauf", {}).get("modus") != "alle":
         return False
     try:
-        return (jetzt.date() - dt.date.fromisoformat(lesen("vergleich", "bericht.json")["geprueft"][:10])).days >= FAELLIG_AB_TAGEN
+        return dt.datetime.fromisoformat(lesen("vergleich", "bericht.json")["geprueft"]) < ab
     except (OSError, KeyError, ValueError):
         return True
 
