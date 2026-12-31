@@ -1,7 +1,7 @@
 {
- "abgerufen": "2026-12-30",
+ "abgerufen": "2026-12-31",
  "von": "2027-02-01",
- "bis": "2027-04-21",
+ "bis": "2027-04-22",
  "termine": [
   {
    "datum": "2027-02-06",
@@ -806,6 +806,30 @@
    "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
    "status": "",
    "link": "https://www.fussball.de/spiel/tsv-grossenkneten-heidmuehler-fc/-/spiel/0315G5PGFK000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-22",
+   "zeit": "19:30",
+   "art": "Herren Ü40",
+   "wettbewerb": "1.Kreisklasse",
+   "mannschaft": "Ü40",
+   "reihenfolge": 5,
+   "fd_name": "SG SWO/Großenkneten Ü40",
+   "team_id": "0207TJ8IV8000000VS548985VSL7HPD7",
+   "logo": "00ES8GN80K00007AVV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "Krusenbuscher SV Ü40",
+    "logo": "00ES8GN80K00006TVV0AG08LVUPGND5I",
+    "team": "02IGN3JTQ0000000VS5489B1VUG7QVAU"
+   },
+   "ort_kennzeichen": {
+    "heim": false,
+    "text": "Auswärts in Hatten"
+   },
+   "ort": "Kunstrasenplatz, Sandkrug, A-Platz (Kunstrasen/Flut), Am Sportplatz 21, 26209 Hatten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/sg-swo-grossenkneten-ue40-krusenbuscher-sv-ue40/-/spiel/031K0ECTQG000000VS5489BTVSRD0UH9",
    "turnier": false
   }
  ]
