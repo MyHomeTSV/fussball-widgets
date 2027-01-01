@@ -1,7 +1,7 @@
 {
- "abgerufen": "2026-12-31",
+ "abgerufen": "2027-01-01",
  "von": "2027-02-01",
- "bis": "2027-04-22",
+ "bis": "2027-04-23",
  "termine": [
   {
    "datum": "2027-02-06",
@@ -830,6 +830,30 @@
    "ort": "Kunstrasenplatz, Sandkrug, A-Platz (Kunstrasen/Flut), Am Sportplatz 21, 26209 Hatten",
    "status": "",
    "link": "https://www.fussball.de/spiel/sg-swo-grossenkneten-ue40-krusenbuscher-sv-ue40/-/spiel/031K0ECTQG000000VS5489BTVSRD0UH9",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-23",
+   "zeit": "20:00",
+   "art": "Herren",
+   "wettbewerb": "1.Kreisklasse",
+   "mannschaft": "2. Herren",
+   "reihenfolge": 2,
+   "fd_name": "TSV Grossenkneten II",
+   "team_id": "019O1G3HF8000000VV0AG80NVUQ1MD7G",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "TuS Heidkrug",
+    "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+    "team": "011MID2BB4000000VTVG0001VTR8C1K7"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-ii-tus-heidkrug/-/spiel/0317CT6EU4000000VS5489BUVSBBVPEU",
    "turnier": false
   }
  ]

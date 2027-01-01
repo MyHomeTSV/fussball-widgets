@@ -1,7 +1,7 @@
 {
  "mannschaft": "2. Herren",
- "stand": "2026-12-31",
- "bis": "2027-04-22",
+ "stand": "2027-01-01",
+ "bis": "2027-04-23",
  "termine": [
   {
    "datum": "2027-02-06",
@@ -221,6 +221,26 @@
    "ort": "Rasenplatz, Platz B - Nebenplatz -, Blücherweg 3, 27755 Delmenhorst",
    "status": "",
    "link": "https://www.fussball.de/spiel/tv-jahn-delmenhorst-ii-tsv-grossenkneten-ii/-/spiel/0317CT6F6O000000VS5489BUVSBBVPEU",
+   "turnier": false
+  },
+  {
+   "datum": "2027-04-23",
+   "zeit": "20:00",
+   "art": "Herren",
+   "wettbewerb": "1.Kreisklasse",
+   "logo": "00ES8GN80K000068VV0AG08LVUPGND5I",
+   "gegner": {
+    "name": "TuS Heidkrug",
+    "logo": "00ES8GN7U4000048VV0AG08LVUPGND5I",
+    "team": "011MID2BB4000000VTVG0001VTR8C1K7"
+   },
+   "ort_kennzeichen": {
+    "heim": true,
+    "text": "Heim am Esch"
+   },
+   "ort": "Kunstrasenplatz, ExxonMobil Arena, Am Esch 3, 26197 Großenkneten",
+   "status": "",
+   "link": "https://www.fussball.de/spiel/tsv-grossenkneten-ii-tus-heidkrug/-/spiel/0317CT6EU4000000VS5489BUVSBBVPEU",
    "turnier": false
   }
  ],
